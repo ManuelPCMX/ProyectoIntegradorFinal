@@ -1,0 +1,33 @@
+# --- Compilación de SIGSOP-Lab (se regenera con 03_Software/scripts/construir) ---
+03_Software/build/
+03_Software/dist/
+*.class
+
+# --- Datos de ejecución local (contienen datos de uso; nunca se versionan) ---
+03_Software/datos/
+03_Software/respaldos/
+03_Software/despliegue/
+datos/
+
+# --- Configuración local con valores reales (solo se versiona el .ejemplo) ---
+03_Software/config/sigsop.properties
+
+# --- Herramientas de documentación (dependencias descargables) ---
+herramientas/node_modules/
+herramientas/bin/
+herramientas/.cache/
+
+# --- Archivos temporales, de editor y de sistema ---
+*.log
+*.tmp
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+~$*
+
+# --- Secretos: nunca versionar ---
+.env
+*.pem
+*.key
