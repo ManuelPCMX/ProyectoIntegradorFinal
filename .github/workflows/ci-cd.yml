@@ -1,0 +1,189 @@
+# =====================================================================
+#  SIGSOP-Lab · Pipeline de integración y entrega continua (CI/CD)
+#
+#  construir ─┬─> pruebas ──┐
+#             ├─> calidad ──┼─> empaquetar ─> liberar* ─> desplegar-pruebas*
+#             └─> codeql  ──┘                (* solo con etiquetas vX.Y.Z)
+#
+#  Cualquier fallo de compilación, de pruebas o de calidad detiene las
+#  etapas siguientes: no se empaqueta ni se libera una versión con errores.
+# =====================================================================
+name: CI/CD SIGSOP-Lab
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+    working-directory: 03_Software
+
+jobs:
+  construir:
+    name: Construcción (JDK ${{ matrix.java }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        java: ["17", "21"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - name: Compilar (javac -Xlint:all -Werror) y generar el JAR
+        run: ./scripts/construir.sh
+      - name: Publicar el JAR de la construcción
+        if: matrix.java == '17'
+        uses: actions/upload-artifact@v5
+        with:
+          name: construccion-${{ github.sha }}
+          path: 03_Software/dist/*.jar
+          retention-days: 14
+
+  pruebas:
+    name: Pruebas automatizadas
+    needs: construir
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Ejecutar pruebas unitarias, de integración, funcionales y de seguridad
+        run: ./scripts/probar.sh
+      - name: Resumen de resultados
+        if: always()
+        run: |
+          if [ -f build/reportes/resultados-pruebas.txt ]; then
+            {
+              echo "### Resultados de pruebas · commit \`${GITHUB_SHA::7}\`"
+              echo '```'
+              grep -E '^(Pruebas ejecutadas|  FALLÓ)' build/reportes/resultados-pruebas.txt || true
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Publicar el registro de pruebas
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: resultados-pruebas-${{ github.sha }}
+          path: 03_Software/build/reportes/
+          retention-days: 30
+
+  calidad:
+    name: Calidad y seguridad (lint, doclint, secretos, dependencias)
+    needs: construir
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Controles de calidad
+        run: ./scripts/verificar-calidad.sh
+      - name: Publicar métricas
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: metricas-calidad-${{ github.sha }}
+          path: 03_Software/build/reportes/metricas.tsv
+          retention-days: 30
+
+  codeql:
+    name: Análisis estático de seguridad (CodeQL)
+    needs: construir
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: java-kotlin
+          build-mode: manual
+          queries: security-and-quality
+      - name: Compilar para CodeQL
+        run: ./scripts/construir.sh
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: "/language:java-kotlin"
+
+  empaquetar:
+    name: Empaquetado del artefacto distribuible
+    needs: [pruebas, calidad, codeql]
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - id: version
+        name: Leer la versión
+        run: echo "version=$(tr -d ' \r\n' < VERSION)" >> "$GITHUB_OUTPUT"
+      - name: Construir y empaquetar (JAR + ZIP + SHA256SUMS)
+        run: |
+          ./scripts/construir.sh
+          ./scripts/empaquetar.sh
+      - uses: actions/upload-artifact@v5
+        with:
+          name: sigsop-lab-${{ steps.version.outputs.version }}
+          path: |
+            03_Software/dist/*.jar
+            03_Software/dist/*.zip
+            03_Software/dist/SHA256SUMS.txt
+          retention-days: 30
+
+  liberar:
+    name: Liberación (GitHub Release)
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: empaquetar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: Verificar que la etiqueta coincide con la versión del producto
+        run: |
+          ETIQUETA="${GITHUB_REF_NAME#v}"
+          VERSION="${{ needs.empaquetar.outputs.version }}"
+          echo "Etiqueta: $ETIQUETA · VERSION: $VERSION"
+          [ "$ETIQUETA" = "$VERSION" ] || { echo "La etiqueta no coincide con 03_Software/VERSION"; exit 1; }
+      - uses: actions/download-artifact@v5
+        with:
+          name: sigsop-lab-${{ needs.empaquetar.outputs.version }}
+          path: liberacion
+      - name: Publicar la release con los artefactos
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTAS="02_Gestion_CI_CD/Registro_de_Cambios/notas-${GITHUB_REF_NAME}.md"
+          OPCIONES=(--title "SIGSOP-Lab ${GITHUB_REF_NAME}")
+          if [ -f "$NOTAS" ]; then OPCIONES+=(--notes-file "$NOTAS"); else OPCIONES+=(--generate-notes); fi
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then OPCIONES+=(--prerelease); fi
+          gh release create "$GITHUB_REF_NAME" liberacion/* "${OPCIONES[@]}"
