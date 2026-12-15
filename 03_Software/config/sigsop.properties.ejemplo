@@ -1,0 +1,9 @@
+# =====================================================================
+#  SIGSOP-Lab · archivo de configuración de EJEMPLO
+#  Copie este archivo como config/sigsop.properties y ajuste los valores.
+#  config/sigsop.properties NO se versiona (ver .gitignore).
+#  Cada valor puede sobrescribirse con una variable de entorno, por
+#  ejemplo SIGSOP_SERVIDOR_PUERTO=9090 para servidor.puerto.
+# =====================================================================
+servidor.host=0.0.0.0
+servidor.puerto=8080
