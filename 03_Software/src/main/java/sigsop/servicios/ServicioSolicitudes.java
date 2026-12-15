@@ -358,7 +358,8 @@ public final class ServicioSolicitudes {
     public List<Solicitud> listarVisibles(Usuario actor) {
         Permisos.exigirSesion(actor);
         return solicitudes.listar().stream().filter(s -> puedeVer(actor, s))
-                .sorted(Comparator.comparing(Solicitud::getFechaRegistro).reversed()).toList();
+                .sorted(Comparator.comparing(Solicitud::getFechaRegistro).thenComparing(Solicitud::getFolio).reversed())
+                .toList();
     }
 
     /**
