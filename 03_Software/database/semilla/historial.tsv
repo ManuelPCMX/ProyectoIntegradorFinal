@@ -1,0 +1,16 @@
+id	folio	fecha	autor_id	tipo	estado_anterior	estado_nuevo	detalle
+1	SOL-2026-0001	2026-12-07T08:15	5	REGISTRO		REGISTRADA	Solicitud registrada.
+2	SOL-2026-0001	2026-12-07T08:40	2	ASIGNACION	REGISTRADA	ASIGNADA	Asignada a Carlos Ortega Pérez con prioridad Media.
+3	SOL-2026-0001	2026-12-07T09:00	3	CAMBIO_ESTADO	ASIGNADA	EN_ATENCION	Se revisa la fuente de poder del equipo.
+4	SOL-2026-0001	2026-12-07T10:05	3	CIERRE	EN_ATENCION	CERRADA	Se reemplazó el cable de corriente dañado y se verificó el arranque del sistema.
+5	SOL-2026-0002	2026-12-09T09:00	6	REGISTRO		REGISTRADA	Solicitud registrada con impacto: prioridad Alta (RN-03).
+6	SOL-2026-0002	2026-12-09T09:10	7	VINCULACION			Roberto Silva Gómez reportó la misma falla y se vinculó a esta solicitud.
+7	SOL-2026-0002	2026-12-09T09:45	2	ASIGNACION	REGISTRADA	ASIGNADA	Asignada a Ana Ramírez Soto con prioridad Alta.
+8	SOL-2026-0002	2026-12-09T10:00	4	CAMBIO_ESTADO	ASIGNADA	EN_ATENCION	Se revisa el enlace del laboratorio con el proveedor de internet.
+9	SOL-2026-0003	2026-12-10T11:20	7	REGISTRO		REGISTRADA	Solicitud registrada.
+10	SOL-2026-0003	2026-12-10T12:00	2	ASIGNACION	REGISTRADA	ASIGNADA	Asignada a Carlos Ortega Pérez con prioridad Media.
+11	SOL-2026-0003	2026-12-10T12:30	3	CAMBIO_ESTADO	ASIGNADA	EN_ATENCION	Diagnóstico: los puertos 1 a 8 del switch están dañados.
+12	SOL-2026-0003	2026-12-10T13:10	3	CAMBIO_ESTADO	EN_ATENCION	EN_ESPERA	Se solicitó un switch de reemplazo al almacén.
+13	SOL-2026-0004	2026-12-11T15:30	5	REGISTRO		REGISTRADA	Solicitud registrada con impacto: prioridad Alta (RN-03).
+14	SOL-2026-0004	2026-12-11T15:50	2	ASIGNACION	REGISTRADA	ASIGNADA	Asignada a Ana Ramírez Soto con prioridad Alta.
+15	SOL-2026-0005	2026-12-14T10:10	6	REGISTRO		REGISTRADA	Solicitud registrada.

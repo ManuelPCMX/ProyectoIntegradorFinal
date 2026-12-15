@@ -1,0 +1,12 @@
+id	usuario_id	folio	fecha	asunto	mensaje	leida
+1	5	SOL-2026-0001	2026-12-07T08:15	Solicitud SOL-2026-0001 registrada	Folio SOL-2026-0001 · estado: Registrada. Su reporte fue recibido y está pendiente de asignación.	1
+2	5	SOL-2026-0001	2026-12-07T08:40	Solicitud SOL-2026-0001 asignada	Folio SOL-2026-0001 · estado: Asignada. Un técnico ya es responsable de atender su reporte (prioridad Media).	1
+3	5	SOL-2026-0001	2026-12-07T10:05	Solicitud SOL-2026-0001 cerrada	Folio SOL-2026-0001 · estado: Cerrada. Solución registrada: Se reemplazó el cable de corriente dañado y se verificó el arranque del sistema.	1
+4	6	SOL-2026-0002	2026-12-09T09:00	Solicitud SOL-2026-0002 registrada	Folio SOL-2026-0002 · estado: Registrada. Su reporte fue recibido y está pendiente de asignación.	1
+5	6	SOL-2026-0002	2026-12-09T09:45	Solicitud SOL-2026-0002 asignada	Folio SOL-2026-0002 · estado: Asignada. Un técnico ya es responsable de atender su reporte (prioridad Alta).	0
+6	7	SOL-2026-0002	2026-12-09T09:45	Solicitud SOL-2026-0002 asignada	Folio SOL-2026-0002 · estado: Asignada. Un técnico ya es responsable de atender su reporte (prioridad Alta).	0
+7	7	SOL-2026-0003	2026-12-10T11:20	Solicitud SOL-2026-0003 registrada	Folio SOL-2026-0003 · estado: Registrada. Su reporte fue recibido y está pendiente de asignación.	1
+8	7	SOL-2026-0003	2026-12-10T12:00	Solicitud SOL-2026-0003 asignada	Folio SOL-2026-0003 · estado: Asignada. Un técnico ya es responsable de atender su reporte (prioridad Media).	0
+9	5	SOL-2026-0004	2026-12-11T15:30	Solicitud SOL-2026-0004 registrada	Folio SOL-2026-0004 · estado: Registrada. Su reporte fue recibido y está pendiente de asignación.	1
+10	5	SOL-2026-0004	2026-12-11T15:50	Solicitud SOL-2026-0004 asignada	Folio SOL-2026-0004 · estado: Asignada. Un técnico ya es responsable de atender su reporte (prioridad Alta).	0
+11	6	SOL-2026-0005	2026-12-14T10:10	Solicitud SOL-2026-0005 registrada	Folio SOL-2026-0005 · estado: Registrada. Su reporte fue recibido y está pendiente de asignación.	0

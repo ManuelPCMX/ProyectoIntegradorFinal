@@ -1,0 +1,8 @@
+id	usuario	nombre	correo	rol	hash_contrasena	activo	intentos_fallidos	bloqueado_hasta
+1	admin	Administración SIGSOP	admin@laboratorios.local	ADMINISTRADOR	pbkdf2-sha256$600000$OKj5JtwgiA9JKPjGqW8MLg$zvxin7hdVdncU9tDQPRLn6ybrRUGy/ca4C/ikY+Jn1A	1	0	
+2	coordinacion	Laura Méndez Ruiz	coordinacion@laboratorios.local	COORDINADOR	pbkdf2-sha256$600000$JMKQN3k2JCdfjK3plykNMg$CkglbuwsKhPhma+HpAdMjbv0E7aQIy8Ztd6i6GI2Vr4	1	0	
+3	tecnico1	Carlos Ortega Pérez	tecnico1@laboratorios.local	TECNICO	pbkdf2-sha256$600000$dTQ5+ZXbrrLR5KZnnvABRw$dU77Kgh9OzvGRuFLy6jCEy+8fQYI4AIjIC8xQQz802M	1	0	
+4	tecnico2	Ana Ramírez Soto	tecnico2@laboratorios.local	TECNICO	pbkdf2-sha256$600000$2Ux8kssD0sqm91g/Ptw5Sw$IAWweF81jaPxKYieb4X/wncjjWBlMwHUrpbKuFr3vOw	1	0	
+5	docente1	Jorge Hernández Cruz	docente1@laboratorios.local	SOLICITANTE	pbkdf2-sha256$600000$U1MjIvduLwCHEeNAgWniQQ$/gXaeSUU1bJStsX0WUS6OOSfv/YSc7kn8aaEUQh32Yc	1	0	
+6	alumno1	Valeria Torres Díaz	alumno1@laboratorios.local	SOLICITANTE	pbkdf2-sha256$600000$FKJjOC8fbkEhDemb1BNa0g$YGeZ5Xyko0Wz3YaoAGnTVGufhgtEhJOsRTGySAt/7Kg	1	0	
+7	docente2	Roberto Silva Gómez	docente2@laboratorios.local	SOLICITANTE	pbkdf2-sha256$600000$tpiVDFtAZRE0dz+vZkEFGg$3ydrGhtoYJfpKIq5U5Z8GAD7Lc0SjWoYyUp9ZZbP8Ks	1	0	

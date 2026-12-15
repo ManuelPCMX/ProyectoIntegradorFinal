@@ -1,0 +1,6 @@
+folio	solicitante_id	laboratorio_id	equipo_id	tipo_falla_id	descripcion	afecta_servicio	prioridad	estado	tecnico_id	fecha_registro	fecha_asignacion	fecha_cierre	solucion	cerrada_por_id
+SOL-2026-0001	5	2	4	1	El equipo L2-PC12 no enciende; el botón de encendido no responde y no hay luz en el gabinete.	0	MEDIA	CERRADA	3	2026-12-07T08:15	2026-12-07T08:40	2026-12-07T10:05	Se reemplazó el cable de corriente dañado y se verificó el arranque del sistema.	3
+SOL-2026-0002	6	1		2	Ningún equipo del Laboratorio 1 tiene acceso a internet durante la clase de programación.	1	ALTA	EN_ATENCION	4	2026-12-09T09:00	2026-12-09T09:45			
+SOL-2026-0003	7	3	7	2	El switch del rack parpadea en naranja y los equipos de prácticas pierden la conexión.	0	MEDIA	EN_ESPERA	3	2026-12-10T11:20	2026-12-10T12:00			
+SOL-2026-0004	5	2	6	5	El proyector del Laboratorio 2 no muestra imagen; la clase de las 16:00 depende de él.	1	ALTA	ASIGNADA	4	2026-12-11T15:30	2026-12-11T15:50			
+SOL-2026-0005	6	1	2	3	Falta instalar el IDE de Java en el equipo L1-PC02 para la práctica de la próxima semana.	0		REGISTRADA		2026-12-14T10:10				
