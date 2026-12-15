@@ -1,0 +1,9 @@
+id	laboratorio_id	codigo	descripcion	activo
+1	1	L1-PC01	Equipo de escritorio, fila 1	1
+2	1	L1-PC02	Equipo de escritorio, fila 1	1
+3	1	L1-PROY	Proyector del aula	1
+4	2	L2-PC12	Equipo de escritorio, fila 3	1
+5	2	L2-PC13	Equipo de escritorio, fila 3	1
+6	2	L2-PROY	Proyector del aula	1
+7	3	LR-SW01	Switch de 24 puertos del rack	1
+8	3	LR-PC05	Equipo de prácticas de redes	1
