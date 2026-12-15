@@ -37,7 +37,7 @@ echo "Compilando $(wc -l < "$FUENTES" | tr -d ' ') archivos de la aplicación...
 javac "${OPCIONES[@]}" -d build/clases "@$FUENTES"
 
 # 3) Copiar recursos (interfaz web) y datos semilla dentro del classpath.
-cp -R src/main/resources/. build/clases/
+[ -d src/main/resources ] && cp -R src/main/resources/. build/clases/
 mkdir -p build/clases/semilla
 cp database/semilla/*.tsv build/clases/semilla/ 2>/dev/null || true
 printf 'version=%s\n' "$VERSION" > build/clases/sigsop-version.properties
