@@ -2,8 +2,39 @@
 #  SIGSOP-Lab · archivo de configuración de EJEMPLO
 #  Copie este archivo como config/sigsop.properties y ajuste los valores.
 #  config/sigsop.properties NO se versiona (ver .gitignore).
-#  Cada valor puede sobrescribirse con una variable de entorno, por
-#  ejemplo SIGSOP_SERVIDOR_PUERTO=9090 para servidor.puerto.
+#  Cada valor puede sobrescribirse con una variable de entorno:
+#  SIGSOP_ + clave en mayúsculas con «_» en lugar de «.»
+#  (por ejemplo SIGSOP_SERVIDOR_PUERTO=9090 para servidor.puerto).
 # =====================================================================
-servidor.host=0.0.0.0
+
+# --- Servidor web ---
+# 127.0.0.1 = solo este equipo · 0.0.0.0 = toda la red local (laboratorios)
+servidor.host=127.0.0.1
 servidor.puerto=8080
+servidor.hilos=32
+
+# --- Datos ---
+# archivo = tablas TSV en datos.directorio · memoria = sin persistencia (demostraciones)
+persistencia.tipo=archivo
+datos.directorio=datos
+# Cargar los datos ficticios de demostración si el directorio está vacío
+datos.semilla=true
+
+# --- Seguridad (RNF-03) ---
+sesion.minutosInactividad=30
+seguridad.intentosMaximos=5
+seguridad.minutosBloqueo=15
+seguridad.iteracionesPbkdf2=600000
+# true solo si el sistema se publica detrás de HTTPS
+seguridad.cookieSegura=false
+
+# --- Reglas de negocio ---
+# Horario de atención (RNF-04) usado para calcular minutos hábiles (RN-03)
+horario.dias=lunes,martes,miercoles,jueves,viernes,sabado
+horario.inicio=07:00
+horario.fin=21:00
+reglas.minutosAsignacionAlta=30
+
+# --- Notificaciones (RF-05, cambio CC-02) ---
+# Archivo, dentro de datos.directorio, donde se depositan los correos de aviso
+notificaciones.buzon=correos-salientes.txt

@@ -119,7 +119,8 @@ public final class ServicioReportes {
     private Reporte.Fila fila(Solicitud s, LocalDateTime ahora) {
         return new Reporte.Fila(s.getFolio(), s.getFechaRegistro(), catalogos.nombreLaboratorio(s.getLaboratorioId()),
                 catalogos.nombreEquipo(s.getEquipoId()), catalogos.nombreTipo(s.getTipoFallaId()), s.getPrioridad(),
-                s.getEstado(), usuarios.nombreDe(s.getTecnicoId()), minutosHastaAsignar(s, ahora), estaVencida(s, ahora));
+                s.getEstado(), s.getTecnicoId() == null ? "Sin asignar" : usuarios.nombreDe(s.getTecnicoId()),
+                minutosHastaAsignar(s, ahora), estaVencida(s, ahora));
     }
 
     private long minutosHastaAsignar(Solicitud s, LocalDateTime ahora) {
