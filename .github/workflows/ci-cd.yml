@@ -7,6 +7,8 @@
 #
 #  Cualquier fallo de compilación, de pruebas o de calidad detiene las
 #  etapas siguientes: no se empaqueta ni se libera una versión con errores.
+#  desplegar-pruebas reutiliza desplegar.yml: instala el paquete publicado
+#  en la release, verifica /salud y ejecuta la prueba de humo.
 # =====================================================================
 name: CI/CD SIGSOP-Lab
 
@@ -187,3 +189,14 @@ jobs:
           if [ -f "$NOTAS" ]; then OPCIONES+=(--notes-file "$NOTAS"); else OPCIONES+=(--generate-notes); fi
           if [[ "$GITHUB_REF_NAME" == *-* ]]; then OPCIONES+=(--prerelease); fi
           gh release create "$GITHUB_REF_NAME" liberacion/* "${OPCIONES[@]}"
+
+  desplegar-pruebas:
+    name: Despliegue continuo (entorno de pruebas)
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: liberar
+    permissions:
+      contents: read
+      issues: write
+    uses: ./.github/workflows/desplegar.yml
+    with:
+      version: ${{ github.ref_name }}
