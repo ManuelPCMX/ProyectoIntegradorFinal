@@ -22,7 +22,7 @@ rm -rf build/paquete && mkdir -p "$ETAPA"/{config,database,scripts}
 
 cp "$JAR" "$ETAPA/"
 cp config/*.ejemplo "$ETAPA/config/" 2>/dev/null || true
-cp -R database/. "$ETAPA/database/"
+[ -d database ] && cp -R database/. "$ETAPA/database/"
 for s in ejecutar inicializar-datos respaldar restaurar verificar-salud; do
   for ext in sh ps1; do
     [ -f "scripts/$s.$ext" ] && cp "scripts/$s.$ext" "$ETAPA/scripts/"
