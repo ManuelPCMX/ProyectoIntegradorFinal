@@ -1,0 +1,19 @@
+@startsalt
+scale 2
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 14
+{+
+  {/ <b>SIGSOP-Lab | Inicio | Nueva solicitud | Mis solicitudes | Notificaciones }
+  <b>Nueva solicitud
+  ..
+  {
+  Laboratorio *       | ^Seleccione                ^
+  Equipo *            | ^Sin equipo específico     ^
+  Tipo de falla *     | ^Seleccione                ^
+  Descripción *       | "¿Qué ocurre? ¿Desde cuándo?      "
+  ¿Afecta una clase? * | { () Sí (prioridad Alta) | () No }
+  }
+  ..
+  { [Registrar solicitud] | [Cancelar] }
+}
+@endsalt

@@ -1,0 +1,18 @@
+@startsalt
+scale 2
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 14
+{+
+  <b>Posibles duplicados
+  Ya existe una solicitud abierta de la misma falla.
+  ==
+  {
+    <b>SOL-2026-0006 | Registrada
+    Laboratorio de Redes | LR-PC05
+  }
+  [Es la misma falla: vincularme]
+  ==
+  ¿Es una falla diferente?
+  { [Es distinta: registrar] | [Cancelar] }
+}
+@endsalt

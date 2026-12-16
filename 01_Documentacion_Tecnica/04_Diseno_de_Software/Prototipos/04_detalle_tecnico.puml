@@ -1,0 +1,28 @@
+@startsalt
+scale 2
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 14
+{+
+  <b>Solicitud SOL-2026-0006
+  {
+    {^"Datos"
+      Estado | En atención
+      Prioridad | Alta
+      Equipo | LR-PC05
+    } | {^"Historial"
+      08:57 Registro
+      08:57 Asignación
+      08:58 En atención
+    }
+  }
+  {
+    {^"Cambiar estado"
+      "Comentario (opcional)"
+      [Poner en espera]
+    } | {^"Cerrar solicitud"
+      "Solución aplicada *    "
+      [Cerrar solicitud]
+    }
+  }
+}
+@endsalt

@@ -1,0 +1,60 @@
+---
+titulo: Registro de cambios relevantes
+indice: secciones
+---
+
+## 1. Resumen
+
+Este registro explica los cambios que más afectaron al producto. El historial por versión está en [CHANGELOG.md](CHANGELOG.md).
+
+{{cambios}}
+
+## 2. CC-01 · Inicio de sesión como requisito
+
+| Aspecto | Detalle |
+|---|---|
+| Situación anterior | El SRS v0.1 mencionaba el inicio de sesión solo como caso auxiliar |
+| Cambio | Nuevo requisito RF-10 con criterio de aceptación |
+| Impacto | Historia HU-10, `ServicioAutenticacion`, `GestorDeSesiones` y 4 casos de prueba |
+| Riesgo | Aumentar el alcance; se aceptó porque RNF-03 ya lo exigía |
+| Referencia | [#41](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/41), [#11](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/11), PR #28 |
+
+## 3. CC-02 · Avisos sin SMTP
+
+| Aspecto | Detalle |
+|---|---|
+| Situación anterior | RF-05 pedía enviar un correo en 5 minutos |
+| Cambio | Aviso dentro de la aplicación y mensaje en un buzón de salida |
+| Impacto | `NotificadorEnAplicacion`, pantalla de notificaciones, criterio de RF-05 y CP-15 |
+| Riesgo | Quien no entra a la aplicación no se entera; se documentó como limitación |
+| Referencia | [#25](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/25), PR #26 y PR #28 |
+
+## 4. CC-03 · PDF mediante impresión
+
+| Aspecto | Detalle |
+|---|---|
+| Situación anterior | RF-08 pedía exportar a PDF sin indicar cómo |
+| Cambio | Botón «Imprimir / Guardar como PDF» con una hoja de estilos para impresión |
+| Impacto | Vista del reporte y manual; el producto sigue sin dependencias |
+| Riesgo | El resultado puede variar un poco entre navegadores |
+| Referencia | [#42](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/42), PR #28 |
+
+## 5. CC-04 · Estados con el patrón State
+
+| Aspecto | Detalle |
+|---|---|
+| Situación anterior | Las reglas de estado estaban en 6 `switch` de 2 clases |
+| Cambio | Jerarquía `EstadoDeSolicitud` |
+| Impacto | 6 archivos; `ServicioSolicitudes` baja de 55 a 42 puntos de decisión |
+| Riesgo | Cambiar el comportamiento sin notarlo; se cubrió con CP-43 y CP-47 antes de empezar |
+| Referencia | [#13](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/13), [PR #32](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/pull/32) |
+
+## 6. Corrección de seguridad DEF-05
+
+| Aspecto | Detalle |
+|---|---|
+| Situación anterior | Después de iniciar sesión, `destino=/\sitio` llevaba a un sitio externo |
+| Cambio | `Respuesta.esRutaLocal` acepta solo rutas locales |
+| Impacto | Inicio de sesión; ninguna versión publicada contenía el defecto |
+| Verificación | CP-46 falló antes y pasó después de corregir |
+| Referencia | [#29](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/29), commits `576bbf1` y `f5b1b8b` |

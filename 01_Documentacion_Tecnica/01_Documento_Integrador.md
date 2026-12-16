@@ -1,0 +1,125 @@
+---
+titulo: Documento integrador
+subtitulo: SIGSOP-Lab · Sistema de gestión de solicitudes de soporte técnico de laboratorios
+---
+
+## 1. Resumen
+
+SIGSOP-Lab es una aplicación web para registrar, asignar, atender, cerrar y reportar las fallas de los laboratorios de informática. La versión 1.0.0 está publicada, se instala con un paquete verificable y solo requiere Java 17.
+
+| Indicador | Resultado | Meta |
+|---|---|---|
+| Implementación funcional | 10 de 10 (100 %) | 100 % |
+| Cobertura de trazabilidad | 19 de 19 (100 %) | 100 % |
+| Ejecución de pruebas | 47 de 49 (95.9 %) | 95 % |
+| Aprobación de pruebas | 46 de 47 (97.9 %) | 95 % |
+| Verificación no funcional | 2 de 5 (40 %) | 80 % |
+| Defectos críticos pendientes | 0 | 0 |
+
+**Lo que falta.** La verificación no funcional no alcanza la meta: no se ha probado la usabilidad con personas, no hay un mes de operación para medir la disponibilidad y no se comprobó en Firefox. También están pendientes el video demostrativo y las cuatro aportaciones a proyectos de compañeros.
+
+## 2. Problema y propuesta
+
+Las fallas se reportan por mensajes, llamadas o en persona. No hay registro común, se duplican los reportes y quien avisó no sabe qué pasó. SIGSOP-Lab da un folio a cada falla, avisa si ya fue reportada, asigna un responsable y conserva el historial.
+
+El objetivo general es desarrollar y entregar una aplicación web que permita registrar, asignar, dar seguimiento y cerrar las solicitudes, conservando el historial completo de cada una.
+
+![Inicio de la coordinación en la versión 1.0.0](../04_Manual_de_Usuario/capturas/07-panel-coordinacion.png)
+
+## 3. Proceso de ingeniería
+
+| Etapa | Qué se hizo | Documento |
+|---|---|---|
+| Planeación | Problema, alcance, factibilidad, iteraciones y riesgos | `02_Vision_y_Planeacion` |
+| Requisitos | 10 funcionales, 5 no funcionales y 4 reglas de negocio | `03_Ingenieria_de_Requisitos` |
+| Diseño | Monolito en capas, 13 diagramas de software y diccionario de datos | `04_Diseno_de_Software` |
+| Construcción | 72 clases de Java, sin dependencias externas | `03_Software` |
+| Calidad interna | 4 patrones principales y una refactorización medida | `05_Patrones_y_Calidad_Interna` |
+| Pruebas | 43 automatizadas por cada cambio, más carga, responsividad y operación | `05_Pruebas_y_Calidad` |
+| Liberación | Pipeline, versión 1.0.0, despliegue y rollback | `02_Gestion_CI_CD` |
+| Mantenimiento | Respaldo, limitaciones y evolución | `06_Mantenimiento` |
+
+Se trabajó por iteraciones con issues, ramas y pull requests. La construcción se hizo el 15 y 16 de diciembre de 2026 a partir del SRS v0.1 del 12 de noviembre.
+
+## 4. Requisitos
+
+{{requisitos-resumen}}
+
+Los requisitos provienen de una **entrevista simulada**. Funcionan como supuestos y deben confirmarse con un cliente real.
+
+## 5. Diseño
+
+![Arquitectura general](04_Diseno_de_Software/Arquitectura/arquitectura_general.png)
+
+El dominio no depende de otras capas. Los servicios ejecutan los casos de uso, la persistencia guarda archivos TSV y la capa web genera las páginas. Esta arquitectura es fácil de instalar y probar; a cambio, admite una sola instancia.
+
+El patrón State concentra las reglas del ciclo de vida. Antes estaban en seis `switch`; la refactorización redujo los puntos de decisión de `ServicioSolicitudes` de 55 a 42 y las 43 pruebas pasaron antes y después sin modificarse.
+
+## 6. Pruebas y calidad
+
+{{aceptacion}}
+
+La prueba de carga con 50 usuarios simultáneos dio un percentil 95 de 862 ms en el equipo local y de 186 ms en GitHub Actions, con un límite de 3 s.
+
+Se encontraron cinco defectos y todos están corregidos. El más importante, DEF-05, era una redirección abierta que se detectó en la revisión del código. Se reprodujo con una prueba y el pipeline impidió liberar la versión candidata que lo contenía.
+
+## 7. Entrega y operación
+
+| Hecho | Evidencia |
+|---|---|
+| Liberación bloqueada por una prueba fallida | [Ejecución 49821232713](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49821232713) |
+| Versión 1.0.0 publicada y desplegada en «pruebas» | [Ejecución 49827124020](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49827124020) |
+| Rollback de 1.0.0 a 0.9.0 | [Ejecución 49827672476](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49827672476) |
+
+El entorno «pruebas» es temporal. No hay un servidor permanente.
+
+## 8. Riesgos
+
+{{riesgos}}
+
+## 9. Colaboración
+
+El repositorio acepta aportaciones externas mediante pull request. Hay ocho tareas abiertas y un espacio para que cada compañero documente la suya. Hasta ahora no se han recibido aportaciones ni se han hecho en proyectos de compañeros; el informe de colaboración lo indica.
+
+## 10. Conclusiones individuales
+
+> Borrador basado en los resultados del proyecto. El autor debe revisarlo y completarlo con su propia experiencia antes de entregar.
+
+**José Manuel Carpio Peña**
+
+El proyecto muestra que un requisito solo sirve si se puede comprobar. Varios criterios iniciales parecían claros, pero al construir el sistema surgieron dudas: si los 30 minutos para asignar incluían la noche, o cómo se probaría un correo sin tener un servidor. Precisarlos cambió el diseño y las pruebas.
+
+La refactorización dejó una lección parecida. El código creció 65 líneas, pero las reglas de estado pasaron de seis lugares a uno. Fue posible hacerlo con confianza porque las pruebas describían el comportamiento antes de empezar.
+
+También quedó claro que un pipeline no reemplaza la revisión. Las pruebas pasaban cuando existía la redirección abierta; se descubrió al leer el código. Después, la prueba agregada evitó que esa versión se publicara.
+
+Lo más débil es la validación con personas. El sistema responde rápido y cumple sus reglas, pero aún no se sabe si alguien que no lo conoce puede usarlo sin ayuda. Ese es el siguiente paso antes de pensar en nuevas funciones.
+
+**Reflexión personal del autor:** _(por completar: qué fue lo más difícil, qué haría distinto y qué aprendió)_
+
+## 11. Uso de inteligencia artificial
+
+Se usó Claude Code (Anthropic) como apoyo para programar, escribir pruebas, revisar el código, elaborar diagramas y redactar documentos. Los commits con ese apoyo incluyen la línea `Co-Authored-By`.
+
+| Uso | Cómo se verificó |
+|---|---|
+| Código y pruebas | Compilación sin avisos, 43 pruebas, CodeQL y ejecución en GitHub Actions |
+| Revisión del código | Los hallazgos se reprodujeron antes de corregirlos |
+| Documentos | Los datos se tomaron de ejecuciones, archivos y commits del repositorio |
+| Capturas y mediciones | Se obtuvieron de la aplicación en ejecución |
+
+La IA no hizo entrevistas, pruebas con usuarios ni aportaciones de compañeros, y nada de eso se reporta como realizado. El autor es responsable de comprender y defender el contenido.
+
+## 12. Referencias
+
+- Anthropic. (2026). *Claude Code* [Software]. https://claude.com/claude-code
+- Cockburn, A. (2000). *Writing effective use cases*. Addison-Wesley.
+- Fowler, M. (2002). *Patterns of enterprise application architecture*. Addison-Wesley.
+- Fowler, M. (2018). *Refactoring: Improving the design of existing code* (2.ª ed.). Addison-Wesley.
+- Gamma, E., Helm, R., Johnson, R., y Vlissides, J. (1994). *Design patterns: Elements of reusable object-oriented software*. Addison-Wesley.
+- Humble, J., y Farley, D. (2010). *Continuous delivery: Reliable software releases through build, test, and deployment automation*. Addison-Wesley.
+- International Organization for Standardization. (2018). *Systems and software engineering: Life cycle processes: Requirements engineering* (ISO/IEC/IEEE 29148:2018).
+- Oracle. (2021). *Java Platform, Standard Edition 17 API specification*. https://docs.oracle.com/en/java/javase/17/docs/api/
+- OWASP Foundation. (s. f.). *OWASP cheat sheet series*. https://cheatsheetseries.owasp.org/
+- Pressman, R. S., y Maxim, B. R. (2020). *Software engineering: A practitioner's approach* (9.ª ed.). McGraw-Hill.
+- Sommerville, I. (2016). *Software engineering* (10.ª ed.). Pearson.

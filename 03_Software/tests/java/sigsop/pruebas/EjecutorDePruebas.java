@@ -24,6 +24,7 @@ public final class EjecutorDePruebas {
         PruebasDePersistencia.ejecutar(v);
         PruebasDeConfiguracion.ejecutar(v);
         PruebasWeb.ejecutar(v);
+        PruebasDeCompaneros.ejecutar(v);
         System.exit(v.finalizar() ? 0 : 1);
     }
 }

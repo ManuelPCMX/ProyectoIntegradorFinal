@@ -1,4 +1,4 @@
-CP-42 · Verificación responsiva RNF-05 · SIGSOP-Lab 0.9.0 · 2026-12-16T14:48:47.638Z
+CP-42 · Verificación responsiva RNF-05 · SIGSOP-Lab 1.0.0 · 2026-12-16T18:16:55.746Z
 navegador	ancho	pantalla	HTTP	ancho del contenido	resultado
 Chrome/159.0.8154.60	360	Inicio de sesión	200	360	CUMPLE
 Chrome/159.0.8154.60	360	Registrar solicitud (RF-01)	200	360	CUMPLE

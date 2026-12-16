@@ -1,0 +1,24 @@
+# Ejecuciones del pipeline (gh run list, 2026-12-16)
+id	evento	rama_o_etiqueta	commit	resultado	fecha_utc
+49827672476	workflow_dispatch	main	20adecb	success	2026-12-16T15:04:19Z
+49827124020	push	v1.0.0	20adecb	success	2026-12-16T15:01:50Z
+49827108317	push	main	20adecb	success	2026-12-16T15:01:46Z
+49826607025	pull_request	release/v1.0.0	1b218fa	success	2026-12-16T14:59:34Z
+49825526981	push	main	66cb2c4	success	2026-12-16T14:54:29Z
+49824416416	pull_request	test/rendimiento-y-responsivo	eb13ed7	success	2026-12-16T14:49:19Z
+49824331869	push	main	0b5f694	success	2026-12-16T14:48:55Z
+49823552917	pull_request	refactor/patron-state	a887fe9	success	2026-12-16T14:45:17Z
+49822298617	push	v0.9.0	eac09f3	success	2026-12-16T14:39:22Z
+49822278668	push	main	eac09f3	success	2026-12-16T14:39:17Z
+49821747220	pull_request	feature/interfaz-web	f5b1b8b	success	2026-12-16T14:36:46Z
+49821236538	pull_request	feature/interfaz-web	576bbf1	failure	2026-12-16T14:34:23Z
+49821232713	push	v0.9.0-rc.1	576bbf1	failure	2026-12-16T14:34:22Z
+49580541188	pull_request	feature/interfaz-web	b1551d7	success	2026-12-15T15:47:27Z
+49580266458	pull_request	feature/interfaz-web	c9c0862	success	2026-12-15T15:46:12Z
+49575627891	push	main	06a907b	success	2026-12-15T15:25:23Z
+49573296157	pull_request	feature/dominio-y-persistencia	787b743	success	2026-12-15T15:14:56Z
+49571863263	push	main	b198f37	success	2026-12-15T15:08:26Z
+49571003171	pull_request	ci/pipeline-inicial	17425a4	success	2026-12-15T15:04:34Z
+49569982619	pull_request	ci/pipeline-inicial	23531d2	failure	2026-12-15T15:00:02Z
+49569714513	pull_request	ci/pipeline-inicial	9c5d11b	failure	2026-12-15T14:58:47Z
+49569088128	pull_request	ci/pipeline-inicial	ca09f3b	failure	2026-12-15T14:55:48Z
