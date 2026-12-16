@@ -1,0 +1,117 @@
+@startuml 02_clases_dominio
+!include ../estilo.iuml
+title Clases del dominio y patrón State (paquete sigsop.dominio)
+hide empty members
+class Solicitud {
+  -folio: String {id}
+  -descripcion: String
+  -afectaServicio: boolean
+  -fechaRegistro: LocalDateTime
+  -fechaAsignacion: LocalDateTime [0..1]
+  -fechaCierre: LocalDateTime [0..1]
+  -solucion: String [0..1]
+  +asignar(tecnico, prioridad, momento): TipoEvento
+  +cambiarEstado(destino)
+  +exigirComentable()
+  +cerrar(solucion, autor, momento)
+  +esMismaFalla(laboratorio, equipo, tipo): boolean
+  +restaurar(...)
+}
+enum EstadoSolicitud {
+  REGISTRADA
+  ASIGNADA
+  EN_ATENCION
+  EN_ESPERA
+  CERRADA
+  +etiqueta(): String
+  +estaAbierta(): boolean
+  +comportamiento(): EstadoDeSolicitud
+}
+abstract class EstadoDeSolicitud <<State>> {
+  +destinosDelTecnico(): Set<EstadoSolicitud>
+  +admiteCambios(): boolean
+  +admiteCierre(): boolean
+  ~{abstract} asignar(s, ...): TipoEvento
+  ~cambiarA(s, destino)
+  ~exigirComentable()
+  ~{abstract} cerrar(s, ...)
+}
+class Registrada
+abstract class ConTecnico
+class Asignada
+class EnAtencion
+class EnEspera
+class Cerrada
+enum Prioridad {
+  ALTA
+  MEDIA
+  BAJA
+}
+enum Rol {
+  SOLICITANTE
+  TECNICO
+  COORDINADOR
+  ADMINISTRADOR
+}
+class Usuario {
+  -id: long {id}
+  -nombreUsuario: String
+  -nombreCompleto: String
+  -correo: String
+  -hashContrasena: String
+  -activo: boolean
+  -intentosFallidos: int
+  -bloqueadoHasta: LocalDateTime [0..1]
+  +estaBloqueado(ahora): boolean
+}
+class Laboratorio {
+  -nombre: String
+  -ubicacion: String
+  -activo: boolean
+}
+class Equipo {
+  -codigo: String
+  -descripcion: String
+  -activo: boolean
+}
+class TipoFalla {
+  -nombre: String
+  -activo: boolean
+}
+class EventoHistorial <<record>> {
+  fecha: LocalDateTime
+  tipo: TipoEvento
+  estadoAnterior: EstadoSolicitud
+  estadoNuevo: EstadoSolicitud
+  detalle: String
+}
+class Vinculacion <<record>> {
+  fecha: LocalDateTime
+}
+class Notificacion {
+  -asunto: String
+  -mensaje: String
+  -leida: boolean
+}
+Solicitud "*" --> "1" Usuario : solicitante
+Solicitud "*" --> "0..1" Usuario : técnico
+Solicitud "*" --> "1" Laboratorio
+Solicitud "*" --> "0..1" Equipo
+Solicitud "*" --> "1" TipoFalla
+Solicitud --> "1" EstadoSolicitud : estado
+Solicitud --> "0..1" Prioridad
+Usuario --> "1" Rol
+Laboratorio "1" <-- "*" Equipo
+Solicitud "1" <-- "1..*" EventoHistorial
+Solicitud "1" <-- "*" Vinculacion
+Vinculacion "*" --> "1" Usuario
+Notificacion "*" --> "1" Usuario
+EstadoSolicitud --> "1" EstadoDeSolicitud : delega en
+EstadoDeSolicitud <|-- Registrada
+EstadoDeSolicitud <|-- ConTecnico
+EstadoDeSolicitud <|-- Cerrada
+ConTecnico <|-- Asignada
+ConTecnico <|-- EnAtencion
+ConTecnico <|-- EnEspera
+note bottom of EstadoDeSolicitud : Jerarquía sellada.\nLo no redefinido se rechaza.
+@enduml

@@ -1,0 +1,20 @@
+@startuml 07_estados_solicitud
+!include ../estilo.iuml
+title Máquina de estados de una solicitud
+[*] --> Registrada : registrar [datos completos]
+Registrada --> Asignada : asignar [coordinador]
+Asignada --> EnAtencion : iniciar [técnico asignado]
+EnAtencion --> EnEspera : poner en espera
+EnEspera --> EnAtencion : reanudar
+Asignada --> Cerrada : cerrar [solución]
+EnAtencion --> Cerrada : cerrar [solución]
+EnEspera --> Cerrada : cerrar [solución]
+Cerrada --> [*]
+state "En atención" as EnAtencion
+state "En espera" as EnEspera
+note right of Asignada
+  En Asignada, En atención y En espera:
+  asignar / reasignar técnico (no cambia el estado)
+  En todas menos Cerrada: comentar
+end note
+@enduml

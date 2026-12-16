@@ -1,0 +1,45 @@
+@startuml 04_actividades_atencion
+!include ../estilo.iuml
+title Flujo de atención de una solicitud
+|Solicitante|
+start
+repeat
+  :Capturar laboratorio, equipo,
+  tipo de falla, descripción e impacto;
+  |Sistema|
+  :Validar datos mínimos (RN-01);
+  |Solicitante|
+repeat while (¿Datos válidos?) is (no, mostrar errores) not (sí)
+if (¿Hay solicitudes abiertas similares?) then (sí)
+  |Solicitante|
+  if (¿Es la misma falla?) then (sí)
+    |Sistema|
+    :Vincular a la solicitud existente;
+    stop
+  else (es distinta)
+  endif
+else (no)
+endif
+|Sistema|
+:Crear solicitud «Registrada» con folio;
+:Notificar al solicitante;
+|Coordinador|
+:Asignar técnico y prioridad
+(Alta si hay impacto, RN-03);
+|Sistema|
+:Cambiar a «Asignada» y notificar;
+|Técnico|
+:Iniciar atención;
+while (¿Necesita esperar?) is (sí)
+  :Poner «En espera» con comentario;
+  :Reanudar atención;
+endwhile (no)
+repeat
+  :Describir la solución;
+repeat while (¿Solución de 10 caracteres o más? (RN-04)) is (no) not (sí)
+|Sistema|
+:Cerrar, guardar historial y notificar;
+|Solicitante|
+:Consultar solución e historial;
+stop
+@enduml

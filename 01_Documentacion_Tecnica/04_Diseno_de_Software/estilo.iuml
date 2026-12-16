@@ -1,0 +1,36 @@
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam titleFontSize 17
+skinparam ArrowColor #37474F
+skinparam backgroundColor white
+skinparam roundCorner 8
+skinparam class {
+  BackgroundColor #F5F9FC
+  BorderColor #1F5673
+}
+skinparam rectangle {
+  BackgroundColor #F5F9FC
+  BorderColor #1F5673
+}
+skinparam component {
+  BackgroundColor #F5F9FC
+  BorderColor #1F5673
+}
+skinparam package {
+  BackgroundColor white
+  BorderColor #607D8B
+}
+skinparam note {
+  BackgroundColor #FFF8E1
+  BorderColor #C9A227
+}
+skinparam state {
+  BackgroundColor #F5F9FC
+  BorderColor #1F5673
+}
+skinparam usecase {
+  BackgroundColor #F5F9FC
+  BorderColor #1F5673
+}

@@ -1,0 +1,29 @@
+@startuml 10_paquetes
+!include ../estilo.iuml
+title Paquetes y dependencias (número de import entre paquetes)
+package "sigsop.web\n16 clases" as web {
+}
+package "sigsop.config" as config {
+}
+package "sigsop.servicios" as servicios {
+}
+package "sigsop.notificaciones" as notificaciones {
+}
+package "sigsop.persistencia" as persistencia {
+}
+package "sigsop.dominio\n(sin dependencias)" as dominio {
+}
+web ..> config : 10
+web ..> servicios : 4
+web ..> dominio : 45
+config ..> servicios : 6
+config ..> notificaciones : 3
+config ..> persistencia : 1
+config ..> dominio : 1
+servicios ..> persistencia : 7
+servicios ..> notificaciones : 2
+servicios ..> dominio : 43
+notificaciones ..> persistencia : 5
+notificaciones ..> dominio : 5
+persistencia ..> dominio : 28
+@enduml

@@ -1,0 +1,40 @@
+@startuml 01_casos_de_uso
+!include ../estilo.iuml
+title Casos de uso de SIGSOP-Lab 1.0
+left to right direction
+actor Solicitante as S
+actor Técnico as T
+actor Coordinador as C
+actor Administrador as A
+actor "Buzón de salida\n(correo)" as B
+S <|-- T
+S <|-- C
+S <|-- A
+rectangle "SIGSOP-Lab" {
+  usecase "CU-01 Registrar solicitud" as CU1
+  usecase "Verificar duplicados" as DUP
+  usecase "CU-02 Consultar estado\ne historial" as CU2
+  usecase "CU-03 Asignar o reasignar" as CU3
+  usecase "CU-04 Actualizar seguimiento" as CU4
+  usecase "CU-05 Cerrar solicitud" as CU5
+  usecase "CU-06 Notificar cambios" as CU6
+  usecase "CU-07 Generar reportes" as CU7
+  usecase "CU-08 Gestionar usuarios\ny catálogos" as CU8
+}
+S --> CU1
+S --> CU2
+T --> CU4
+T --> CU5
+C --> CU3
+C --> CU5
+C --> CU7
+A --> CU8
+CU1 ..> DUP : <<include>>
+CU1 ..> CU6 : <<include>>
+CU3 ..> CU6 : <<include>>
+CU5 ..> CU6 : <<include>>
+CU6 --> B
+legend bottom
+  Todos los casos requieren iniciar sesión (RF-10, RNF-03)
+endlegend
+@enduml

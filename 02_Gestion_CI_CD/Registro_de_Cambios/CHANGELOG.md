@@ -3,6 +3,14 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). La numeración sigue [Versionado Semántico](https://semver.org/lang/es/).
 Cada versión enlaza sus issues y pull requests en GitHub.
 
+## [1.0.0] · 2026-12-16
+### Cambiado
+- El ciclo de vida de la solicitud usa el patrón State: `ServicioSolicitudes` baja de 55 a 42 puntos de decisión (#13, PR #32).
+### Agregado
+- Prueba de carga CP-41 para RNF-01, también en el pipeline, y verificación responsiva CP-42 para RNF-05 (#14, PR #33).
+- Pruebas de regresión CP-43 (matriz de estados) y CP-47 (acciones por estado y rol).
+- Diagramas UML y modelos de datos con sus fuentes PlantUML, y capturas de la versión final.
+
 ## [0.9.0] · 2026-12-16
 ### Agregado
 - Interfaz web por rol: registro, duplicados, seguimiento, cierre, historial, avisos, reportes con CSV y administración (#2 a #11, PR #28).
