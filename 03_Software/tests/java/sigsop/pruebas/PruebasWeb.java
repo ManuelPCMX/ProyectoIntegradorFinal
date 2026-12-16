@@ -127,6 +127,13 @@ final class PruebasWeb {
             sonIguales(303, n.get("/").statusCode(), "tras salir ya no hay acceso");
         });
 
+        v.prueba("CP-46", "Tras iniciar sesión solo se redirige a rutas locales: se rechazan //sitio, /\\sitio y URL absolutas (DEF-05)", () -> {
+            for (String destino : new String[] {"//evil.example", "/\\evil.example", "https://evil.example", "/\t/evil.example"}) {
+                sonIguales("/", destinoTrasEntrar(puerto, destino), "destino externo " + destino);
+            }
+            sonIguales("/solicitudes", destinoTrasEntrar(puerto, "/solicitudes"), "destino local");
+        });
+
         v.grupo("Flujos completos por HTTP", "Aceptación");
 
         v.prueba("CP-35", "Flujo completo: registrar → asignar → atender → cerrar → consultar historial y avisos (EA-01, EA-03, EA-07)", () -> {
@@ -225,6 +232,14 @@ final class PruebasWeb {
         HttpResponse<String> r = n.iniciarSesion(usuario, contrasena);
         sonIguales(303, r.statusCode(), "inicio de sesión de " + usuario);
         return n;
+    }
+
+    private static String destinoTrasEntrar(int puerto, String destino) throws Exception {
+        Navegador n = new Navegador(puerto);
+        n.get("/login");
+        HttpResponse<String> r = n.post("/login", Map.of("usuario", "docente1", "contrasena", "Usuario2026", "destino", destino));
+        sonIguales(303, r.statusCode(), "inicio de sesión");
+        return r.headers().firstValue("Location").orElse("");
     }
 
     private static Map<String, String> datosValidos(String descripcion) {
