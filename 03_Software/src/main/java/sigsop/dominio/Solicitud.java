@@ -70,31 +70,98 @@ public final class Solicitud {
     /** @return prioridad, o {@code null} si aún no se define */
     public Prioridad getPrioridad() { return prioridad; }
     /** @param prioridad prioridad definida al asignar */
-    public void setPrioridad(Prioridad prioridad) { this.prioridad = prioridad; }
+    void setPrioridad(Prioridad prioridad) { this.prioridad = prioridad; }
     /** @return estado actual */
     public EstadoSolicitud getEstado() { return estado; }
     /** @param estado nuevo estado */
-    public void setEstado(EstadoSolicitud estado) { this.estado = estado; }
+    void setEstado(EstadoSolicitud estado) { this.estado = estado; }
     /** @return técnico responsable o {@code null} */
     public Long getTecnicoId() { return tecnicoId; }
     /** @param tecnicoId técnico responsable */
-    public void setTecnicoId(Long tecnicoId) { this.tecnicoId = tecnicoId; }
+    void setTecnicoId(Long tecnicoId) { this.tecnicoId = tecnicoId; }
     /** @return fecha y hora de la primera asignación o {@code null} */
     public LocalDateTime getFechaAsignacion() { return fechaAsignacion; }
     /** @param fechaAsignacion fecha y hora de la primera asignación */
-    public void setFechaAsignacion(LocalDateTime fechaAsignacion) { this.fechaAsignacion = fechaAsignacion; }
+    void setFechaAsignacion(LocalDateTime fechaAsignacion) { this.fechaAsignacion = fechaAsignacion; }
     /** @return fecha y hora de cierre o {@code null} */
     public LocalDateTime getFechaCierre() { return fechaCierre; }
     /** @param fechaCierre fecha y hora de cierre */
-    public void setFechaCierre(LocalDateTime fechaCierre) { this.fechaCierre = fechaCierre; }
+    void setFechaCierre(LocalDateTime fechaCierre) { this.fechaCierre = fechaCierre; }
     /** @return solución registrada al cerrar o {@code null} */
     public String getSolucion() { return solucion; }
     /** @param solucion solución aplicada */
-    public void setSolucion(String solucion) { this.solucion = solucion; }
+    void setSolucion(String solucion) { this.solucion = solucion; }
     /** @return usuario que cerró la solicitud o {@code null} */
     public Long getCerradaPorId() { return cerradaPorId; }
     /** @param cerradaPorId usuario que cerró la solicitud */
-    public void setCerradaPorId(Long cerradaPorId) { this.cerradaPorId = cerradaPorId; }
+    void setCerradaPorId(Long cerradaPorId) { this.cerradaPorId = cerradaPorId; }
+
+    /**
+     * Asigna o reasigna la solicitud según las reglas de su estado.
+     *
+     * @param tecnico  técnico responsable
+     * @param nueva    prioridad ya validada (RN-03)
+     * @param momento  fecha y hora
+     * @return {@link TipoEvento#ASIGNACION} o {@link TipoEvento#REASIGNACION}
+     * @throws OperacionNoPermitida si el estado no lo admite
+     */
+    public TipoEvento asignar(long tecnico, Prioridad nueva, LocalDateTime momento) {
+        return estado.comportamiento().asignar(this, tecnico, nueva, momento);
+    }
+
+    /**
+     * Cambia el estado por decisión del técnico (RF-04).
+     *
+     * @param destino estado destino
+     * @throws OperacionNoPermitida si la transición no existe
+     */
+    public void cambiarEstado(EstadoSolicitud destino) {
+        estado.comportamiento().cambiarA(this, destino);
+    }
+
+    /**
+     * Comprueba que la solicitud admite comentarios.
+     *
+     * @throws OperacionNoPermitida si está cerrada
+     */
+    public void exigirComentable() {
+        estado.comportamiento().exigirComentable();
+    }
+
+    /**
+     * Cierra la solicitud con su solución (RN-04).
+     *
+     * @param aplicada solución aplicada
+     * @param autor    usuario que cierra
+     * @param momento  fecha y hora
+     * @throws OperacionNoPermitida si el estado no lo admite
+     */
+    public void cerrar(String aplicada, long autor, LocalDateTime momento) {
+        estado.comportamiento().cerrar(this, aplicada, autor, momento);
+    }
+
+    /**
+     * Restaura los datos de seguimiento leídos de la persistencia, sin aplicar las
+     * reglas de transición. Es la única forma de fijar el estado desde otro paquete.
+     *
+     * @param guardado   estado guardado
+     * @param nivel      prioridad o {@code null}
+     * @param tecnico    técnico o {@code null}
+     * @param asignacion fecha de asignación o {@code null}
+     * @param cierre     fecha de cierre o {@code null}
+     * @param aplicada   solución o {@code null}
+     * @param autor      usuario que cerró o {@code null}
+     */
+    public void restaurar(EstadoSolicitud guardado, Prioridad nivel, Long tecnico, LocalDateTime asignacion,
+                          LocalDateTime cierre, String aplicada, Long autor) {
+        this.estado = guardado;
+        this.prioridad = nivel;
+        this.tecnicoId = tecnico;
+        this.fechaAsignacion = asignacion;
+        this.fechaCierre = cierre;
+        this.solucion = aplicada;
+        this.cerradaPorId = autor;
+    }
 
     /**
      * Indica si la solicitud describe la misma falla que otra: mismo laboratorio,

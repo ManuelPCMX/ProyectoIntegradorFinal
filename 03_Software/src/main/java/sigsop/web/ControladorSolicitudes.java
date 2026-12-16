@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
 import sigsop.config.Contenedor;
 import sigsop.dominio.Equipo;
 import sigsop.dominio.ErrorDeValidacion;
+import sigsop.dominio.EstadoDeSolicitud;
 import sigsop.dominio.EstadoSolicitud;
 import sigsop.dominio.EventoHistorial;
 import sigsop.dominio.Laboratorio;
@@ -301,28 +302,26 @@ public final class ControladorSolicitudes {
         }
         String base = "/solicitudes/" + e(s.getFolio());
         StringBuilder a = new StringBuilder("<section class=\"tarjeta\"><h2>Acciones</h2><div class=\"rejilla-acciones\">");
-        switch (s.getEstado()) {
-            case REGISTRADA, ASIGNADA, EN_ATENCION, EN_ESPERA -> {
-                if (coordinador) {
-                    a.append(formularioAsignar(p, s, base));
-                }
-                if (tecnicoAsignado) {
-                    a.append(formularioEstado(p, s, base));
-                }
-                a.append("<form method=\"post\" action=\"").append(base).append("/comentario\" class=\"formulario\">").append(Html.csrf(p))
-                 .append("<h3>Agregar comentario</h3><label for=\"comentario\">Comentario de avance</label>")
-                 .append("<textarea id=\"comentario\" name=\"comentario\" rows=\"2\" maxlength=\"1000\" required></textarea>")
-                 .append("<button type=\"submit\" class=\"boton\">Agregar comentario</button></form>");
-                if (s.getEstado() != EstadoSolicitud.REGISTRADA) {
-                    a.append("<form method=\"post\" action=\"").append(base).append("/cerrar\" class=\"formulario\">").append(Html.csrf(p))
-                     .append("<h3>Cerrar solicitud</h3><label for=\"solucion\">Solución aplicada <span class=\"obligatorio\">*</span></label>")
-                     .append("<textarea id=\"solucion\" name=\"solucion\" rows=\"3\" minlength=\"10\" maxlength=\"1000\" required></textarea>")
-                     .append("<button type=\"submit\" class=\"boton peligro\" data-confirmar=\"¿Cerrar la solicitud ")
-                     .append(e(s.getFolio())).append("?\">Cerrar solicitud</button></form>");
-                }
-            }
-            case CERRADA -> a.append("<p class=\"nota\">La solicitud está cerrada; no admite más cambios.</p>");
-            default -> throw new IllegalStateException("Estado desconocido");
+        EstadoDeSolicitud estado = s.getEstado().comportamiento();
+        if (!estado.admiteCambios()) {
+            return a.append("<p class=\"nota\">La solicitud está cerrada; no admite más cambios.</p></div></section>").toString();
+        }
+        if (coordinador) {
+            a.append(formularioAsignar(p, s, base));
+        }
+        if (tecnicoAsignado) {
+            estado.destinosDelTecnico().forEach(destino -> a.append(formularioEstado(p, destino, base)));
+        }
+        a.append("<form method=\"post\" action=\"").append(base).append("/comentario\" class=\"formulario\">").append(Html.csrf(p))
+         .append("<h3>Agregar comentario</h3><label for=\"comentario\">Comentario de avance</label>")
+         .append("<textarea id=\"comentario\" name=\"comentario\" rows=\"2\" maxlength=\"1000\" required></textarea>")
+         .append("<button type=\"submit\" class=\"boton\">Agregar comentario</button></form>");
+        if (estado.admiteCierre()) {
+            a.append("<form method=\"post\" action=\"").append(base).append("/cerrar\" class=\"formulario\">").append(Html.csrf(p))
+             .append("<h3>Cerrar solicitud</h3><label for=\"solucion\">Solución aplicada <span class=\"obligatorio\">*</span></label>")
+             .append("<textarea id=\"solucion\" name=\"solucion\" rows=\"3\" minlength=\"10\" maxlength=\"1000\" required></textarea>")
+             .append("<button type=\"submit\" class=\"boton peligro\" data-confirmar=\"¿Cerrar la solicitud ")
+             .append(e(s.getFolio())).append("?\">Cerrar solicitud</button></form>");
         }
         return a.append("</div></section>").toString();
     }
@@ -346,24 +345,10 @@ public final class ControladorSolicitudes {
         return f.append("<button type=\"submit\" class=\"boton primario\">Guardar asignación</button></form>").toString();
     }
 
-    private String formularioEstado(Peticion p, Solicitud s, String base) {
-        String destino;
-        String texto;
-        switch (s.getEstado()) {
-            case ASIGNADA, EN_ESPERA -> {
-                destino = EstadoSolicitud.EN_ATENCION.name();
-                texto = "Iniciar / reanudar atención";
-            }
-            case EN_ATENCION -> {
-                destino = EstadoSolicitud.EN_ESPERA.name();
-                texto = "Poner en espera";
-            }
-            default -> {
-                return "";
-            }
-        }
+    private String formularioEstado(Peticion p, EstadoSolicitud destino, String base) {
+        String texto = destino == EstadoSolicitud.EN_ESPERA ? "Poner en espera" : "Iniciar / reanudar atención";
         return "<form method=\"post\" action=\"" + base + "/estado\" class=\"formulario\">" + Html.csrf(p)
-                + "<h3>Cambiar estado</h3><input type=\"hidden\" name=\"estado\" value=\"" + destino + "\">"
+                + "<h3>Cambiar estado</h3><input type=\"hidden\" name=\"estado\" value=\"" + destino.name() + "\">"
                 + "<label for=\"comentarioEstado\">Comentario (opcional)</label>"
                 + "<textarea id=\"comentarioEstado\" name=\"comentario\" rows=\"2\" maxlength=\"1000\"></textarea>"
                 + "<button type=\"submit\" class=\"boton primario\">" + e(texto) + "</button></form>";
