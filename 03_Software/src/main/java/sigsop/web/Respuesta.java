@@ -41,13 +41,26 @@ public final class Respuesta {
     }
 
     /**
+     * Indica si un destino es una ruta de este mismo sitio. Rechaza «//sitio» y
+     * «/\sitio» (los navegadores tratan la barra invertida como «/») y los
+     * caracteres de control, que el navegador descarta al interpretar la URL.
+     *
+     * @param destino destino propuesto (puede ser {@code null})
+     * @return {@code true} si es seguro redirigir a él
+     */
+    public static boolean esRutaLocal(String destino) {
+        return destino != null && destino.startsWith("/") && !destino.startsWith("//")
+                && destino.chars().noneMatch(c -> c == '\\' || Character.isISOControl(c));
+    }
+
+    /**
      * Redirección «303 See Other» (patrón Post/Redirect/Get).
      *
      * @param destino ruta local
      * @return respuesta
      */
     public static Respuesta redirigir(String destino) {
-        if (!destino.startsWith("/") || destino.startsWith("//")) {
+        if (!esRutaLocal(destino)) {
             throw new IllegalArgumentException("Solo se permiten redirecciones locales");
         }
         Map<String, String> cabeceras = new LinkedHashMap<>();

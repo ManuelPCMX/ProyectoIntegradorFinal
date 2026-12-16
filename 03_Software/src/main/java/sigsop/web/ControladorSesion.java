@@ -58,8 +58,7 @@ public final class ControladorSesion {
             p.agregarCookie(ServidorWeb.cookieDeSesion(nueva, cookieSegura));
             nueva.avisar("exito", "Bienvenido(a), " + u.getNombreCompleto() + ".");
             String destino = p.campo("destino");
-            boolean destinoLocal = destino != null && destino.startsWith("/") && !destino.startsWith("//")
-                    && !destino.startsWith("/login");
+            boolean destinoLocal = Respuesta.esRutaLocal(destino) && !destino.startsWith("/login");
             return Respuesta.redirigir(destinoLocal ? destino : "/");
         } catch (OperacionNoPermitida ex) {
             Pagina pagina = paginaLogin(p, usuario, ex.getMessage(), 401);

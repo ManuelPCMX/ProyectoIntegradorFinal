@@ -14,8 +14,8 @@ Versión preliminar para validar con los usuarios en el entorno de pruebas. Incl
 - Scripts de operación: ejecutar, verificar la salud, prueba de humo, respaldar, restaurar, desplegar y revertir.
 
 ### Calidad
-- 40 pruebas automatizadas aprobadas (CP-01 a CP-40), sin avisos de lint ni de doclint, sin secretos y sin dependencias externas.
-- Defectos corregidos en esta versión: DEF-01 (#22), DEF-02 (#23), DEF-03 (#24) y DEF-04 (#27).
+- 41 pruebas automatizadas aprobadas (CP-01 a CP-40 y CP-46), sin avisos de lint ni de doclint, sin secretos y sin dependencias externas.
+- Defectos corregidos en esta versión: DEF-01 (#22), DEF-02 (#23), DEF-03 (#24), DEF-04 (#27) y DEF-05 (#29, seguridad: redirección abierta).
 
 ### Limitaciones conocidas
 - No se ha refactorizado a State ni se ha hecho la prueba de carga: ambas se planean para la versión 1.0.0 (#13, #14).

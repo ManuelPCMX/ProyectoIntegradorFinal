@@ -39,7 +39,7 @@ externas, frameworks ni base de datos. Los datos se guardan en archivos TSV.
 ```bash
 cd 03_Software
 ./scripts/construir.sh          # compila con -Xlint:all -Werror y genera dist/sigsop-lab-<v>.jar
-./scripts/probar.sh             # 40 pruebas automatizadas; registro en build/reportes/
+./scripts/probar.sh             # pruebas automatizadas; registro en build/reportes/
 ./scripts/verificar-calidad.sh  # lint + doclint, búsqueda de secretos, dependencias y métricas
 ./scripts/empaquetar.sh         # dist/sigsop-lab-<v>.zip + SHA256SUMS.txt
 ./scripts/ejecutar.sh           # inicia la versión construida
@@ -97,7 +97,7 @@ Los procedimientos completos están en el plan de despliegue y el plan de rollba
 │   ├── servicios/           casos de uso, autenticación y reportes
 │   └── web/                 servidor HTTP, sesiones, filtros (Decorator), controladores y vistas
 ├── src/main/resources/web/  estilos.css y app.js
-├── tests/java/sigsop/pruebas/  ejecutor de pruebas propio y casos CP-01 a CP-40
+├── tests/java/sigsop/pruebas/  ejecutor de pruebas propio y casos de prueba CP-NN
 ├── config/                  sigsop.properties.ejemplo
 ├── database/                semilla ficticia (TSV) y descripción del modelo físico
 └── scripts/                 construcción, pruebas, calidad, empaquetado y operación

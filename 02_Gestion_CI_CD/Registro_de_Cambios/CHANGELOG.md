@@ -3,17 +3,18 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). La numeración sigue [Versionado Semántico](https://semver.org/lang/es/).
 Cada versión enlaza sus issues y pull requests en GitHub.
 
-## [0.9.0] · 2026-12-15
+## [0.9.0] · 2026-12-16
 ### Agregado
 - Interfaz web por rol: registro, duplicados, seguimiento, cierre, historial, avisos, reportes con CSV y administración (#2 a #11, PR #28).
 - Seguridad web: sesiones rotadas y con expiración, CSRF, CSP, escape de HTML, límite de cuerpo y control de acceso por rol (RNF-03).
 - Scripts de operación (.sh y .ps1): ejecutar, verificar la salud, prueba de humo, respaldar, restaurar, inicializar datos limpios, desplegar con reversión automática, revertir y detener.
 - Despliegue continuo en el entorno «pruebas» (`desplegar.yml`) con simulacro de rollback.
-- Pruebas CP-30 a CP-40 por HTTP real.
+- Pruebas CP-30 a CP-40 y CP-46 por HTTP real.
 ### Cambiado
 - RF-05: los avisos se entregan en la aplicación y en un buzón de salida, sin SMTP (CC-02, #25).
 ### Corregido
 - DEF-04 (#27): la construcción local en Windows fallaba al generar el JAR.
+- DEF-05 (#29): la página de inicio de sesión aceptaba destinos como `/\sitio`, que llevaban a un sitio externo (redirección abierta).
 
 ## [0.1.0] · 2026-12-15 (sin liberar)
 ### Agregado
