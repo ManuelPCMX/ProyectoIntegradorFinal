@@ -1,0 +1,16 @@
+Ejecución fallida controlada: https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49821232713
+Etiqueta v0.9.0-rc.1 · commit 576bbf1 · failure
+
+success	Construcción (JDK 17)
+success	Construcción (JDK 21)
+failure	Pruebas automatizadas
+success	Análisis estático de seguridad (CodeQL)
+success	Calidad y seguridad (lint, doclint, secretos, dependencias)
+skipped	Empaquetado del artefacto distribuible
+skipped	Liberación (GitHub Release)
+skipped	Despliegue continuo (entorno de pruebas)
+
+2026-12-16T14:35:02.1085137Z   [FALLO] CP-46    Tras iniciar sesión solo se redirige a rutas locales: se rechazan //sitio, /\sitio y URL absolutas (DEF-05) -> AssertionError: destino externo /\evil.example (esperado: /, obtenido: /\evil.example)
+2026-12-16T14:35:04.1689489Z Pruebas ejecutadas: 41 · aprobadas: 40 · fallidas: 1
+2026-12-16T14:35:04.1691070Z   FALLÓ CP-46 · Tras iniciar sesión solo se redirige a rutas locales: se rechazan //sitio, /\sitio y URL absolutas (DEF-05) -> AssertionError: destino externo /\evil.example (esperado: /, obtenido: /\evil.example)
+2026-12-16T14:35:04.5025200Z ##[error]Process completed with exit code 1.

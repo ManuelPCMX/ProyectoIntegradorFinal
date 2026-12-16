@@ -1,0 +1,75 @@
+
+== Registro de solicitudes (CU-01) (Unitaria) ==
+  [OK]    CP-01    Con datos completos se crea la solicitud con folio único y estado «Registrada» (RF-01) (154 ms)
+  [OK]    CP-02    Si faltan datos obligatorios no se guarda y se indica cada campo faltante (RN-01, A1) (6 ms)
+  [OK]    CP-03    Rechaza un equipo de otro laboratorio y un laboratorio inactivo (entrada inválida) (10 ms)
+  [OK]    CP-04    Condiciones límite de la descripción: 9 y 1001 caracteres se rechazan; 10 y 1000 se aceptan (8 ms)
+
+== Detección de duplicados (RF-02) (Integración) ==
+  [OK]    CP-05    Con una solicitud abierta de la misma falla se muestran duplicados y se permite vincular (11 ms)
+  [OK]    CP-06    «Es distinta»: se registra y la decisión queda en el historial; una cerrada no cuenta como duplicado (11 ms)
+
+== Asignación (CU-03) (Unitaria) ==
+  [OK]    CP-07    Al asignar cambia a «Asignada» y registra técnico, prioridad, fecha y hora (RF-03) (5 ms)
+  [OK]    CP-08    Con impacto la prioridad es Alta aunque se elija otra; sin impacto no se admite Alta (RN-03) (6 ms)
+  [OK]    CP-09    Solo el coordinador asigna y reasigna; la reasignación queda en el historial (RN-02) (11 ms)
+
+== Seguimiento y cierre (CU-04, CU-05) (Unitaria) ==
+  [OK]    CP-10    El técnico asignado cambia a «En atención» y «En espera» con comentario, autor y fecha (RF-04) (4 ms)
+  [OK]    CP-11    Transiciones no permitidas se rechazan (máquina de estados) (11 ms)
+  [OK]    CP-12    El técnico ve solo sus solicitudes asignadas y no puede actuar sobre las de otro técnico (RF-04) (8 ms)
+  [OK]    CP-13    No se puede cerrar sin describir la solución (RN-04, EA-04) (4 ms)
+  [OK]    CP-14    Cierre por técnico asignado o coordinador: guarda solución, fecha, hora y responsable (RF-07) (4 ms)
+
+== Notificaciones y consulta (CU-06, CU-02) (Integración) ==
+  [OK]    CP-15    Se notifica al solicitante y a los vinculados al registrar, asignar y cerrar (RF-05) (5 ms)
+  [OK]    CP-16    Un solicitante ve únicamente sus solicitudes y las vinculadas, con historial (RF-06, EA-05) (4 ms)
+
+== Ciclo de vida de la solicitud (matriz de estados) (Regresión) ==
+  [OK]    CP-43    Matriz completa de 5 estados por 8 operaciones: resultado, historial y mensajes (regresión de State, T-03) (118 ms)
+
+== Horario de atención y RN-03 (Unitaria) ==
+  [OK]    CP-17    Minutos hábiles: límite 30/31, fuera de horario, fin de jornada y domingo no cuentan (RN-03) (0 ms)
+
+== Reportes de atención (CU-07) (Integración) ==
+  [OK]    CP-18    El reporte filtra por periodo, laboratorio, técnico y estado; totales coinciden y marca vencidas (RF-08, EA-06) (11 ms)
+  [OK]    CP-19    La exportación CSV incluye todas las filas y neutraliza fórmulas (inyección CSV) (4 ms)
+
+== Administración de usuarios y catálogos (CU-08) (Funcional) ==
+  [OK]    CP-20    El administrador da de alta y modifica usuarios con validación de datos (RF-09) (6 ms)
+  [OK]    CP-21    Un usuario dado de baja no inicia sesión y su historial se conserva (RF-09, EA-08) (3 ms)
+  [OK]    CP-22    Catálogos: alta, modificación y baja lógica; lo inactivo no se ofrece ni se acepta al registrar (RF-09) (7 ms)
+
+== Autenticación y contraseñas (Seguridad) ==
+  [OK]    CP-23    Inicio de sesión: credenciales válidas entran; inválidas reciben un mensaje genérico (RF-10) (3 ms)
+  [OK]    CP-24    Tras 5 intentos fallidos la cuenta se bloquea 15 minutos, incluso con la contraseña correcta (RNF-03) (6 ms)
+  [OK]    CP-25    Las contraseñas se guardan con PBKDF2 y sal única; se verifican y se exige la política mínima (RNF-03) (7 ms)
+
+== Persistencia en archivos (Integración) ==
+  [OK]    CP-26    Los datos se recuperan tras reiniciar; tabuladores, saltos de línea y tildes se conservan (17 ms)
+  [OK]    CP-27    La reescritura de tablas es atómica: no deja temporales y la tabla queda legible (4 ms)
+  [OK]    CP-28    La semilla ficticia se carga en un directorio vacío y nunca sobrescribe datos existentes (16 ms)
+
+== Configuración y versión (Unitaria) ==
+  [OK]    CP-29    Configuración: entorno > archivo > omisión; valores inválidos fallan con mensaje claro; versión legible (2 ms)
+
+== Control de acceso y seguridad web (Seguridad) ==
+  [OK]    CP-30    Sin sesión no hay acceso: las páginas redirigen al inicio de sesión y los envíos se rechazan (RNF-03) (736 ms)
+  [OK]    CP-31    Cada rol solo accede a sus funciones: un solicitante recibe «Acceso denegado» (403) (RNF-03) (775 ms)
+  [OK]    CP-32    Los formularios sin token CSRF válido se rechazan con 403 (incluido el inicio de sesión) (313 ms)
+  [OK]    CP-33    El texto capturado se muestra escapado: no se ejecuta HTML ni JavaScript (XSS) (232 ms)
+  [OK]    CP-34    Cabeceras de seguridad, cookie HttpOnly/SameSite y nueva sesión al autenticarse (fijación de sesión) (227 ms)
+  [OK]    CP-46    Tras iniciar sesión solo se redirige a rutas locales: se rechazan //sitio, /\sitio y URL absolutas (DEF-05) (702 ms)
+
+== Flujos completos por HTTP (Aceptación) ==
+  [OK]    CP-35    Flujo completo: registrar → asignar → atender → cerrar → consultar historial y avisos (EA-01, EA-03, EA-07) (907 ms)
+  [OK]    CP-36    Un formulario incompleto responde 422, marca los campos y conserva lo capturado (CU-01 A1) (221 ms)
+  [OK]    CP-37    El punto de salud responde OK con la versión liberada (operación y verificación de despliegue) (2 ms)
+  [OK]    CP-38    Errores previsibles: 404 y 405 sin detalles internos, 400 para datos mal formados y 413 para cuerpos enormes (434 ms)
+  [OK]    CP-47    La pantalla de detalle ofrece solo las acciones válidas para cada estado y rol (regresión de State, T-03) (903 ms)
+  [OK]    CP-39    La sesión expira tras 30 minutos de inactividad (RNF-03) (263 ms)
+  [OK]    CP-40    El coordinador exporta el reporte filtrado a CSV (RF-08) (267 ms)
+
+----------------------------------------------------------------------
+Pruebas ejecutadas: 43 · aprobadas: 43 · fallidas: 0
+----------------------------------------------------------------------

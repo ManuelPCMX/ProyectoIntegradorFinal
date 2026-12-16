@@ -1,0 +1,11 @@
+Liberación de la versión final: https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49827124020
+Etiqueta v1.0.0 · commit 20adecb · success
+
+success	Construcción (JDK 17)
+success	Construcción (JDK 21)
+success	Calidad y seguridad (lint, doclint, secretos, dependencias)
+success	Pruebas automatizadas
+success	Análisis estático de seguridad (CodeQL)
+success	Empaquetado del artefacto distribuible
+success	Liberación (GitHub Release)
+success	Despliegue continuo (entorno de pruebas) / Desplegar v1.0.0 en «pruebas»

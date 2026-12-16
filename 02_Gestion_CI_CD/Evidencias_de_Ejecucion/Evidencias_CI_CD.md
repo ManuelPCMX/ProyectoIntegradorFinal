@@ -1,0 +1,58 @@
+---
+titulo: Evidencias de ejecución de CI/CD
+indice: secciones
+---
+
+## 1. Resumen
+
+| Evidencia | Ejecución | Resultado |
+|---|---|---|
+| Liberación bloqueada por una prueba | [49821232713](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49821232713) | Fallida, como se esperaba |
+| Corrección del defecto | [49821747220](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49821747220) | Correcta |
+| Liberación y despliegue de 1.0.0 | [49827124020](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49827124020) | Correcta, 8 trabajos |
+| Rollback de 1.0.0 a 0.9.0 | [49827672476](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49827672476) | Correcta |
+
+La lista completa está en [ejecuciones.tsv](ejecuciones.tsv): incluye también los tres primeros intentos, que fallaron por DEF-01 y DEF-02.
+
+## 2. Una versión defectuosa no se libera
+
+Al revisar el PR #28 se encontró una redirección abierta (DEF-05). Primero se escribió la prueba CP-46, que la reproduce, y se publicó la etiqueta candidata `v0.9.0-rc.1` **sin corregir el defecto**. La prueba falló y el pipeline omitió el empaquetado, la liberación y el despliegue.
+
+![Ejecución fallida controlada de la versión candidata](01-liberacion-bloqueada.png)
+
+```text
+Pruebas ejecutadas: 41 · aprobadas: 40 · fallidas: 1
+FALLÓ CP-46 · destino externo /\evil.example
+```
+
+El detalle está en [liberacion-bloqueada.txt](liberacion-bloqueada.txt).
+
+## 3. Corrección
+
+El commit `f5b1b8b` limita la redirección a rutas locales. La misma suite pasó completa.
+
+![Ejecución correcta después de corregir DEF-05](02-correccion-exitosa.png)
+
+## 4. Liberación de la versión 1.0.0
+
+![Ejecución de la etiqueta v1.0.0](03-liberacion-v1.0.0.png)
+
+![Release 1.0.0 con sus artefactos](05-release-v1.0.0.png)
+
+## 5. Rollback
+
+El flujo desplegó 0.9.0, actualizó a 1.0.0 y regresó a 0.9.0. Después de cada paso comprobó la versión en `/salud`.
+
+| Hora (UTC) | Acción | Versión | Desde | Resultado |
+|---|---|---|---|---|
+| 15:04:36 | Despliegue | 0.9.0 | Ninguna | Exitoso |
+| 15:04:38 | Despliegue | 1.0.0 | 0.9.0 | Exitoso |
+| 15:04:41 | Reversión | 0.9.0 | 1.0.0 | Exitoso |
+
+![Ejecución del simulacro de rollback](04-rollback.png)
+
+## 6. Revisión técnica
+
+El PR #28 incluye una revisión con tres hallazgos: DEF-05, MEJ-01 y MEJ-02. Es una autorrevisión con apoyo de IA y no sustituye la de un compañero.
+
+![Pull request 28](06-revision-pr-28.png)
