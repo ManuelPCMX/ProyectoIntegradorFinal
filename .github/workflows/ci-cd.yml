@@ -68,6 +68,8 @@ jobs:
           java-version: "17"
       - name: Ejecutar pruebas unitarias, de integración, funcionales y de seguridad
         run: ./scripts/probar.sh
+      - name: Prueba de carga (RNF-01, 50 usuarios concurrentes)
+        run: ./scripts/prueba-carga.sh
       - name: Resumen de resultados
         if: always()
         run: |
@@ -76,6 +78,7 @@ jobs:
               echo "### Resultados de pruebas · commit \`${GITHUB_SHA::7}\`"
               echo '```'
               grep -E '^(Pruebas ejecutadas|  FALLÓ)' build/reportes/resultados-pruebas.txt || true
+              grep -E '^Criterio' build/reportes/prueba-carga.txt 2>/dev/null || true
               echo '```'
             } >> "$GITHUB_STEP_SUMMARY"
           fi

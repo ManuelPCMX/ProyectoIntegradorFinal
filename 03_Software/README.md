@@ -40,6 +40,7 @@ externas, frameworks ni base de datos. Los datos se guardan en archivos TSV.
 cd 03_Software
 ./scripts/construir.sh          # compila con -Xlint:all -Werror y genera dist/sigsop-lab-<v>.jar
 ./scripts/probar.sh             # pruebas automatizadas; registro en build/reportes/
+./scripts/prueba-carga.sh       # RNF-01: 50 usuarios concurrentes, p95 <= 3 s
 ./scripts/verificar-calidad.sh  # lint + doclint, búsqueda de secretos, dependencias y métricas
 ./scripts/empaquetar.sh         # dist/sigsop-lab-<v>.zip + SHA256SUMS.txt
 ./scripts/ejecutar.sh           # inicia la versión construida
