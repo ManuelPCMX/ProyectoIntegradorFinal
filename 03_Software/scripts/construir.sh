@@ -48,6 +48,9 @@ echo "Compilando $(wc -l < "$PRUEBAS" | tr -d ' ') archivos de pruebas..."
 javac "${OPCIONES[@]}" -cp build/clases -d build/pruebas "@$PRUEBAS"
 
 # 5) Empaquetar el JAR ejecutable.
-jar --create --file "$JAR" --main-class sigsop.Aplicacion -C build/clases .
+# En Windows la herramienta jar falla con AccessDeniedException al mover su archivo
+# temporal desde %TEMP% (DEF-04); se usa un directorio temporal dentro de build/.
+mkdir -p build/tmp
+jar -J-Djava.io.tmpdir=build/tmp --create --file "$JAR" --main-class sigsop.Aplicacion -C build/clases .
 echo "JAR generado: $JAR ($(wc -c < "$JAR" | tr -d ' ') bytes)"
 echo "Construcción exitosa."

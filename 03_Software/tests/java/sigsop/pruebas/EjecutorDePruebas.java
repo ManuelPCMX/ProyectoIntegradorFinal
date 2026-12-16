@@ -22,6 +22,7 @@ public final class EjecutorDePruebas {
         PruebasDeSeguridad.ejecutar(v);
         PruebasDePersistencia.ejecutar(v);
         PruebasDeConfiguracion.ejecutar(v);
+        PruebasWeb.ejecutar(v);
         System.exit(v.finalizar() ? 0 : 1);
     }
 }

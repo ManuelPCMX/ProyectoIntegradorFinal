@@ -1,0 +1,142 @@
+# =====================================================================
+#  SIGSOP-Lab · Despliegue continuo en el entorno «pruebas»
+#
+#  Se invoca automáticamente desde ci-cd.yml después de publicar una
+#  release (etiqueta vX.Y.Z) o manualmente (workflow_dispatch) para:
+#    · desplegar cualquier versión liberada, o
+#    · ejecutar un simulacro de ROLLBACK: se despliega «version» y a
+#      continuación se revierte a «revertir_a», verificando que /salud
+#      informa la versión anterior.
+#
+#  El entorno «pruebas» es efímero: vive en el ejecutor de GitHub
+#  Actions durante el job (no hay un servidor permanente). Se despliega
+#  el MISMO paquete publicado en la release, verificado con SHA-256, con
+#  los mismos scripts que se usan en un servidor real (scripts/desplegar.sh,
+#  scripts/revertir.sh), y la evidencia queda en el resumen del job y en
+#  un artefacto descargable.
+# =====================================================================
+name: Despliegue en pruebas
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        description: Etiqueta liberada a desplegar (vX.Y.Z)
+        required: true
+        type: string
+      revertir_a:
+        description: Etiqueta a la que se revierte después (simulacro de rollback)
+        required: false
+        type: string
+        default: ""
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Etiqueta liberada a desplegar (por ejemplo v1.0.0)
+        required: true
+        type: string
+      revertir_a:
+        description: "Opcional: etiqueta a la que se revierte después (simulacro de rollback, por ejemplo v0.9.0)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: despliegue-pruebas
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+    working-directory: 03_Software
+
+jobs:
+  desplegar:
+    name: Desplegar ${{ inputs.version }} en «pruebas»${{ inputs.revertir_a != '' && format(' y revertir a {0}', inputs.revertir_a) || '' }}
+    runs-on: ubuntu-latest
+    environment: pruebas
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION_ETIQUETA: ${{ inputs.version }}
+      REVERTIR_A: ${{ inputs.revertir_a }}
+      SIGSOP_DESTINO: ${{ github.workspace }}/despliegue
+      SIGSOP_SERVIDOR_PUERTO: "8080"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Validar las etiquetas solicitadas
+        run: |
+          for etiqueta in "$VERSION_ETIQUETA" ${REVERTIR_A:+"$REVERTIR_A"}; do
+            [[ "$etiqueta" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]] || { echo "Etiqueta inválida: $etiqueta"; exit 1; }
+          done
+
+      - name: Descargar los paquetes publicados en las releases
+        run: |
+          for etiqueta in ${REVERTIR_A:+"$REVERTIR_A"} "$VERSION_ETIQUETA"; do
+            gh release download "$etiqueta" --pattern 'sigsop-lab-*.zip' --pattern 'SHA256SUMS.txt' --dir "paquetes/$etiqueta"
+            ls -l "paquetes/$etiqueta"
+          done
+
+      - name: Preparar la versión en servicio (línea base para el rollback)
+        if: inputs.revertir_a != ''
+        run: ./scripts/desplegar.sh "paquetes/$REVERTIR_A/sigsop-lab-${REVERTIR_A#v}.zip"
+
+      - name: Desplegar la versión (verificación de integridad, salud y prueba de humo)
+        run: ./scripts/desplegar.sh "paquetes/$VERSION_ETIQUETA/sigsop-lab-${VERSION_ETIQUETA#v}.zip" --humo
+
+      - name: Verificación de operación
+        run: |
+          ./scripts/verificar-salud.sh http://127.0.0.1:8080 "$VERSION_ETIQUETA" 10 | tee salud-despliegue.txt
+
+      - name: Simulacro de rollback a ${{ inputs.revertir_a }}
+        if: inputs.revertir_a != ''
+        run: |
+          ./scripts/revertir.sh "$REVERTIR_A"
+          ./scripts/verificar-salud.sh http://127.0.0.1:8080 "$REVERTIR_A" 10 | tee salud-rollback.txt
+          ./scripts/prueba-humo.sh http://127.0.0.1:8080
+
+      - name: Retroalimentación (resumen del despliegue)
+        if: always()
+        run: |
+          {
+            echo "### Despliegue en «pruebas» · ${VERSION_ETIQUETA}${REVERTIR_A:+ → rollback a $REVERTIR_A}"
+            echo
+            echo "| Fecha | Acción | Versión | Desde | Resultado |"
+            echo "|---|---|---|---|---|"
+            tail -n +2 "$SIGSOP_DESTINO/historial.tsv" 2>/dev/null | awk -F'\t' '{ printf "| %s | %s | %s | %s | %s |\n", $1, $2, $3, $4, $5 }'
+            echo
+            echo "Versión en servicio al terminar: \`$(cat "$SIGSOP_DESTINO/VERSION_ACTUAL" 2>/dev/null || echo ninguna)\`"
+            for f in salud-despliegue.txt salud-rollback.txt; do
+              [ -f "$f" ] && { echo; echo '```'; cat "$f"; echo '```'; }
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p evidencia
+          cp "$SIGSOP_DESTINO/historial.tsv" "$SIGSOP_DESTINO/compartido/registros/sigsop.log" evidencia/ 2>/dev/null || true
+          cp salud-*.txt evidencia/ 2>/dev/null || true
+
+      - name: Detener la instancia
+        if: always()
+        run: ./scripts/detener.sh || true
+
+      - name: Publicar la evidencia del despliegue
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: despliegue-pruebas-${{ inputs.version }}${{ inputs.revertir_a != '' && format('-rollback-{0}', inputs.revertir_a) || '' }}
+          path: 03_Software/evidencia/
+          retention-days: 90
+
+      - name: Abrir un issue si el despliegue falla
+        if: failure()
+        run: |
+          gh issue create --label bug \
+            --title "Fallo de despliegue en pruebas: ${VERSION_ETIQUETA}" \
+            --body "El job de despliegue falló. Ejecución: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}. Revise el historial y sigsop.log en el artefacto de evidencia."
