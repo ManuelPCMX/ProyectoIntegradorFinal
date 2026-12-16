@@ -1,0 +1,41 @@
+@startuml 05_secuencia_registrar
+!include ../estilo.iuml
+title CU-01 Registrar solicitud (POST /solicitudes)
+actor Solicitante as U
+participant "ServidorWeb" as W
+participant "Filtros\n(Decorator)" as F
+participant "ControladorSolicitudes" as C
+participant "ServicioSolicitudes" as S
+participant "RepositorioSolicitudes" as R
+participant "PublicadorDeEventos" as P
+participant "Notificadores\n(Observer)" as N
+U -> W : POST /solicitudes (formulario, cookie)
+W -> F : manejar(peticion)
+F -> F : sesión activa y token CSRF
+alt sin sesión o token inválido
+  F --> U : 403 Acceso denegado
+else autorizado
+  F -> C : registrar(peticion)
+  C -> S : registrar(actor, datos, confirmadaDistinta)
+  S -> S : validar datos (RN-01)
+  alt datos inválidos
+    S --> C : ErrorDeValidacion
+    C --> U : 422 con campos marcados
+  else datos válidos
+    S -> R : listar()
+    R --> S : solicitudes
+    alt hay duplicados sin confirmar
+      S --> C : ResultadoRegistro(duplicados)
+      C --> U : 200 ¿Es la misma falla?
+    else sin duplicados o «es distinta»
+      S -> R : siguienteFolio(año)
+      S -> R : guardar(solicitud)
+      S -> R : agregarEvento(REGISTRO)
+      S -> P : publicar(REGISTRADA)
+      P -> N : alOcurrir(evento)
+      S --> C : ResultadoRegistro(solicitud)
+      C --> U : 303 /solicitudes/{folio}
+    end
+  end
+end
+@enduml

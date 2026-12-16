@@ -1,0 +1,55 @@
+@startuml entidad_relacion
+!include ../estilo.iuml
+title Modelo entidad-relación
+hide circle
+entity Usuario {
+  * id
+  --
+  usuario, nombre, correo, rol
+}
+entity Solicitud {
+  * folio
+  --
+  descripción, impacto, prioridad, estado
+}
+entity Laboratorio {
+  * id
+  --
+  nombre, ubicación
+}
+entity Equipo {
+  * id
+  --
+  código, descripción
+}
+entity "Tipo de falla" as Tipo {
+  * id
+  --
+  nombre
+}
+entity "Evento de historial" as Evento {
+  * id
+  --
+  fecha, tipo, detalle
+}
+entity "Vinculación" as Vinc {
+  fecha
+}
+entity "Notificación" as Notif {
+  * id
+  --
+  asunto, mensaje, leída
+}
+Usuario ||--o{ Solicitud : registra
+Usuario |o--o{ Solicitud : atiende
+Laboratorio ||--o{ Solicitud : ubica
+Equipo |o--o{ Solicitud : afecta
+Tipo ||--o{ Solicitud : clasifica
+Laboratorio ||--o{ Equipo : contiene
+Solicitud ||--|{ Evento : genera
+Usuario ||--o{ Evento : realiza
+Solicitud ||--o{ Vinc
+Usuario ||--o{ Vinc : reporta la misma falla
+Usuario ||--o{ Notif : recibe
+Solicitud ||--o{ Notif : origina
+@enduml

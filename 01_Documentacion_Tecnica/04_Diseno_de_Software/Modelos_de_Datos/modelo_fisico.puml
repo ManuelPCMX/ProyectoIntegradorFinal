@@ -1,0 +1,86 @@
+@startuml modelo_fisico
+!include ../estilo.iuml
+title Modelo lógico y físico: tablas TSV
+hide circle
+hide methods
+entity "usuarios.tsv" as u {
+  * id : entero <<PK>>
+  * usuario : texto <<único>>
+  * nombre : texto
+  * correo : texto
+  * rol : Rol
+  * hash_contrasena : texto
+  * activo : 0/1
+  * intentos_fallidos : entero
+  bloqueado_hasta : fecha-hora
+}
+entity "laboratorios.tsv" as l {
+  * id : entero <<PK>>
+  * nombre : texto
+  ubicacion : texto
+  * activo : 0/1
+}
+entity "equipos.tsv" as e {
+  * id : entero <<PK>>
+  * laboratorio_id : entero <<FK>>
+  * codigo : texto
+  descripcion : texto
+  * activo : 0/1
+}
+entity "tipos_falla.tsv" as t {
+  * id : entero <<PK>>
+  * nombre : texto
+  * activo : 0/1
+}
+entity "solicitudes.tsv" as s {
+  * folio : SOL-AAAA-NNNN <<PK>>
+  * solicitante_id : entero <<FK>>
+  * laboratorio_id : entero <<FK>>
+  equipo_id : entero <<FK>>
+  * tipo_falla_id : entero <<FK>>
+  * descripcion : texto
+  * afecta_servicio : 0/1
+  prioridad : Prioridad
+  * estado : EstadoSolicitud
+  tecnico_id : entero <<FK>>
+  * fecha_registro : fecha-hora
+  fecha_asignacion : fecha-hora
+  fecha_cierre : fecha-hora
+  solucion : texto
+  cerrada_por_id : entero <<FK>>
+}
+entity "historial.tsv" as h {
+  * id : entero <<PK>>
+  * folio : texto <<FK>>
+  * fecha : fecha-hora
+  * autor_id : entero <<FK>>
+  * tipo : TipoEvento
+  estado_anterior : EstadoSolicitud
+  estado_nuevo : EstadoSolicitud
+  detalle : texto
+}
+entity "vinculaciones.tsv" as v {
+  * folio : texto <<PK, FK>>
+  * usuario_id : entero <<PK, FK>>
+  * fecha : fecha-hora
+}
+entity "notificaciones.tsv" as n {
+  * id : entero <<PK>>
+  * usuario_id : entero <<FK>>
+  * folio : texto <<FK>>
+  * fecha : fecha-hora
+  * asunto : texto
+  * mensaje : texto
+  * leida : 0/1
+}
+u ||--o{ s
+l ||--o{ s
+e |o--o{ s
+t ||--o{ s
+l ||--o{ e
+s ||--|{ h
+s ||--o{ v
+u ||--o{ v
+u ||--o{ n
+s ||--o{ n
+@enduml

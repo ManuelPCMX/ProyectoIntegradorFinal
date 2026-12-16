@@ -1,0 +1,37 @@
+@startuml arquitectura_general
+!include ../estilo.iuml
+title Arquitectura general: monolito en capas
+rectangle "Navegador (HTML, CSS, app.js)" as NAV
+rectangle "Presentación · sigsop.web" as P {
+  rectangle "ServidorWeb\ncabeceras, errores" as SW
+  rectangle "Filtros\nsesión, rol, CSRF" as FI
+  rectangle "Controladores\ny Plantilla" as CO
+}
+rectangle "Aplicación · sigsop.servicios" as A {
+  rectangle "Solicitudes" as S1
+  rectangle "Autenticación" as S2
+  rectangle "Reportes" as S3
+  rectangle "Usuarios y catálogos" as S4
+}
+rectangle "Dominio · sigsop.dominio" as D {
+  rectangle "Entidades, estados (State)\ny horario hábil" as DO
+}
+rectangle "Infraestructura" as I {
+  rectangle "Persistencia\n(Repository, Factory)" as PE
+  rectangle "Notificaciones\n(Observer)" as NO
+}
+database "Datos TSV" as TSV
+file "Buzón de salida" as BU
+NAV -down-> SW : HTTP
+SW -right-> FI
+FI -right-> CO
+CO -down-> S1
+CO -down-> S2
+CO -down-> S3
+CO -down-> S4
+S1 -down-> DO
+S1 -down-> PE
+S1 -down-> NO
+PE -down-> TSV
+NO -down-> BU
+@enduml

@@ -1,0 +1,49 @@
+@startuml Diagrama_CI_CD
+!include ../01_Documentacion_Tecnica/04_Diseno_de_Software/estilo.iuml
+title Ciclo CI/CD de SIGSOP-Lab
+|Desarrollo|
+start
+:Planeación: issue en GitHub;
+:Rama y commits;
+:Pull request;
+|GitHub Actions · ci-cd.yml|
+:Construcción con JDK 17 y 21
+(javac -Xlint:all -Werror);
+fork
+  :Pruebas automatizadas
+  y prueba de carga;
+fork again
+  :Calidad: lint, doclint,
+  secretos, dependencias;
+fork again
+  :CodeQL;
+end fork
+if (¿Todo correcto?) then (no)
+  :Se bloquean empaquetado,
+  liberación y despliegue;
+  |Desarrollo|
+  :Registrar defecto y corregir;
+  detach
+else (sí)
+endif
+|GitHub Actions · ci-cd.yml|
+:Empaquetar JAR, ZIP y SHA-256;
+if (¿Etiqueta vX.Y.Z?) then (no)
+  |Desarrollo|
+  :Revisión y fusión a main;
+  stop
+else (sí)
+endif
+|GitHub Actions · ci-cd.yml|
+:Publicar GitHub Release;
+|Despliegue · desplegar.yml|
+:Descargar la release y verificar SHA-256;
+:desplegar.sh en «pruebas»;
+if (¿/salud y prueba de humo?) then (fallan)
+  :Reversión automática
+  e issue de incidencia;
+else (correctas)
+  :Publicar historial y evidencia;
+endif
+stop
+@enduml

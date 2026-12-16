@@ -1,0 +1,29 @@
+@startuml 09_despliegue
+!include ../estilo.iuml
+title Despliegue de SIGSOP-Lab
+node "Equipo del usuario\n(PC o celular)" as PC {
+  artifact "Navegador web"
+}
+node "Servidor local del laboratorio\n(Windows o Linux)" as SRV {
+  node "JVM 17 o superior" as JVM {
+    artifact "sigsop-lab-1.0.0.jar" as JAR
+  }
+  folder "compartido/" as C {
+    artifact "config/sigsop.properties" as CFG
+    database "datos/*.tsv" as TSV
+    artifact "respaldos/*.tar.gz" as RES
+  }
+  folder "versiones/<v>/" as V
+}
+node "Proxy inverso con TLS\n(recomendado en red)" as PX
+cloud "GitHub" as GH {
+  node "GitHub Actions\n(entorno «pruebas» efímero)" as GA
+  artifact "Release: ZIP + SHA256SUMS" as REL
+}
+PC --> PX : HTTPS
+PX --> JVM : HTTP 8080
+JAR --> CFG
+JAR --> TSV
+GA --> REL : publica y despliega
+REL --> V : desplegar.sh
+@enduml

@@ -1,0 +1,29 @@
+@startuml 08_componentes
+!include ../estilo.iuml
+title Componentes de SIGSOP-Lab e interfaces
+component "Presentación web\n(sigsop.web)" as WEB
+component "Servicios de aplicación\n(sigsop.servicios)" as SRV
+component "Dominio\n(sigsop.dominio)" as DOM
+component "Notificaciones\n(sigsop.notificaciones)" as NOT
+component "Persistencia\n(sigsop.persistencia)" as PER
+component "Configuración y composición\n(sigsop.config)" as CFG
+interface "HTTP" as HTTP
+interface "Repositorio*" as REP
+interface "OyenteDeSolicitudes" as OYE
+database "Archivos TSV" as TSV
+file "correos-salientes.txt" as BUZ
+HTTP -down- WEB
+WEB --> SRV
+WEB --> CFG : Contenedor
+CFG ..> SRV : crea
+CFG ..> PER : fábrica
+CFG ..> NOT : suscribe
+SRV --> DOM
+SRV ..> REP : requiere
+PER -up- REP
+SRV --> NOT : publica hechos
+OYE -up- NOT
+NOT ..> REP
+PER --> TSV
+NOT --> BUZ
+@enduml

@@ -1,0 +1,64 @@
+@startuml 03_clases_servicios
+!include ../estilo.iuml
+title Servicios, repositorios y notificaciones (Repository, Factory y Observer)
+hide empty members
+class Contenedor <<raíz de composición>>
+class ServicioSolicitudes {
+  +registrar(actor, datos, confirmada): ResultadoRegistro
+  +vincular(actor, folio)
+  +asignar(actor, folio, tecnico, prioridad)
+  +cambiarEstado(actor, folio, nuevo, comentario)
+  +comentar(actor, folio, comentario)
+  +cerrar(actor, folio, solucion)
+  +consultar(actor, folio): Solicitud
+  +listarVisibles(actor): List<Solicitud>
+}
+class ServicioAutenticacion {
+  +autenticar(usuario, contrasena): Usuario
+  +cambiarContrasena(...)
+}
+class ServicioReportes {
+  +generar(actor, filtro): Reporte
+  +exportarCsv(reporte): String
+}
+class ServicioUsuarios
+class ServicioCatalogos
+interface FabricaDeRepositorios <<Factory>> {
+  {static} +crear(tipo, directorio)
+}
+interface RepositorioSolicitudes <<Repository>>
+interface RepositorioUsuarios <<Repository>>
+interface RepositorioCatalogos <<Repository>>
+interface RepositorioNotificaciones <<Repository>>
+class RepositorioSolicitudesEnMemoria
+class RepositorioSolicitudesEnArchivo
+class PublicadorDeEventos <<Subject>> {
+  +suscribir(oyente)
+  +publicar(evento)
+}
+interface OyenteDeSolicitudes <<Observer>> {
+  +alOcurrir(evento)
+}
+class NotificadorEnAplicacion
+class NotificadorPorCorreo
+Contenedor ..> ServicioSolicitudes : crea
+Contenedor ..> FabricaDeRepositorios : usa
+FabricaDeRepositorios ..> RepositorioSolicitudes : crea
+ServicioSolicitudes --> RepositorioSolicitudes
+ServicioSolicitudes --> RepositorioCatalogos
+ServicioSolicitudes --> RepositorioUsuarios
+ServicioSolicitudes --> PublicadorDeEventos
+ServicioAutenticacion --> RepositorioUsuarios
+ServicioUsuarios --> RepositorioUsuarios
+ServicioCatalogos --> RepositorioCatalogos
+ServicioReportes --> RepositorioSolicitudes
+ServicioReportes --> ServicioCatalogos
+ServicioReportes --> ServicioUsuarios
+RepositorioSolicitudes <|.. RepositorioSolicitudesEnMemoria
+RepositorioSolicitudesEnMemoria <|-- RepositorioSolicitudesEnArchivo
+PublicadorDeEventos o--> "*" OyenteDeSolicitudes
+OyenteDeSolicitudes <|.. NotificadorEnAplicacion
+OyenteDeSolicitudes <|.. NotificadorPorCorreo
+NotificadorEnAplicacion --> RepositorioNotificaciones
+note right of RepositorioSolicitudesEnMemoria : Los demás repositorios siguen\nla misma estructura.
+@enduml
