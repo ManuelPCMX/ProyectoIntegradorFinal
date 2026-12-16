@@ -1,0 +1,64 @@
+---
+titulo: Plan de rollback
+indice: secciones
+---
+
+## 1. Cuándo revertir
+
+| Situación | Acción |
+|---|---|
+| `/salud` no responde o informa otra versión | Reversión automática durante el despliegue |
+| No se puede iniciar sesión o registrar | Revertir de inmediato |
+| Aparece un problema de seguridad grave | Revertir, o detener el servicio si la versión anterior también lo tiene |
+| Error menor con alternativa | No revertir; registrar el defecto |
+
+La decisión la toma el responsable de TI y la informa a la coordinación.
+
+## 2. Procedimiento
+
+1. Anote el problema y la hora.
+2. Ejecute:
+
+```bash
+./scripts/revertir.sh --destino /opt/sigsop          # última versión anterior exitosa
+./scripts/revertir.sh 0.9.0 --destino /opt/sigsop    # una versión concreta
+```
+
+3. Compruebe: `./scripts/verificar-salud.sh http://127.0.0.1:8080 0.9.0`.
+4. Entre al sistema y abra una solicitud reciente.
+5. Registre el defecto como issue, con la versión y el fragmento del registro.
+
+El script respalda los datos, detiene la versión actual, inicia la elegida y comprueba su salud.
+
+## 3. Datos
+
+Las versiones 0.9.0 y 1.0.0 usan el mismo formato, así que la reversión **conserva** lo capturado. Si una versión dañara los datos, se puede restaurar un respaldo en el mismo paso:
+
+```bash
+./scripts/revertir.sh 0.9.0 --destino /opt/sigsop \
+    --respaldo /opt/sigsop/compartido/respaldos/ARCHIVO.tar.gz
+```
+
+> Restaurar un respaldo descarta lo capturado después de crearlo. Los datos reemplazados se guardan en una carpeta aparte.
+
+Si una versión futura cambia el formato, sus notas deben indicarlo y agregar el procedimiento de migración.
+
+## 4. Simulacro realizado
+
+| Hora (UTC) | Acción | Versión | Resultado |
+|---|---|---|---|
+| 15:04:36 | Despliegue | 0.9.0 | Exitoso |
+| 15:04:38 | Despliegue | 1.0.0 | Exitoso |
+| 15:04:41 | Reversión desde 1.0.0 | 0.9.0 | Exitoso |
+
+Se hizo el 16/12/2026 con las versiones publicadas ([ejecución 49827672476](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49827672476)). `/salud` informó la versión 0.9.0 y la prueba de humo pasó.
+
+![Ejecución del simulacro de rollback](Evidencias_de_Ejecucion/04-rollback.png)
+
+La reversión automática ante un paquete defectuoso se probó en el equipo local.
+
+## 5. Después de revertir
+
+1. Escriba una prueba que reproduzca el problema.
+2. Corrija y libere un parche, por ejemplo 1.0.1. No reutilice la etiqueta retirada.
+3. Anote la causa y la corrección en el registro de cambios.
