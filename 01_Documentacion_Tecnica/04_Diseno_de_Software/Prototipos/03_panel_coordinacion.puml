@@ -1,0 +1,17 @@
+@startsalt
+scale 2
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 14
+{+
+  {/ <b>SIGSOP-Lab | Inicio | Bandeja | Reportes | Notificaciones }
+  {
+    {+ <b>2 | Por asignar } | {+ <b>3 | Prioridad Alta } | {+ <b>1 | Vencidas } | {+ <b>5 | Abiertas }
+  }
+  <b>Pendientes de asignar
+  {#
+    <b>Folio | <b>Registro | <b>Laboratorio | <b>Falla | <b>Prioridad
+    SOL-2026-0005 | 14/12 10:10 | Laboratorio 1 | Software | Sin definir
+    SOL-2026-0006 | 16/12 08:57 | Redes | Software | Alta
+  }
+}
+@endsalt
