@@ -200,29 +200,13 @@ public final class ServicioSolicitudes {
         }
 
         EstadoSolicitud anterior = s.getEstado();
+        String tecnicoAnterior = nombre(s.getTecnicoId());
         LocalDateTime ahora = LocalDateTime.now(reloj);
-        switch (anterior) {
-            case REGISTRADA -> {
-                s.setTecnicoId(tecnico.getId());
-                s.setPrioridad(definitiva);
-                s.setEstado(EstadoSolicitud.ASIGNADA);
-                s.setFechaAsignacion(ahora);
-                solicitudes.guardar(s);
-                registrarEvento(s, actor, TipoEvento.ASIGNACION, anterior, EstadoSolicitud.ASIGNADA,
-                        "Asignada a " + tecnico.getNombreCompleto() + " con prioridad " + definitiva.etiqueta() + ".");
-            }
-            case ASIGNADA, EN_ATENCION, EN_ESPERA -> {
-                String tecnicoAnterior = nombre(s.getTecnicoId());
-                s.setTecnicoId(tecnico.getId());
-                s.setPrioridad(definitiva);
-                solicitudes.guardar(s);
-                registrarEvento(s, actor, TipoEvento.REASIGNACION, anterior, anterior,
-                        "Reasignada de " + tecnicoAnterior + " a " + tecnico.getNombreCompleto()
-                        + " con prioridad " + definitiva.etiqueta() + ".");
-            }
-            case CERRADA -> throw new OperacionNoPermitida("No se puede asignar una solicitud cerrada.");
-            default -> throw new IllegalStateException("Estado desconocido: " + anterior);
-        }
+        TipoEvento evento = s.asignar(tecnico.getId(), definitiva, ahora);
+        solicitudes.guardar(s);
+        String movimiento = evento == TipoEvento.REASIGNACION ? "Reasignada de " + tecnicoAnterior + " a " : "Asignada a ";
+        registrarEvento(s, actor, evento, anterior, s.getEstado(),
+                movimiento + tecnico.getNombreCompleto() + " con prioridad " + definitiva.etiqueta() + ".");
         publicador.publicar(new EventoDeSolicitud(EventoDeSolicitud.Tipo.ASIGNADA, s, ahora));
     }
 
@@ -241,17 +225,7 @@ public final class ServicioSolicitudes {
         Solicitud s = obtener(folio);
         exigirTecnicoAsignado(actor, s);
         EstadoSolicitud anterior = s.getEstado();
-        boolean permitido = switch (anterior) {
-            case ASIGNADA -> nuevo == EstadoSolicitud.EN_ATENCION;
-            case EN_ATENCION -> nuevo == EstadoSolicitud.EN_ESPERA;
-            case EN_ESPERA -> nuevo == EstadoSolicitud.EN_ATENCION;
-            case REGISTRADA, CERRADA -> false;
-        };
-        if (!permitido) {
-            throw new OperacionNoPermitida("No se puede pasar de «" + anterior.etiqueta() + "» a «"
-                    + (nuevo == null ? "?" : nuevo.etiqueta()) + "».");
-        }
-        s.setEstado(nuevo);
+        s.cambiarEstado(nuevo);
         solicitudes.guardar(s);
         String texto = Textos.limpiar(comentario);
         registrarEvento(s, actor, TipoEvento.CAMBIO_ESTADO, anterior, nuevo, texto.isEmpty() ? null : texto);
@@ -274,10 +248,8 @@ public final class ServicioSolicitudes {
         if (texto.isEmpty() || texto.length() > 1000) {
             throw ErrorDeValidacion.de("comentario", "Escriba un comentario de 1 a 1000 caracteres.");
         }
-        switch (s.getEstado()) {
-            case CERRADA -> throw new OperacionNoPermitida("La solicitud está cerrada; no admite comentarios.");
-            default -> registrarEvento(s, actor, TipoEvento.COMENTARIO, s.getEstado(), s.getEstado(), texto);
-        }
+        s.exigirComentable();
+        registrarEvento(s, actor, TipoEvento.COMENTARIO, s.getEstado(), s.getEstado(), texto);
     }
 
     // ------------------------------------------------------------------ CU-05 cerrar
@@ -301,21 +273,11 @@ public final class ServicioSolicitudes {
             throw ErrorDeValidacion.de("solucion", "Describa la solución aplicada (al menos 10 caracteres) para cerrar.");
         }
         EstadoSolicitud anterior = s.getEstado();
-        switch (anterior) {
-            case ASIGNADA, EN_ATENCION, EN_ESPERA -> {
-                LocalDateTime ahora = LocalDateTime.now(reloj);
-                s.setEstado(EstadoSolicitud.CERRADA);
-                s.setSolucion(texto);
-                s.setFechaCierre(ahora);
-                s.setCerradaPorId(actor.getId());
-                solicitudes.guardar(s);
-                registrarEvento(s, actor, TipoEvento.CIERRE, anterior, EstadoSolicitud.CERRADA, texto);
-                publicador.publicar(new EventoDeSolicitud(EventoDeSolicitud.Tipo.CERRADA, s, ahora));
-            }
-            case REGISTRADA -> throw new OperacionNoPermitida("Asigne la solicitud antes de cerrarla.");
-            case CERRADA -> throw new OperacionNoPermitida("La solicitud ya está cerrada.");
-            default -> throw new IllegalStateException("Estado desconocido: " + anterior);
-        }
+        LocalDateTime ahora = LocalDateTime.now(reloj);
+        s.cerrar(texto, actor.getId(), ahora);
+        solicitudes.guardar(s);
+        registrarEvento(s, actor, TipoEvento.CIERRE, anterior, s.getEstado(), texto);
+        publicador.publicar(new EventoDeSolicitud(EventoDeSolicitud.Tipo.CERRADA, s, ahora));
     }
 
     // ------------------------------------------------------------------ CU-02 consultar

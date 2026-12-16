@@ -43,13 +43,8 @@ public final class RepositorioSolicitudesEnArchivo extends RepositorioSolicitude
         for (String[] f : tablaSolicitudes.leer()) {
             Solicitud s = new Solicitud(f[0], aLong(f[1]), aLong(f[2]), aLongOpcional(f[3]), aLong(f[4]), f[5],
                     aBooleano(f[6]), aFecha(f[10]));
-            s.setPrioridad(aEnum(Prioridad.class, f[7]));
-            s.setEstado(aEnum(EstadoSolicitud.class, f[8]));
-            s.setTecnicoId(aLongOpcional(f[9]));
-            s.setFechaAsignacion(aFecha(f[11]));
-            s.setFechaCierre(aFecha(f[12]));
-            s.setSolucion(f[13]);
-            s.setCerradaPorId(aLongOpcional(f[14]));
+            s.restaurar(aEnum(EstadoSolicitud.class, f[8]), aEnum(Prioridad.class, f[7]), aLongOpcional(f[9]), aFecha(f[11]),
+                    aFecha(f[12]), f[13], aLongOpcional(f[14]));
             super.guardar(s);
         }
         for (String[] f : tablaHistorial.leer()) {
