@@ -203,6 +203,21 @@ final class PruebasWeb {
             sonIguales(404, docente.get("/recursos/../sigsop-version.properties").statusCode(), "sin acceso a archivos fuera de /web");
         });
 
+        v.prueba("CP-47", "La pantalla de detalle ofrece solo las acciones válidas para cada estado y rol (regresión de State, T-03)", () -> {
+            Navegador coordinacion = sesion(puerto, "coordinacion", "Coord2026");
+            sonIguales("asignar comentario", acciones(coordinacion, "SOL-2026-0005"), "coordinación en Registrada");
+            for (String folio : new String[] {"SOL-2026-0002", "SOL-2026-0003", "SOL-2026-0004"}) {
+                sonIguales("asignar comentario cerrar", acciones(coordinacion, folio), "coordinación en " + folio);
+            }
+            sonIguales("", acciones(coordinacion, "SOL-2026-0001"), "coordinación en Cerrada");
+            contiene(coordinacion.get("/solicitudes/SOL-2026-0001").body(), "no admite más cambios", "nota de cerrada");
+            Navegador tecnico1 = sesion(puerto, "tecnico1", "Tecnico2026");
+            Navegador tecnico2 = sesion(puerto, "tecnico2", "Tecnico2026");
+            sonIguales("estado:EN_ESPERA comentario cerrar", acciones(tecnico2, "SOL-2026-0002"), "técnico en En atención");
+            sonIguales("estado:EN_ATENCION comentario cerrar", acciones(tecnico1, "SOL-2026-0003"), "técnico en En espera");
+            sonIguales("estado:EN_ATENCION comentario cerrar", acciones(tecnico2, "SOL-2026-0004"), "técnico en Asignada");
+        });
+
         v.prueba("CP-39", "La sesión expira tras 30 minutos de inactividad (RNF-03)", () -> {
             Navegador alumno = sesion(puerto, "alumno1", "Usuario2026");
             sonIguales(200, alumno.get("/").statusCode(), "sesión activa");
@@ -225,6 +240,22 @@ final class PruebasWeb {
             contiene(csv.body(), "SOL-2026-0004", "contenido");
             sonIguales(303, coordinacion.get("/reportes?desde=2026-12-10&hasta=2026-12-01").statusCode(), "rango de fechas inválido");
         });
+    }
+
+    /** Resume las acciones (formularios) que ofrece la pantalla de detalle de una solicitud. */
+    private static String acciones(Navegador n, String folio) throws Exception {
+        String html = n.get("/solicitudes/" + folio).body();
+        StringBuilder r = new StringBuilder();
+        for (String accion : new String[] {"asignar", "estado", "comentario", "cerrar"}) {
+            if (html.contains("action=\"/solicitudes/" + folio + "/" + accion + "\"")) {
+                r.append(' ').append(accion);
+                if ("estado".equals(accion)) {
+                    Matcher m = Pattern.compile("name=\"estado\" value=\"(\\w+)\"").matcher(html);
+                    r.append(':').append(m.find() ? m.group(1) : "?");
+                }
+            }
+        }
+        return r.toString().strip();
     }
 
     private static Navegador sesion(int puerto, String usuario, String contrasena) throws Exception {

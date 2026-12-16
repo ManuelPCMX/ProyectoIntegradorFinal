@@ -17,6 +17,7 @@ public final class EjecutorDePruebas {
     public static void main(String[] argumentos) {
         Verificador v = new Verificador();
         PruebasDeSolicitudes.ejecutar(v);
+        PruebasDeCicloDeVida.ejecutar(v);
         PruebasDeReglasYReportes.ejecutar(v);
         PruebasDeAdministracion.ejecutar(v);
         PruebasDeSeguridad.ejecutar(v);
