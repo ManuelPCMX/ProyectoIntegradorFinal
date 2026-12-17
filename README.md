@@ -66,7 +66,7 @@ Configuración, respaldos y operación: [03_Software/README.md](03_Software/READ
 **Pendiente:**
 
 - Video demostrativo ([#19](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/19)).
-- Dos de las cuatro aportaciones a proyectos de compañeros ([#20](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/20)).
+- Revisar lo recibido de evelincabrera139-bit: el defecto [#50](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/50) y los pull requests [#51](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/pull/51) y [#52](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/pull/52).
 - Prueba de usabilidad con 5 personas ([#36](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/36)).
 - Compatibilidad con la versión anterior de Chrome, Edge y Firefox; la actual ya se comprobó.
 - Un mes de operación para medir la disponibilidad.
@@ -111,7 +111,7 @@ Configuración, respaldos y operación: [03_Software/README.md](03_Software/READ
 | [Registro de calidad](05_Pruebas_y_Calidad/Registro_de_Calidad.xlsx) | 11 hojas con trazabilidad, pruebas, defectos e indicadores |
 | [Evidencias de pruebas](05_Pruebas_y_Calidad/Evidencias/) | Resultados de CI, carga y pantallas |
 | [Video demostrativo](06_Video_Demostrativo/) | **Pendiente**; incluye el guion |
-| [Colaboración técnica](07_Colaboracion_Tecnica/) | [Informe](07_Colaboracion_Tecnica/Informe_de_Colaboracion.pdf) **por completar** y espacio para compañeros |
+| [Colaboración técnica](07_Colaboracion_Tecnica/) | [Informe](07_Colaboracion_Tecnica/Informe_de_Colaboracion.pdf) y espacio para compañeros |
 
 Los PDF y los libros de Excel se generan con las [herramientas](herramientas/) a partir de los `.md`, los diagramas y los resultados de las pruebas.
 

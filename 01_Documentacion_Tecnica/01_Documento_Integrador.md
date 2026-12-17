@@ -16,7 +16,7 @@ SIGSOP-Lab es una aplicación web para registrar, asignar, atender, cerrar y rep
 | Verificación no funcional | 2 de 5 (40 %) | 80 % |
 | Defectos críticos pendientes | 0 | 0 |
 
-**Lo que falta.** La verificación no funcional no alcanza la meta: no se ha probado la usabilidad con personas, no hay un mes de operación para medir la disponibilidad y la compatibilidad solo se comprobó en la versión actual de cada navegador, no en la anterior. También están pendientes el video demostrativo y dos de las cuatro aportaciones a proyectos de compañeros.
+**Lo que falta.** La verificación no funcional no alcanza la meta: no se ha probado la usabilidad con personas, no hay un mes de operación para medir la disponibilidad y la compatibilidad solo se comprobó en la versión actual de cada navegador, no en la anterior. También está pendiente el video demostrativo.
 
 ## 2. Problema y propuesta
 
@@ -81,7 +81,7 @@ El regreso automático a la versión anterior y el respaldo con restauración se
 
 ## 9. Colaboración
 
-El repositorio acepta aportaciones externas mediante pull request. Hay siete tareas abiertas y un espacio para que cada compañero documente la suya. Hasta ahora no se han recibido aportaciones. El autor hizo dos en el proyecto Berserker de un compañero, una corrección y un reporte de defecto; faltan las dos del segundo proyecto.
+El repositorio acepta aportaciones externas mediante pull request. Hay siete tareas abiertas y un espacio para que cada compañero documente la suya. Se recibieron un reporte de defecto y dos pull requests, que están en revisión. El autor hizo cuatro aportaciones: una corrección y un reporte de defecto en Berserker, y dos correcciones en The Bear.
 
 ## 10. Conclusiones individuales
 
@@ -121,7 +121,7 @@ Se usó Claude Code (Anthropic) como apoyo para programar, escribir pruebas, rev
 | Entrevista, revisión por papeles y ensayo de usabilidad | Son simulados y así se indica; se tratan como supuestos |
 | Capturas y mediciones | Se obtuvieron de la aplicación en ejecución |
 
-No hubo entrevistas con clientes reales, pruebas con usuarios ni aportaciones recibidas de compañeros, y nada de eso se reporta como realizado. El autor es responsable de comprender y defender el contenido.
+No hubo entrevistas con clientes reales ni pruebas con usuarios, y nada de eso se reporta como realizado. El autor es responsable de comprender y defender el contenido.
 
 ## 12. Referencias
 

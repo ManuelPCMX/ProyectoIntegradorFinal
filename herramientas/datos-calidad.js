@@ -203,7 +203,7 @@ const tareas = [
   ['T-07', 17, 'Registro de calidad', 4, 'Terminada'],
   ['T-08', 18, 'Liberación, despliegue y rollback', 4, 'Terminada'],
   ['T-09', 19, 'Video demostrativo', 4, 'Pendiente'],
-  ['T-10', 20, 'Colaboración en dos proyectos de compañeros', 4, 'Pendiente'],
+  ['T-10', 20, 'Colaboración en dos proyectos de compañeros', 4, 'Terminada'],
   ['T-11', 44, 'Correcciones de la auditoría de entregables', 4, 'Terminada'],
   ['COL-01', 35, 'Verificar la interfaz en Firefox', 4, 'Terminada'],
 ].map(objeto(['id', 'issue', 'tarea', 'iteracion', 'estado']));
