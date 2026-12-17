@@ -89,7 +89,7 @@ public final class ControladorSesion {
     }
 
     /**
-     * POST /cuenta/contrasena: cambia la contraseña propia.
+     * POST /cuenta/contrasena: cambia la contraseña propia y cierra las demás sesiones del usuario.
      *
      * @param p petición
      * @return redirección o formulario con errores
@@ -97,6 +97,7 @@ public final class ControladorSesion {
     public Respuesta cambiarContrasena(Peticion p) {
         try {
             contenedor.autenticacion().cambiarContrasena(p.usuario(), p.campo("actual"), p.campo("nueva"), p.campo("confirmacion"));
+            sesiones.cerrarDeUsuario(p.usuario().getId(), p.sesion());
             p.sesion().avisar("exito", "La contraseña se actualizó.");
             return Respuesta.redirigir("/cuenta");
         } catch (ErrorDeValidacion ex) {

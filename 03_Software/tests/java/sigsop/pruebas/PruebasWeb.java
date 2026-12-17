@@ -134,6 +134,35 @@ final class PruebasWeb {
             sonIguales("/solicitudes", destinoTrasEntrar(puerto, "/solicitudes"), "destino local");
         });
 
+        v.prueba("CP-60", "Al cambiar o restablecer la contraseña se cierran las demás sesiones del usuario (MEJ-02, RNF-03)", () -> {
+            Navegador admin = sesion(puerto, "admin", "Admin2026");
+            sonIguales(303, admin.post("/admin/usuarios", Map.of("usuario", "sesiones60", "nombre", "Usuario de Sesiones",
+                    "correo", "sesiones60@laboratorios.local", "rol", "SOLICITANTE", "contrasena", "Inicial2026")).statusCode(), "alta");
+            Navegador propio = sesion(puerto, "sesiones60", "Inicial2026");
+            Navegador ajeno = sesion(puerto, "sesiones60", "Inicial2026");
+            Navegador otroUsuario = sesion(puerto, "docente1", "Usuario2026");
+
+            sonIguales(422, propio.post("/cuenta/contrasena", Map.of("actual", "equivocada1", "nueva", "Cambiada2026",
+                    "confirmacion", "Cambiada2026")).statusCode(), "cambio rechazado");
+            sonIguales(200, ajeno.get("/").statusCode(), "un cambio rechazado no cierra sesiones");
+
+            sonIguales(303, propio.post("/cuenta/contrasena", Map.of("actual", "Inicial2026", "nueva", "Cambiada2026",
+                    "confirmacion", "Cambiada2026")).statusCode(), "cambio aceptado");
+            sonIguales(200, propio.get("/").statusCode(), "la sesión que hizo el cambio sigue activa");
+            sonIguales(303, ajeno.get("/").statusCode(), "la otra sesión del usuario se cerró");
+
+            Navegador segundo = sesion(puerto, "sesiones60", "Cambiada2026");
+            String ruta = "/admin/usuarios/" + idDeUsuario(admin, "sesiones60") + "/contrasena";
+            admin.post(ruta, Map.of("contrasena", "corta"));
+            sonIguales(200, segundo.get("/").statusCode(), "un restablecimiento rechazado no cierra sesiones");
+            admin.post(ruta, Map.of("contrasena", "Temporal2026"));
+            sonIguales(303, propio.get("/").statusCode(), "restablecer cierra la primera sesión");
+            sonIguales(303, segundo.get("/").statusCode(), "restablecer cierra la segunda sesión");
+            sonIguales(200, admin.get("/admin/usuarios").statusCode(), "la sesión del administrador sigue activa");
+            sonIguales(200, otroUsuario.get("/").statusCode(), "las sesiones de otros usuarios no se tocan");
+            sesion(puerto, "sesiones60", "Temporal2026");
+        });
+
         v.grupo("Flujos completos por HTTP", "Aceptación");
 
         v.prueba("CP-35", "Flujo completo: registrar → asignar → atender → cerrar → consultar historial y avisos (EA-01, EA-03, EA-07)", () -> {
@@ -256,6 +285,17 @@ final class PruebasWeb {
             }
         }
         return r.toString().strip();
+    }
+
+    /** Busca en la lista de usuarios el id de una cuenta a partir de su nombre de usuario. */
+    private static String idDeUsuario(Navegador admin, String nombreUsuario) throws Exception {
+        for (String fila : admin.get("/admin/usuarios").body().split("<tr")) {
+            Matcher m = Pattern.compile("/admin/usuarios/(\\d+)").matcher(fila);
+            if (fila.contains(nombreUsuario) && m.find()) {
+                return m.group(1);
+            }
+        }
+        throw new AssertionError("No se encontró el usuario " + nombreUsuario);
     }
 
     private static Navegador sesion(int puerto, String usuario, String contrasena) throws Exception {
