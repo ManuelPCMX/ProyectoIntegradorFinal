@@ -51,6 +51,13 @@ El flujo desplegó 0.9.0, actualizó a 1.0.0 y regresó a 0.9.0. Después de cad
 
 ![Ejecución del simulacro de rollback](04-rollback.png)
 
+### Pruebas locales de operación
+
+| Prueba (17/12/2026) | Resultado | Registro |
+|---|---|---|
+| Un paquete defectuoso provoca la reversión automática | Volvió a 1.0.0 | [reversion-automatica-local.txt](reversion-automatica-local.txt) |
+| Respaldo, daño intencional y restauración | Datos idénticos | [respaldo-y-restauracion-local.txt](respaldo-y-restauracion-local.txt) |
+
 ## 6. Revisión técnica
 
 El PR #28 incluye una revisión con tres hallazgos: DEF-05, MEJ-01 y MEJ-02. Es una autorrevisión con apoyo de IA y no sustituye la de un compañero.

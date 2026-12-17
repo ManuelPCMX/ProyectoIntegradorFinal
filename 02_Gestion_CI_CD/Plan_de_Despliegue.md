@@ -15,6 +15,7 @@ Instalar o actualizar SIGSOP-Lab en un servidor sin perder datos y con posibilid
 | Bash, `curl`, `tar` y `sha256sum` | Incluidos en Linux y en Git Bash |
 | Puerto libre | 8080 por omisión |
 | Espacio en disco | Al menos 500 MB para versiones y respaldos |
+| Scripts de despliegue | Copia del repositorio. `desplegar.sh`, `revertir.sh` y `detener.sh` están en `03_Software/scripts` y **no vienen en el ZIP** |
 | Pipeline correcto | Todos los trabajos de la etiqueta en verde |
 
 ## 3. Responsables
@@ -42,11 +43,15 @@ despliegue/
 
 1. Avise de la interrupción. Dura unos segundos; conviene hacerlo fuera del horario de atención.
 2. Descargue el ZIP y `SHA256SUMS.txt` de la release en la misma carpeta.
-3. Ejecute:
+3. Desde el repositorio, ejecute:
 
 ```bash
+git clone https://github.com/ManuelPCMX/ProyectoIntegradorFinal.git   # solo la primera vez
+cd ProyectoIntegradorFinal/03_Software
 ./scripts/desplegar.sh ruta/sigsop-lab-1.0.0.zip --destino /opt/sigsop --humo
 ```
+
+Para probar el sistema en un solo equipo no hace falta este procedimiento: basta descomprimir el ZIP y usar `ejecutar.sh` o `ejecutar.ps1`.
 
 El script hace lo siguiente:
 

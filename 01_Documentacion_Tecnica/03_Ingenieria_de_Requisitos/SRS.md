@@ -48,7 +48,7 @@ Solicitante, Técnico, Coordinador y Administrador. Todos los roles pueden regis
 
 ### Supuestos
 
-Los requisitos se basan en los supuestos S-01 a S-10, que provienen de una entrevista simulada. Se detallan en el documento Elicitación y análisis.
+Los requisitos se basan en los supuestos S-01 a S-10. Su origen y su situación están en el documento Elicitación y análisis.
 
 ### Cómo leer el estado
 

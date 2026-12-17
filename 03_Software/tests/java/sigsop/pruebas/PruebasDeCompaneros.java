@@ -7,8 +7,7 @@ package sigsop.pruebas;
  * <ol>
  *   <li>Use un identificador nuevo desde CP-60 y revise que nadie lo haya tomado.</li>
  *   <li>Escriba {@code v.prueba("CP-60", "Qué comprueba (RF-NN)", () -> { ... });}
- *       dentro de {@link #ejecutar(Verificador)}, después de un
- *       {@code v.grupo("Pruebas de compañeros", "Funcional");}</li>
+ *       dentro de {@link #ejecutar(Verificador)}, después de {@code v.grupo}.</li>
  *   <li>Arme los datos con {@code new Escenario()} y compruebe con
  *       {@code Verificador.sonIguales}, {@code contiene} o {@code lanza}.
  *       {@code PruebasDeReglasYReportes} tiene ejemplos.</li>
@@ -21,6 +20,7 @@ final class PruebasDeCompaneros {
     }
 
     static void ejecutar(Verificador v) {
+        v.grupo("Pruebas de compañeros", "Funcional");
         // Agregue aquí su prueba.
     }
 }

@@ -8,7 +8,7 @@ En los laboratorios de informática, las fallas se reportan por mensajes, llamad
 
 ![Árbol de problemas: causas, problema central y consecuencias](imagenes/Arbol_de_problemas.jpeg)
 
-El problema se tomó de la práctica 01 de la materia (SRS v0.1, elaborada con Evelin Cabrera Cabello). Las respuestas de la entrevista fueron **simuladas**: son supuestos, no declaraciones de un cliente real.
+El problema se tomó de la práctica 01 de la materia (SRS v0.1, elaborada con Evelin Cabrera Cabello). Se apoya en los supuestos S-01 a S-10, cuyo origen se explica en Elicitación y análisis.
 
 ## 2. Propuesta y justificación
 
@@ -53,7 +53,9 @@ Se eligió desarrollar un sistema propio porque el supuesto S-10 excluye gastar 
 
 **Incluido en la versión 1.0.0:** registro, detección de duplicados, asignación, seguimiento, cierre, avisos dentro de la aplicación, consulta de estado, reportes con CSV e impresión a PDF, usuarios, catálogos e inicio de sesión.
 
-**Fuera de alcance:** inventario de equipos, refacciones, mantenimiento preventivo, aplicación móvil nativa, sistemas académicos y reportes por WhatsApp.
+**Fuera de alcance:** inventario de equipos, refacciones, mantenimiento preventivo, aplicación móvil nativa y sistemas académicos.
+
+**Pospuesto para otra versión:** envío de correos por SMTP, cuentas institucionales, fotografías de la falla y registro por WhatsApp (SC-01).
 
 **Límites:** una sola instancia del servidor; los correos se depositan en un archivo y no se envían; no hay integración con cuentas institucionales.
 

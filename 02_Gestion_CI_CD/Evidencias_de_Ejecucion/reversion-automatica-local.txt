@@ -1,0 +1,79 @@
+Prueba local en Windows 11 con Git Bash, 17/12/2026. La carpeta personal se sustituyó por <carpeta>.
+El paquete 1.0.1 no es una versión del producto: se armó para la prueba y contiene el JAR 1.0.0.
+
+$ desplegar.sh sigsop-lab-1.0.0.zip --humo
+== Despliegue de SIGSOP-Lab 1.0.0 ==
+sigsop-lab-1.0.0.zip: OK
+Destino: <carpeta>/despliegue · versión en servicio: ninguna
+Versión 1.0.0 instalada en versiones/1.0.0
+Se creó <carpeta>/despliegue/compartido/config/sigsop.properties a partir del ejemplo de la versión 1.0.0.
+Versión 1.0.0 iniciada (PID 1766) en http://127.0.0.1:8097
+Salud OK · versión 1.0.0 · {"estado":"OK","version":"1.0.0","inicio":"2026-12-17T09:12:01.868780300","ahora":"2026-12-17T09:12:02.876886900"}
+== Prueba de humo de SIGSOP-Lab en http://127.0.0.1:8097 ==
+  [OK]    /salud responde con estado OK
+  [OK]    La página de inicio de sesión carga con token CSRF
+  [OK]    Recursos estáticos disponibles
+  [OK]    Inicio de sesión de coordinacion
+  [OK]    Panel principal con sesión activa
+  [OK]    Lista de solicitudes
+  [OK]    Reportes
+  [OK]    Cierre de sesión
+Prueba de humo: EXITOSA
+Historial: DESPLIEGUE 1.0.0 (desde -) → EXITOSO
+Despliegue exitoso: SIGSOP-Lab 1.0.0 en http://127.0.0.1:8097
+
+$ desplegar.sh sigsop-lab-1.0.1.zip   (paquete de prueba con un JAR que no corresponde)
+== Despliegue de SIGSOP-Lab 1.0.1 ==
+Aviso: no hay SHA256SUMS.txt junto al paquete; no se verificó su integridad.
+Destino: <carpeta>/despliegue · versión en servicio: 1.0.0
+Versión 1.0.1 instalada en versiones/1.0.1
+Respaldando los datos antes del cambio...
+Respaldo verificado: 8 tablas · 2697 bytes
+<carpeta>/despliegue/compartido/respaldos/sigsop-datos-20261217-091220.tar.gz
+Deteniendo la instancia en ejecución (PID 1766)...
+Versión 1.0.1 iniciada (PID 1850) en http://127.0.0.1:8097
+Salud NO OK en http://127.0.0.1:8097/salud tras 15 s (versión esperada: 1.0.1).
+Última respuesta: {"estado":"OK","version":"1.0.0","inicio":"2026-12-17T09:12:57.370157400","ahora":"2026-12-17T09:13:46.400189600"}
+---- Últimas líneas de compartido/registros/sigsop.log ----
+2026-12-17 09:12:05 INFO    sigsop.acceso · GET /login -> 200 (11 ms)
+2026-12-17 09:12:06 INFO    sigsop.acceso · GET /recursos/estilos.css -> 200 (4 ms)
+2026-12-17 09:12:07 INFO    sigsop.acceso · POST /login -> 303 (642 ms)
+2026-12-17 09:12:07 INFO    sigsop.acceso · GET / -> 200 (26 ms) usuario=coordinacion
+2026-12-17 09:12:07 INFO    sigsop.acceso · GET /solicitudes -> 200 (11 ms) usuario=coordinacion
+2026-12-17 09:12:08 INFO    sigsop.acceso · GET /reportes -> 200 (72 ms) usuario=coordinacion
+2026-12-17 09:12:08 INFO    sigsop.acceso · POST /logout -> 303 (4 ms) usuario=coordinacion
+2026-12-17 09:12:09 INFO    sigsop.acceso · GET / -> 303 (7 ms)
+---- 2026-12-17 09:12:53 inicio de la versión 1.0.1 ----
+2026-12-17 09:12:57 INFO    sigsop.Aplicacion · SIGSOP-Lab 1.0.0 escuchando en http://127.0.0.1:8097/ · datos en <carpeta>\despliegue\compartido\datos
+2026-12-17 09:12:58 INFO    sigsop.acceso · GET /salud -> 200 (221 ms)
+2026-12-17 09:13:04 INFO    sigsop.acceso · GET /salud -> 200 (7 ms)
+2026-12-17 09:13:09 INFO    sigsop.acceso · GET /salud -> 200 (19 ms)
+2026-12-17 09:13:11 INFO    sigsop.acceso · GET /salud -> 200 (13 ms)
+2026-12-17 09:13:16 INFO    sigsop.acceso · GET /salud -> 200 (7 ms)
+2026-12-17 09:13:20 INFO    sigsop.acceso · GET /salud -> 200 (9 ms)
+2026-12-17 09:13:23 INFO    sigsop.acceso · GET /salud -> 200 (20 ms)
+2026-12-17 09:13:26 INFO    sigsop.acceso · GET /salud -> 200 (4 ms)
+2026-12-17 09:13:29 INFO    sigsop.acceso · GET /salud -> 200 (10 ms)
+2026-12-17 09:13:31 INFO    sigsop.acceso · GET /salud -> 200 (8 ms)
+2026-12-17 09:13:35 INFO    sigsop.acceso · GET /salud -> 200 (13 ms)
+2026-12-17 09:13:38 INFO    sigsop.acceso · GET /salud -> 200 (5 ms)
+2026-12-17 09:13:41 INFO    sigsop.acceso · GET /salud -> 200 (49 ms)
+2026-12-17 09:13:43 INFO    sigsop.acceso · GET /salud -> 200 (6 ms)
+2026-12-17 09:13:46 INFO    sigsop.acceso · GET /salud -> 200 (9 ms)
+Historial: DESPLIEGUE 1.0.1 (desde 1.0.0) → FALLIDO
+Deteniendo la instancia en ejecución (PID 1850)...
+Reversión automática a la versión 1.0.0...
+Versión 1.0.0 iniciada (PID 1952) en http://127.0.0.1:8097
+Salud OK · versión 1.0.0 · {"estado":"OK","version":"1.0.0","inicio":"2026-12-17T09:14:00.736686800","ahora":"2026-12-17T09:14:01.510767200"}
+Historial: REVERSION_AUTOMATICA 1.0.0 (desde 1.0.1) → EXITOSO
+ERROR: el despliegue de 1.0.1 no superó la verificación
+Código de salida: 1
+
+$ verificar-salud.sh
+Salud OK · versión 1.0.0 · {"estado":"OK","version":"1.0.0","inicio":"2026-12-17T09:14:00.736686800","ahora":"2026-12-17T09:14:04.376449200"}
+
+historial.tsv
+fecha	accion	version	desde	resultado
+2026-12-17 09:12:09	DESPLIEGUE	1.0.0	-	EXITOSO
+2026-12-17 09:13:49	DESPLIEGUE	1.0.1	1.0.0	FALLIDO
+2026-12-17 09:14:03	REVERSION_AUTOMATICA	1.0.0	1.0.1	EXITOSO

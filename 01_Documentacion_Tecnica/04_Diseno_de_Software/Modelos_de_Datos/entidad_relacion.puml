@@ -42,6 +42,7 @@ entity "Notificación" as Notif {
 }
 Usuario ||--o{ Solicitud : registra
 Usuario |o--o{ Solicitud : atiende
+Usuario |o--o{ Solicitud : cierra
 Laboratorio ||--o{ Solicitud : ubica
 Equipo |o--o{ Solicitud : afecta
 Tipo ||--o{ Solicitud : clasifica

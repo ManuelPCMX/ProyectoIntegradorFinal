@@ -29,7 +29,7 @@ El procedimiento con versiones está en el Plan de despliegue.
 
 ## 2. Reversión
 
-`./scripts/revertir.sh` vuelve a la última versión anterior que se desplegó con éxito; `./scripts/revertir.sh 0.9.0` elige una. Los datos se conservan porque el formato es el mismo. Se probó el 16/12/2026 ([ejecución 49827672476](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49827672476)). El Plan de rollback tiene los detalles.
+Requiere el repositorio, porque `revertir.sh` no viene en el ZIP. Desde `03_Software`, `./scripts/revertir.sh` vuelve a la última versión anterior que se desplegó con éxito; `./scripts/revertir.sh 0.9.0` elige una. Los datos se conservan porque el formato es el mismo. Se probó el 16/12/2026 ([ejecución 49827672476](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49827672476)). El Plan de rollback tiene los detalles.
 
 ## 3. Respaldo y recuperación
 
@@ -38,6 +38,7 @@ El procedimiento con versiones está en el Plan de despliegue.
 | Respaldar | `./scripts/respaldar.sh datos respaldos` | `scripts\respaldar.ps1` |
 | Restaurar | `./scripts/restaurar.sh respaldos/ARCHIVO.tar.gz datos` | `scripts\restaurar.ps1 -Archivo respaldos\ARCHIVO.tar.gz` |
 
+- Se probó el 17/12/2026: se dañaron los datos a propósito y la restauración los dejó idénticos ([registro](../../02_Gestion_CI_CD/Evidencias_de_Ejecucion/respaldo-y-restauracion-local.txt)).
 - El respaldo se verifica al crearse y se registra su SHA-256. Se conservan los 10 más recientes.
 - Antes de restaurar hay que detener la aplicación; el script se niega si está en ejecución.
 - Los datos actuales no se borran: quedan en `datos.antes-de-restaurar-<fecha>`.

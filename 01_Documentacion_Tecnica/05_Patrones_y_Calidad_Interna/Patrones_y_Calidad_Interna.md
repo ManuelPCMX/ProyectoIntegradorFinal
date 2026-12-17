@@ -17,6 +17,8 @@ Una solicitud pasa por cinco estados y cada uno admite operaciones distintas. En
 | Estados concretos | `Registrada`, `Asignada`, `EnAtencion`, `EnEspera`, `Cerrada` | Clases anidadas en el mismo archivo |
 | Relación con el dato guardado | `EstadoSolicitud.comportamiento()` | [EstadoSolicitud.java](../../03_Software/src/main/java/sigsop/dominio/EstadoSolicitud.java) |
 
+![Estructura del patrón State](../04_Diseno_de_Software/Diagramas_UML/11_patron_state.png)
+
 La solicitud delega en su estado actual:
 
 ```java

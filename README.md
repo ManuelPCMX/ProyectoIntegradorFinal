@@ -80,14 +80,14 @@ Configuración, respaldos y operación: [03_Software/README.md](03_Software/READ
 | [Documento integrador](01_Documentacion_Tecnica/01_Documento_Integrador.pdf) | Resumen, conclusiones, uso de IA y referencias |
 | [Visión y planeación](01_Documentacion_Tecnica/02_Vision_y_Planeacion/Vision_y_Planeacion.pdf) | Problema, objetivos, factibilidad, metodología y cronograma |
 | [Visión y alcance](01_Documentacion_Tecnica/03_Ingenieria_de_Requisitos/Vision_y_Alcance.pdf) | Necesidades, roles y límites |
-| [Elicitación y análisis](01_Documentacion_Tecnica/03_Ingenieria_de_Requisitos/Elicitacion_y_Analisis.pdf) | Entrevista simulada, prioridad, dependencias y conflictos |
+| [Elicitación y análisis](01_Documentacion_Tecnica/03_Ingenieria_de_Requisitos/Elicitacion_y_Analisis.pdf) | Técnicas, supuestos, prioridad, dependencias y conflictos; [guía de entrevista](01_Documentacion_Tecnica/03_Ingenieria_de_Requisitos/Guia_de_Entrevista.md) |
 | [SRS 1.0](01_Documentacion_Tecnica/03_Ingenieria_de_Requisitos/SRS.pdf) | Requisitos, reglas y trazabilidad |
 | [Casos de uso](01_Documentacion_Tecnica/03_Ingenieria_de_Requisitos/Casos_de_Uso.pdf) | CU-01 a CU-08 |
 | [Backlog](01_Documentacion_Tecnica/03_Ingenieria_de_Requisitos/Backlog.xlsx) | Historias, tareas y pendientes |
 | [Validación de requisitos](01_Documentacion_Tecnica/03_Ingenieria_de_Requisitos/Validacion_de_Requisitos.pdf) | Lista de control y hallazgos |
 | [SDD](01_Documentacion_Tecnica/04_Diseno_de_Software/SDD.pdf) | Arquitectura, decisiones, módulos, datos y seguridad |
 | [Catálogo de diagramas](01_Documentacion_Tecnica/04_Diseno_de_Software/Diagramas_UML/Catalogo_de_Diagramas.pdf) | UML, arquitectura y datos, con su propósito |
-| [Diccionario de datos](01_Documentacion_Tecnica/04_Diseno_de_Software/Modelos_de_Datos/Diccionario_de_Datos.pdf) | Tablas, campos y reglas |
+| [Modelos y diccionario de datos](01_Documentacion_Tecnica/04_Diseno_de_Software/Modelos_de_Datos/Diccionario_de_Datos.pdf) | Modelo entidad-relación, modelo lógico, tablas, campos y reglas |
 | [Prototipos](01_Documentacion_Tecnica/04_Diseno_de_Software/Prototipos/Prototipos.pdf) | Esquemas de las pantallas |
 | [Patrones y calidad interna](01_Documentacion_Tecnica/05_Patrones_y_Calidad_Interna/Patrones_y_Calidad_Interna.pdf) | Patrones, acoplamiento y refactorización |
 | [Mantenimiento](01_Documentacion_Tecnica/06_Mantenimiento/Plan_de_Mantenimiento.pdf) | Operación, respaldo, limitaciones y evolución |

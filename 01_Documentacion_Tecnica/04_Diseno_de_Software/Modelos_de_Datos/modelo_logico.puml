@@ -1,0 +1,89 @@
+@startuml modelo_logico
+!include ../estilo.iuml
+title Modelo lógico de datos (relacional)
+hide circle
+hide methods
+entity USUARIO {
+  * id_usuario <<PK>>
+  * nombre_usuario <<único>>
+  * nombre_completo
+  * correo
+  * rol
+  * hash_contrasena
+  * activo
+  * intentos_fallidos
+  bloqueado_hasta
+}
+entity LABORATORIO {
+  * id_laboratorio <<PK>>
+  * nombre
+  ubicación
+  * activo
+}
+entity EQUIPO {
+  * id_equipo <<PK>>
+  * id_laboratorio <<FK>>
+  * código
+  descripción
+  * activo
+}
+entity TIPO_FALLA {
+  * id_tipo_falla <<PK>>
+  * nombre
+  * activo
+}
+entity SOLICITUD {
+  * folio <<PK>>
+  * id_solicitante <<FK>>
+  * id_laboratorio <<FK>>
+  id_equipo <<FK>>
+  * id_tipo_falla <<FK>>
+  id_técnico <<FK>>
+  id_cerrada_por <<FK>>
+  * descripción
+  * impacto
+  prioridad
+  * estado
+  * fecha_registro
+  fecha_asignación
+  fecha_cierre
+  solución
+}
+entity EVENTO_HISTORIAL {
+  * id_evento <<PK>>
+  * folio <<FK>>
+  * id_autor <<FK>>
+  * fecha
+  * tipo
+  estado_anterior
+  estado_nuevo
+  detalle
+}
+entity VINCULACION {
+  * folio <<PK, FK>>
+  * id_usuario <<PK, FK>>
+  * fecha
+}
+entity NOTIFICACION {
+  * id_notificación <<PK>>
+  * id_usuario <<FK>>
+  * folio <<FK>>
+  * fecha
+  * asunto
+  * mensaje
+  * leída
+}
+USUARIO ||--o{ SOLICITUD : solicitante
+USUARIO |o--o{ SOLICITUD : técnico
+USUARIO |o--o{ SOLICITUD : cerrada por
+LABORATORIO ||--o{ SOLICITUD
+LABORATORIO ||--o{ EQUIPO
+EQUIPO |o--o{ SOLICITUD
+TIPO_FALLA ||--o{ SOLICITUD
+SOLICITUD ||--|{ EVENTO_HISTORIAL
+USUARIO ||--o{ EVENTO_HISTORIAL : autor
+SOLICITUD ||--o{ VINCULACION
+USUARIO ||--o{ VINCULACION
+SOLICITUD ||--o{ NOTIFICACION
+USUARIO ||--o{ NOTIFICACION
+@enduml

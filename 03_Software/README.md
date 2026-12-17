@@ -82,6 +82,9 @@ Por ejemplo, `servidor.puerto` se convierte en `SIGSOP_SERVIDOR_PUERTO=9090`.
 | `revertir.sh [VERSION]` | Rollback a la versión anterior desplegada con éxito, o a la versión indicada |
 | `detener.sh` | Detiene la instancia administrada por `desplegar.sh` |
 
+`desplegar.sh`, `revertir.sh` y `detener.sh` se usan desde el repositorio; el ZIP de la release no los
+incluye.
+
 Los procedimientos completos están en el plan de despliegue y el plan de rollback, ambos en
 `02_Gestion_CI_CD/`.
 

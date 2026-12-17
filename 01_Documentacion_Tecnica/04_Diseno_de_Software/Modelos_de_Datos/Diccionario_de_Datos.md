@@ -16,6 +16,23 @@ Cada tabla es un archivo TSV en UTF-8 cuya primera fila contiene los nombres de 
 
 ![Modelo entidad-relación](entidad_relacion.png)
 
+### Del modelo lógico al físico
+
+| Modelo lógico | Archivo |
+|---|---|
+| USUARIO | `usuarios.tsv` |
+| LABORATORIO | `laboratorios.tsv` |
+| EQUIPO | `equipos.tsv` |
+| TIPO_FALLA | `tipos_falla.tsv` |
+| SOLICITUD | `solicitudes.tsv` |
+| EVENTO_HISTORIAL | `historial.tsv` |
+| VINCULACION | `vinculaciones.tsv` |
+| NOTIFICACION | `notificaciones.tsv` |
+
+En los archivos, la clave de cada tabla se llama `id` y las referencias usan el sufijo `_id`. Un TSV no comprueba las referencias: la aplicación las valida al capturar.
+
+![Modelo lógico relacional](modelo_logico.png)
+
 ## 2. usuarios.tsv
 
 | Columna | Tipo | Obligatorio | Descripción y reglas |

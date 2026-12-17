@@ -5,24 +5,102 @@ indice: secciones
 
 ## 1. Cómo se obtuvo la información
 
-Se usaron dos técnicas: el análisis de la problemática planteada en la materia y una entrevista **simulada** de diez preguntas, hecha en la práctica 01 junto con Evelin Cabrera Cabello.
+Se usaron dos técnicas: el análisis de la problemática planteada en la materia y una entrevista **simulada** con los cuatro papeles que intervienen en el proceso.
 
-> No se entrevistó a un cliente real. Las respuestas fueron escritas por el equipo, están identificadas como supuestos (S-01 a S-10) y deben validarse antes de usar el sistema en una institución.
+> No se entrevistó a un cliente real. La práctica 01, hecha con Evelin Cabrera Cabello, registró diez respuestas simuladas breves. En esta versión el autor, con apoyo de IA, las desarrolló como conversación sin agregar requisitos. Las respuestas son supuestos (S-01 a S-10) y deben confirmarse antes de usar el sistema en una institución.
+
+### Preparación
+
+| Aspecto | Decisión |
+|---|---|
+| Objetivo | Entender cómo se reportan, asignan, atienden y cierran las fallas |
+| Tipo | Semiestructurada: preguntas base y repreguntas |
+| Papeles | Coordinador de laboratorios, técnico de soporte, docente y responsable de TI |
+| Orden | De lo general a lo concreto: proceso actual, último caso, problemas y expectativas |
+| Cuidado | No mencionar la solución hasta el final, para no dirigir las respuestas |
 
 ## 2. Entrevista simulada
 
-| ID | Pregunta | Rol simulado | Supuesto |
+### Coordinador de laboratorios
+
+**¿Cómo se enteran de que algo falló en un laboratorio?**  
+Depende de quién lo note. Unos me escriben, otros me llaman y muchos paran al técnico en el pasillo. No hay un lugar donde quede todo. **(S-01)**
+
+**¿Y qué pasa cuando el aviso llega directo al técnico?**  
+Que yo no me entero. A veces mando a alguien y resulta que el otro técnico ya estaba en eso.
+
+**¿Quién decide a quién le toca cada falla?**  
+En teoría yo, porque sé quién está libre. En la práctica, los maestros buscan al técnico que ya conocen. **(S-03)**
+
+**Si llegan dos reportes al mismo tiempo, ¿cuál va primero?**  
+El que tenga un grupo detenido. Un laboratorio completo sin red no puede esperar; una computadora con el teclado dañado, sí. **(S-04)**
+
+**¿Qué información necesita para supervisar?**  
+Cuántas fallas hubo por laboratorio, de qué tipo, quién las atendió y cuánto tardaron. Hoy no lo puedo contestar sin preguntarle a cada quien. **(S-08)**
+
+**¿Sabe cuántos reportes reciben por semana?**  
+No. Nadie lleva la cuenta, y ese es parte del problema.
+
+### Técnico de soporte
+
+**Cuando recibe un reporte, ¿qué dato le falta con más frecuencia?**  
+El lugar. Me dicen «no sirve la máquina de la esquina» y tengo que regresar a preguntar en qué laboratorio, qué equipo y qué hace exactamente. **(S-02)**
+
+**¿Le ha pasado que varias personas reporten lo mismo?**  
+Cuando se cae la red, todos. Me llegan mensajes por la misma falla y los contesto uno por uno.
+
+**¿Dónde anota lo que hizo para resolver una falla?**  
+En ningún lado, me acuerdo. Si la falla vuelve y la atiende otro compañero, empieza de cero.
+
+**¿Qué le molestaría de un sistema para esto?**  
+Que me haga llenar un formulario largo por cada cosa. Si es marcar que ya empecé y escribir qué hice al terminar, está bien.
+
+### Docente
+
+**Cuénteme la última vez que reportó una falla.**  
+El proyector no daba imagen y ya tenía al grupo sentado. Le avisé a un técnico, di la clase sin proyector y después nunca supe si lo arreglaron.
+
+**¿Cuánto suele tardar la atención?**  
+No hay un tiempo. A veces llegan pronto y a veces nadie responde. **(S-05)**
+
+**¿Qué le gustaría saber después de reportar?**  
+Que sí lo recibieron, quién lo va a ver y cuándo quedó. Con eso decido si cambio de salón. **(S-06)**
+
+**¿Desde dónde haría el reporte?**  
+Desde la computadora del laboratorio si funciona; si no, desde el celular. Los alumnos seguro usarían el celular. **(S-07)**
+
+**¿Qué haría que no lo usara?**  
+Que tarde más que mandar un mensaje.
+
+### Responsable de TI
+
+**¿Se podrían usar las cuentas institucionales para entrar?**  
+Hay correos institucionales, pero no puedo asegurar que se puedan integrar. Yo no contaría con eso al principio. **(S-09)**
+
+**¿Con qué equipo y presupuesto se cuenta?**  
+Con un servidor local modesto y sin dinero para licencias. Si pide una base de datos de pago, no va. **(S-10)**
+
+**¿Qué le preocupa de instalar un sistema nuevo?**  
+Que quede abierto sin contraseña o que nadie sepa respaldarlo.
+
+### Qué se concluyó
+
+| ID | Supuesto | Necesidad | Requisitos que origina |
 |---|---|---|---|
-| S-01 | ¿Cómo se reportan hoy las fallas? | Coordinador | Por mensajes, llamadas y en persona; no hay registro único |
-| S-02 | ¿Qué datos faltan en un reporte? | Técnico | Laboratorio, equipo y una descripción clara |
-| S-03 | ¿Quién asigna cada falla? | Coordinador | El coordinador, aunque a veces contactan directo al técnico |
-| S-04 | ¿Qué se atiende primero? | Coordinador | Lo que deja un laboratorio sin servicio o afecta una clase |
-| S-05 | ¿Cuánto tarda la atención? | Docente | No hay un tiempo definido y muchas veces no hay respuesta |
-| S-06 | ¿Qué desea saber después de reportar? | Docente | Si se recibió, quién atiende y cuándo se resolvió |
-| S-07 | ¿Desde qué dispositivo reportaría? | Docente y estudiante | Computadora del laboratorio y celular |
-| S-08 | ¿Qué información se necesita para supervisar? | Coordinador | Solicitudes por laboratorio, falla y técnico, y tiempos |
-| S-09 | ¿Hay cuentas institucionales? | Responsable de TI | Hay correos; no se confirma si se pueden integrar |
-| S-10 | ¿Qué restricciones hay? | Responsable de TI | Servidor limitado y sin presupuesto para licencias |
+| S-01 | Se reporta por varios canales y no hay registro único | N-01, N-02 | RF-01, RF-02 |
+| S-02 | Faltan laboratorio, equipo y una descripción clara | N-01 | RF-01, RNF-02, RN-01 |
+| S-03 | Asigna el coordinador, aunque a veces contactan directo al técnico | N-03 | RF-03, RN-02 |
+| S-04 | Primero va lo que deja un laboratorio sin servicio o afecta una clase | N-03 | RF-01, RF-03, RN-03 |
+| S-05 | No hay tiempo definido y muchas veces no hay respuesta | N-04 | RNF-04 |
+| S-06 | Interesa saber si se recibió, quién atiende y cuándo se resolvió | N-04, N-05 | RF-05, RF-06, RN-04 |
+| S-07 | Se reportaría desde la computadora del laboratorio y el celular | N-01 | RNF-02, RNF-05 |
+| S-08 | Se necesitan solicitudes por laboratorio, falla y técnico, y tiempos | N-06 | RF-08 |
+| S-09 | Hay correos institucionales; no se confirma si se pueden integrar | Acceso | RF-09, RF-10, RNF-03 |
+| S-10 | Servidor limitado y sin presupuesto para licencias | Restricción | RNF-01 |
+
+Los números de los requisitos, como 3 segundos, 50 usuarios o 30 minutos, son estimaciones del autor: nadie los dijo en la entrevista.
+
+Para hacer la entrevista con personas reales está lista la [guía de entrevista](Guia_de_Entrevista.md).
 
 ## 3. Clasificación de los requisitos
 
