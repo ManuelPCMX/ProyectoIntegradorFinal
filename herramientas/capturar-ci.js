@@ -10,6 +10,9 @@ const PAGINAS = [
   ['04-rollback', '/actions/runs/49827672476'],
   ['05-release-v1.0.0', '/releases/tag/v1.0.0'],
   ['06-revision-pr-28', '/pull/28'],
+  ['07-liberacion-v1.0.1', '/actions/runs/50124158939'],
+  ['08-release-v1.0.1', '/releases/tag/v1.0.1'],
+  ['09-rollback-v1.0.1', '/actions/runs/50124722529'],
 ];
 (async () => {
   const navegador = await abrirNavegador('Chrome');

@@ -18,7 +18,7 @@
 | 1:35–2:05 | `tecnico1`: iniciar, intentar cerrar sin solución y cerrar con ella | La regla RN-04 |
 | 2:05–2:20 | `docente1`: notificaciones e historial | El solicitante ve todo el recorrido |
 | 2:20–2:40 | `coordinacion`: reporte, filtro y CSV | La solicitud vencida y los totales |
-| 2:40–2:55 | GitHub: ejecución de la versión 1.0.0 y del rollback | Las pruebas, la versión y la reversión |
+| 2:40–2:55 | GitHub: ejecución de la versión 1.0.1 y del rollback | Las pruebas, la versión y la reversión |
 | 2:55–3:00 | Repositorio | Limitaciones y cierre |
 
 Explique con sus palabras. Si algo falla al grabar, repita la toma; no edite el resultado.

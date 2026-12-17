@@ -91,7 +91,7 @@ Cuentan una corrección con su prueba, la revisión de un pull request con halla
 
 ## 5. Aportaciones recibidas en este proyecto
 
-El 17/12/2026 se recibieron un issue y dos pull requests de [evelincabrera139-bit](https://github.com/evelincabrera139-bit). Están en revisión y todavía no forman parte del producto:
+El 17/12/2026 se recibieron un issue y dos pull requests de [evelincabrera139-bit](https://github.com/evelincabrera139-bit). Se revisaron, se probaron y se publicaron en la versión 1.0.1:
 
 | Aportación | Contenido |
 |---|---|
@@ -101,12 +101,11 @@ El 17/12/2026 se recibieron un issue y dos pull requests de [evelincabrera139-bi
 
 El SRS v0.1, punto de partida de este proyecto, se elaboró con Evelin Cabrera Cabello en la práctica 01. Es un antecedente y no una aportación a este repositorio.
 
-Se prepararon estas tareas para los compañeros:
+Siguen abiertas estas tareas para los compañeros:
 
 | Issue | Tarea |
 |---|---|
 | [#36](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/36) | Participar en la prueba de usabilidad |
-| [#37](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/37) | Agregar casos de prueba |
 | [#38](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/38) | Buscar solicitudes por folio o texto |
 | [#39](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/39) | Revisar la accesibilidad |
 | [#40](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/40) | Revisar un componente |
@@ -115,4 +114,7 @@ Se prepararon estas tareas para los compañeros:
 
 | Colaborador | Aportación | Pull request | Efecto en el proyecto |
 |---|---|---|---|
-| Ninguno integrado todavía | | | |
+| evelincabrera139-bit | Cierre de las demás sesiones al cambiar la contraseña, con CP-60 | [#51](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/pull/51) | Resuelve la limitación MEJ-02 |
+| evelincabrera139-bit | Corrección de los minutos hábiles, con CP-61 y CP-62 | [#52](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/pull/52) | Corrige DEF-06: los reportes ya marcan todas las vencidas |
+
+CP-60 y CP-61 fallan con el código anterior y pasan con sus cambios. La revisión y las pruebas se hicieron con apoyo de Claude Code.

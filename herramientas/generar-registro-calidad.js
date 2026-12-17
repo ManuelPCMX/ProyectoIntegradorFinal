@@ -93,7 +93,7 @@ const f = (formula, result) => ({ formula, result });
 
 const resultados = d.resultadosDeCi();
 const todas = [
-  ...resultados.map((r) => ({ ...r, evidencia: 'Evidencias/resultados-pruebas-v1.0.0-ci.txt', detalle: `Cumple lo esperado (${r.ms} ms)`, modo: 'Automática' })),
+  ...resultados.map((r) => ({ ...r, evidencia: 'Evidencias/resultados-pruebas-v1.0.1-ci.txt', detalle: `Cumple lo esperado (${r.ms} ms)`, modo: 'Automática' })),
   ...d.pruebasExternas,
 ].sort((a, b) => a.id.localeCompare(b.id));
 const estadoDe = Object.fromEntries(todas.map((p) => [p.id, p.resultado]));
@@ -101,7 +101,7 @@ const requisitosDe = (cp) => Object.entries(d.trazabilidad).filter(([, t]) => t[
 
 function registro() {
   const wb = libro('Registro de calidad de SIGSOP-Lab');
-  const V = `SIGSOP-Lab ${d.VERSION} (commit ${d.COMMIT}), 16/12/2026.`;
+  const V = `SIGSOP-Lab ${d.VERSION} (commit ${d.COMMIT}), 17/12/2026.`;
 
   hoja(wb, '1 Requisitos', 'Requisitos', `${V} Estado de implementación y de verificación de cada requisito. «Verificado» exige una prueba aprobada que cubra todo el criterio.`,
     [['ID', 9], ['Tipo', 13], ['Nombre', 20], ['Descripción', 42], ['Origen', 15], ['Prioridad', 10], ['Criterio de aceptación', 46], ['Implementación', 15], ['Verificación', 14], ['Observaciones', 34]],
@@ -136,7 +136,7 @@ function registro() {
     ['Calidad', 'Lint, doclint, búsqueda de secretos, dependencias y métricas', 'scripts/verificar-calidad.sh', 'Cada push a main, PR y etiqueta', run(d.RUN.liberacion), 'Aprobada'],
     ['CodeQL', 'Análisis estático de seguridad y calidad', '.github/workflows/ci-cd.yml', 'Cada push a main, PR y etiqueta', run(d.RUN.liberacion), 'Aprobada'],
     ['Despliegue', 'CP-44: paquete liberado, salud y prueba de humo', 'scripts/desplegar.sh --humo', 'Cada etiqueta vX.Y.Z', run(d.RUN.liberacion), 'Aprobada'],
-    ['Rollback', 'CP-45: 1.0.0 a 0.9.0', 'scripts/revertir.sh', 'A petición (desplegar.yml)', run(d.RUN.rollback), 'Aprobada'],
+    ['Rollback', 'CP-45: 1.0.1 a 1.0.0', 'scripts/revertir.sh', 'A petición (desplegar.yml)', run(d.RUN.rollback), 'Aprobada'],
     ['Bloqueo controlado', 'La etiqueta v0.9.0-rc.1 contenía DEF-05: CP-46 falló y no se empaquetó ni se liberó', 'scripts/probar.sh', 'Evidencia de fallo', run(d.RUN.bloqueo), 'Fallida'],
     ['Corrección', 'La misma suite después de corregir DEF-05', 'scripts/probar.sh', 'Evidencia de corrección', run(d.RUN.correccion), 'Aprobada'],
   ];
@@ -177,7 +177,7 @@ function registro() {
   const ejecutadas = cuenta(todas, (p) => p.resultado !== 'No ejecutada');
   const aprobadas = cuenta(todas, (p) => p.resultado === 'Aprobada');
   const indicadores = [
-    ['Implementación funcional', 'RF implementados ÷ RF totales', f(`COUNTIFS(${REQ('B')},"Funcional",${REQ('H')},"Implementado")`, cuenta(rf, (r) => r.implementacion === 'Implementado')), f(`COUNTIF(${REQ('B')},"Funcional")`, rf.length), 1, 'Los 10 requisitos funcionales están en la versión 1.0.0. RF-05 y RF-08 se entregan con el alcance definido en CC-02 y CC-03.'],
+    ['Implementación funcional', 'RF implementados ÷ RF totales', f(`COUNTIFS(${REQ('B')},"Funcional",${REQ('H')},"Implementado")`, cuenta(rf, (r) => r.implementacion === 'Implementado')), f(`COUNTIF(${REQ('B')},"Funcional")`, rf.length), 1, 'Los 10 requisitos funcionales están en la versión 1.0.1. RF-05 y RF-08 se entregan con el alcance definido en CC-02 y CC-03.'],
     ['Cobertura de trazabilidad', 'Requisitos y reglas trazados ÷ totales', f(`COUNTIF('2 Trazabilidad'!$H$5:$H$${finReq},"Sí")`, d.requisitos.length), f(`COUNTA('2 Trazabilidad'!$A$5:$A$${finReq})`, d.requisitos.length), 1, 'Cada requisito tiene diseño, componente, implementación y caso de prueba. Que un caso exista no significa que se haya ejecutado.'],
     ['Ejecución de pruebas', 'Pruebas ejecutadas ÷ planeadas', f(`COUNTA(${RES})-COUNTIF(${RES},"No ejecutada")`, ejecutadas), f(`COUNTA(${RES})`, todas.length), 0.95, 'Faltan CP-48 (usabilidad con 5 personas) y CP-49 (un mes de disponibilidad).'],
     ['Aprobación de pruebas', 'Pruebas aprobadas ÷ ejecutadas', f(`COUNTIF(${RES},"Aprobada")`, aprobadas), f('C7', ejecutadas), 0.95, 'Ninguna falló. Las 2 no ejecutadas no se cuentan.'],
@@ -213,7 +213,7 @@ function registro() {
 function backlog() {
   const wb = libro('Backlog de SIGSOP-Lab');
   const it = { 1: 'Iteración 1', 2: 'Iteración 2' };
-  hoja(wb, 'Historias', 'Historias de usuario', 'Puntos estimados por el autor con la serie de Fibonacci. Todas están en la versión 1.0.0.',
+  hoja(wb, 'Historias', 'Historias de usuario', 'Puntos estimados por el autor con la serie de Fibonacci. Todas están desde la versión 1.0.0.',
     [['ID', 9], ['Issue', 8], ['Historia', 66], ['Requisito', 11], ['Prioridad', 11], ['Puntos', 9], ['Iteración', 13], ['Estado', 12]],
     d.historias.map((h) => [h.id, issue(h.issue), h.historia, h.requisito, h.prioridad, h.puntos, it[h.iteracion], 'Terminada']));
   hoja(wb, 'Tareas técnicas', 'Tareas técnicas', 'Trabajo de infraestructura, calidad, documentación y entrega.',

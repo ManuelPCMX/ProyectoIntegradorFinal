@@ -5,14 +5,14 @@ subtitulo: SIGSOP-Lab · Sistema de gestión de solicitudes de soporte técnico 
 
 ## 1. Resumen
 
-SIGSOP-Lab es una aplicación web para registrar, asignar, atender, cerrar y reportar las fallas de los laboratorios de informática. La versión 1.0.0 está publicada, se instala con un paquete verificable y solo requiere Java 17.
+SIGSOP-Lab es una aplicación web para registrar, asignar, atender, cerrar y reportar las fallas de los laboratorios de informática. La versión 1.0.1 está publicada, se instala con un paquete verificable y solo requiere Java 17.
 
 | Indicador | Resultado | Meta |
 |---|---|---|
 | Implementación funcional | 10 de 10 (100 %) | 100 % |
 | Cobertura de trazabilidad | 19 de 19 (100 %) | 100 % |
-| Ejecución de pruebas | 47 de 49 (95.9 %) | 95 % |
-| Aprobación de pruebas | 47 de 47 (100 %) | 95 % |
+| Ejecución de pruebas | 51 de 53 (96.2 %) | 95 % |
+| Aprobación de pruebas | 51 de 51 (100 %) | 95 % |
 | Verificación no funcional | 2 de 5 (40 %) | 80 % |
 | Defectos críticos pendientes | 0 | 0 |
 
@@ -35,11 +35,11 @@ El objetivo general es desarrollar y entregar una aplicación web que permita re
 | Diseño | Monolito en capas, 15 diagramas de software y diccionario de datos | `04_Diseno_de_Software` |
 | Construcción | 72 clases de Java, sin dependencias externas | `03_Software` |
 | Calidad interna | 4 patrones principales y una refactorización medida | `05_Patrones_y_Calidad_Interna` |
-| Pruebas | 43 automatizadas por cada cambio, más carga, responsividad y operación | `05_Pruebas_y_Calidad` |
-| Liberación | Pipeline, versión 1.0.0, despliegue y rollback | `02_Gestion_CI_CD` |
+| Pruebas | 47 automatizadas por cada cambio, más carga, responsividad y operación | `05_Pruebas_y_Calidad` |
+| Liberación | Pipeline, versiones 1.0.0 y 1.0.1, despliegue y rollback | `02_Gestion_CI_CD` |
 | Mantenimiento | Respaldo, limitaciones y evolución | `06_Mantenimiento` |
 
-Se trabajó por iteraciones con issues, ramas y pull requests. La construcción se hizo el 15 y 16 de diciembre de 2026 a partir del SRS v0.1 del 12 de noviembre.
+Se trabajó por iteraciones con issues, ramas y pull requests. La construcción se hizo el 15 y 16 de diciembre de 2026 a partir del SRS v0.1 del 12 de noviembre. El 17 se publicó la 1.0.1, con las correcciones de una compañera.
 
 ## 4. Requisitos
 
@@ -53,15 +53,15 @@ Los requisitos se apoyan en los supuestos S-01 a S-10, que deben confirmarse con
 
 El dominio no depende de otras capas. Los servicios ejecutan los casos de uso, la persistencia guarda archivos TSV y la capa web genera las páginas. Esta arquitectura es fácil de instalar y probar; a cambio, admite una sola instancia.
 
-El patrón State concentra las reglas del ciclo de vida. Antes estaban en seis `switch`; la refactorización redujo los puntos de decisión de `ServicioSolicitudes` de 55 a 42 y las 43 pruebas pasaron antes y después sin modificarse.
+El patrón State concentra las reglas del ciclo de vida. Antes estaban en seis `switch`; la refactorización redujo los puntos de decisión de `ServicioSolicitudes` de 55 a 42 y las 43 pruebas que había pasaron antes y después sin modificarse.
 
 ## 6. Pruebas y calidad
 
 {{aceptacion}}
 
-La prueba de carga con 50 usuarios simultáneos dio un percentil 95 de 862 ms en el equipo local y de 186 ms en GitHub Actions, con un límite de 3 s.
+La prueba de carga con 50 usuarios simultáneos dio un percentil 95 de 862 ms en el equipo local y de 186 ms en GitHub Actions, con un límite de 3 s. Con la 1.0.1 fue de 232 ms en GitHub Actions.
 
-Se encontraron cinco defectos y todos están corregidos. El más importante, DEF-05, era una redirección abierta que se detectó en la revisión del código. Se reprodujo con una prueba y el pipeline impidió liberar la versión candidata que lo contenía.
+Se encontraron siete defectos y todos están corregidos. El más importante, DEF-05, era una redirección abierta que se detectó en la revisión del código. Se reprodujo con una prueba y el pipeline impidió liberar la versión candidata que lo contenía. DEF-06 lo encontró una compañera: una solicitud vencida podía no marcarse si pasaba de un día a otro.
 
 ## 7. Entrega y operación
 
@@ -70,6 +70,8 @@ Se encontraron cinco defectos y todos están corregidos. El más importante, DEF
 | Liberación bloqueada por una prueba fallida | [Ejecución 49821232713](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49821232713) |
 | Versión 1.0.0 publicada y desplegada en «pruebas» | [Ejecución 49827124020](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49827124020) |
 | Rollback de 1.0.0 a 0.9.0 | [Ejecución 49827672476](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49827672476) |
+| Versión 1.0.1 publicada y desplegada en «pruebas» | [Ejecución 50124158939](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50124158939) |
+| Rollback de 1.0.1 a 1.0.0 | [Ejecución 50124722529](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50124722529) |
 
 El entorno «pruebas» es temporal. No hay un servidor permanente.
 
@@ -81,7 +83,7 @@ El regreso automático a la versión anterior y el respaldo con restauración se
 
 ## 9. Colaboración
 
-El repositorio acepta aportaciones externas mediante pull request. Hay siete tareas abiertas y un espacio para que cada compañero documente la suya. Se recibieron un reporte de defecto y dos pull requests, que están en revisión. El autor hizo cuatro aportaciones: una corrección y un reporte de defecto en Berserker, y dos correcciones en The Bear.
+El repositorio acepta aportaciones externas mediante pull request. Hay cinco tareas abiertas y un espacio para que cada compañero documente la suya. evelincabrera139-bit reportó DEF-06 y aportó dos pull requests con sus pruebas; los dos están integrados en la 1.0.1. El autor hizo cuatro aportaciones: una corrección y un reporte de defecto en Berserker, y dos correcciones en The Bear.
 
 ## 10. Conclusiones individuales
 
@@ -115,7 +117,7 @@ Se usó Claude Code (Anthropic) como apoyo para programar, escribir pruebas, rev
 
 | Uso | Cómo se verificó |
 |---|---|
-| Código y pruebas | Compilación sin avisos, 43 pruebas, CodeQL y ejecución en GitHub Actions |
+| Código y pruebas | Compilación sin avisos, 47 pruebas, CodeQL y ejecución en GitHub Actions |
 | Revisión del código | Los hallazgos se reprodujeron antes de corregirlos |
 | Documentos | Los datos se tomaron de ejecuciones, archivos y commits del repositorio |
 | Entrevista, revisión por papeles y ensayo de usabilidad | Son simulados y así se indica; se tratan como supuestos |

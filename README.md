@@ -13,7 +13,7 @@
 | Autor | José Manuel Carpio Peña |
 | Materia | Ingeniería de Software · Centro Universitario Hidalguense |
 | Docente | Erick Renato Vega Ceron |
-| Versión | [1.0.0](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/releases/tag/v1.0.0) |
+| Versión | [1.0.1](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/releases/tag/v1.0.1) |
 
 ## ¿Eres compañero y quieres aportar?
 
@@ -27,7 +27,7 @@ Hay tareas preparadas para ti: pruebas, accesibilidad, un buscador y revisión d
 
 Solo necesitas **Java 17 o superior**.
 
-1. Descarga `sigsop-lab-1.0.0.zip` de [Releases](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/releases/latest) y descomprímelo.
+1. Descarga `sigsop-lab-1.0.1.zip` de [Releases](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/releases/latest) y descomprímelo.
 2. Dentro de la carpeta, ejecuta:
    - Linux, macOS o Git Bash: `./scripts/ejecutar.sh`
    - Windows PowerShell: `powershell -ExecutionPolicy Bypass -File scripts\ejecutar.ps1`
@@ -47,7 +47,7 @@ Son cuentas ficticias de demostración. No las uses en una instalación real.
 ```bash
 git clone https://github.com/ManuelPCMX/ProyectoIntegradorFinal.git
 cd ProyectoIntegradorFinal/03_Software
-./scripts/probar.sh      # compila y corre las 43 pruebas (JDK 17 y Bash)
+./scripts/probar.sh      # compila y corre las 47 pruebas (JDK 17 y Bash)
 ./scripts/ejecutar.sh
 ```
 
@@ -59,14 +59,13 @@ Configuración, respaldos y operación: [03_Software/README.md](03_Software/READ
 |---|---|
 | Requisitos funcionales implementados | 10 de 10 |
 | Requisitos con trazabilidad completa | 19 de 19 |
-| Pruebas ejecutadas / aprobadas | 47 de 49 / 47 de 47 |
+| Pruebas ejecutadas / aprobadas | 51 de 53 / 51 de 51 |
 | Requisitos no funcionales verificados | 2 de 5 |
 | Defectos críticos abiertos | 0 |
 
 **Pendiente:**
 
 - Video demostrativo ([#19](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/19)).
-- Revisar lo recibido de evelincabrera139-bit: el defecto [#50](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/50) y los pull requests [#51](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/pull/51) y [#52](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/pull/52).
 - Prueba de usabilidad con 5 personas ([#36](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/36)).
 - Compatibilidad con la versión anterior de Chrome, Edge y Firefox; la actual ya se comprobó.
 - Un mes de operación para medir la disponibilidad.

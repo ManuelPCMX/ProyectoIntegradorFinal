@@ -32,7 +32,7 @@ El script respalda los datos, detiene la versión actual, inicia la elegida y co
 
 ## 3. Datos
 
-Las versiones 0.9.0 y 1.0.0 usan el mismo formato, así que la reversión **conserva** lo capturado. Si una versión dañara los datos, se puede restaurar un respaldo en el mismo paso:
+Las versiones 0.9.0, 1.0.0 y 1.0.1 usan el mismo formato, así que la reversión **conserva** lo capturado. Si una versión dañara los datos, se puede restaurar un respaldo en el mismo paso:
 
 ```bash
 ./scripts/revertir.sh 0.9.0 --destino /opt/sigsop \
@@ -55,9 +55,11 @@ Se hizo el 16/12/2026 con las versiones publicadas ([ejecución 49827672476](htt
 
 ![Ejecución del simulacro de rollback](Evidencias_de_Ejecucion/04-rollback.png)
 
+El 17/12/2026 se repitió con la versión actual: de 1.0.1 a 1.0.0, también correcto ([ejecución 50124722529](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50124722529)).
+
 ### Reversión automática
 
-Se probó el 17/12/2026 en un equipo local con un paquete 1.0.1 armado solo para la prueba, que contenía el JAR 1.0.0. `/salud` no informó la versión esperada, el despliegue terminó con error y la 1.0.0 volvió al servicio.
+Se probó el 17/12/2026 en un equipo local con un paquete armado solo para la prueba, antes de publicar la 1.0.1 real: llevaba ese número, pero contenía el JAR 1.0.0. `/salud` no informó la versión esperada, el despliegue terminó con error y la 1.0.0 volvió al servicio.
 
 | Hora local | Acción | Versión | Resultado |
 |---|---|---|---|
