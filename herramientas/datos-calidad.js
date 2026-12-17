@@ -36,11 +36,11 @@ const requisitos = [
 const trazabilidad = {
   'RF-01': ['CU-01', 'SDD 3 y 5; diagramas 04 y 05', 'ServicioSolicitudes.registrar, ControladorSolicitudes', 'CP-01, CP-02, CP-03, CP-04, CP-35, CP-36', '#2, PR #26, PR #28'],
   'RF-02': ['CU-01', 'SDD 3; diagrama 05', 'ServicioSolicitudes (duplicados y vinculación), Vinculacion', 'CP-05, CP-06', '#3, PR #26, PR #28'],
-  'RF-03': ['CU-03', 'SDD 3; diagramas 06 y 07', 'ServicioSolicitudes.asignar, EstadoDeSolicitud', 'CP-07, CP-08, CP-35, CP-43', '#4, PR #26, PR #32'],
-  'RF-04': ['CU-04', 'SDD 3; diagrama 07', 'ServicioSolicitudes, EstadoDeSolicitud', 'CP-10, CP-11, CP-12, CP-43, CP-47', '#5, PR #26, PR #32'],
+  'RF-03': ['CU-03', 'SDD 3; diagramas 06, 07 y 11', 'ServicioSolicitudes.asignar, EstadoDeSolicitud', 'CP-07, CP-08, CP-35, CP-43', '#4, PR #26, PR #32'],
+  'RF-04': ['CU-04', 'SDD 3; diagramas 07 y 11', 'ServicioSolicitudes, EstadoDeSolicitud', 'CP-10, CP-11, CP-12, CP-43, CP-47', '#5, PR #26, PR #32'],
   'RF-05': ['CU-06', 'SDD 9; diagrama 03', 'PublicadorDeEventos, NotificadorEnAplicacion, NotificadorPorCorreo', 'CP-15, CP-35', '#6, #25, PR #26'],
   'RF-06': ['CU-02', 'SDD 3 y 7', 'ServicioSolicitudes, Permisos, ControladorSolicitudes', 'CP-16, CP-35', '#7, PR #28'],
-  'RF-07': ['CU-05', 'SDD 3; diagrama 07', 'ServicioSolicitudes.cerrar, EstadoDeSolicitud', 'CP-13, CP-14, CP-35, CP-43', '#8, PR #26, PR #32'],
+  'RF-07': ['CU-05', 'SDD 3; diagramas 07 y 11', 'ServicioSolicitudes.cerrar, EstadoDeSolicitud', 'CP-13, CP-14, CP-35, CP-43', '#8, PR #26, PR #32'],
   'RF-08': ['CU-07', 'SDD 3 y 7', 'ServicioReportes, ControladorReportes', 'CP-18, CP-19, CP-40', '#9, #42, PR #28'],
   'RF-09': ['CU-08', 'SDD 3 y 7', 'ServicioUsuarios, ServicioCatalogos, ControladorAdministracion', 'CP-20, CP-21, CP-22', '#10, PR #28'],
   'RF-10': ['Todos', 'SDD 8', 'ServicioAutenticacion, GestorDeSesiones, ControladorSesion', 'CP-23, CP-34, CP-39, CP-46', '#11, #41, PR #28'],
@@ -157,12 +157,12 @@ const cambios = [
 ].map(objeto(['id', 'cambio', 'justificacion', 'impacto', 'estado', 'referencia']));
 
 const riesgos = [
-  ['R-01', 'Pérdida o corrupción de los datos TSV por un corte durante la escritura', 'Media', 'Alto', 'Escritura a un temporal y reemplazo atómico; respaldo antes de cada despliegue', 'CP-27; respaldo y restauración probados en local', 'Controlado'],
+  ['R-01', 'Pérdida o corrupción de los datos TSV por un corte durante la escritura', 'Media', 'Alto', 'Escritura a un temporal y reemplazo atómico; respaldo antes de cada despliegue', 'CP-27; respaldo-y-restauracion-local.txt en las evidencias de CI/CD', 'Controlado'],
   ['R-02', 'Acceso no autorizado o robo de sesión', 'Media', 'Alto', 'PBKDF2, bloqueo, sesión rotada, CSRF, CSP y permisos por rol', 'CP-23 a CP-25, CP-30 a CP-34 y CP-46', 'Controlado'],
-  ['R-03', 'Liberar una versión defectuosa', 'Media', 'Alto', 'El pipeline bloquea ante cualquier fallo; reversión automática y manual', 'Ejecuciones 49821232713 (bloqueo) y 49827672476 (rollback)', 'Controlado'],
+  ['R-03', 'Liberar una versión defectuosa', 'Media', 'Alto', 'El pipeline bloquea ante cualquier fallo; reversión automática y manual', 'Ejecuciones 49821232713 (bloqueo) y 49827672476 (rollback); reversion-automatica-local.txt', 'Controlado'],
   ['R-04', 'Contraseñas sin cifrar en tránsito si se publica en la red sin HTTPS', 'Media', 'Alto', 'Escucha solo en el equipo local por omisión; en red se exige un proxy con TLS', 'Revisión de la configuración', 'Aceptado con guía'],
   ['R-05', 'Accesos lentos si muchas personas entran al mismo tiempo', 'Baja', 'Medio', 'Documentado; el costo de PBKDF2 solo afecta al inicio de sesión', 'CP-41: hasta 15.8 s con 50 accesos simultáneos en Windows', 'Aceptado'],
-  ['R-06', 'Requisitos basados en una entrevista simulada', 'Alta', 'Medio', 'Supuestos S-01 a S-10 identificados; validación con usuarios reales', 'Pendiente: issue #36', 'Abierto'],
+  ['R-06', 'Requisitos basados en supuestos sin confirmar con un cliente real', 'Alta', 'Medio', 'Supuestos S-01 a S-10 identificados; guía de entrevista y prueba de usabilidad preparadas', 'Pendiente: issue #36', 'Abierto'],
 ].map(objeto(['id', 'riesgo', 'probabilidad', 'impacto', 'mitigacion', 'verificacion', 'estado']));
 
 // Criterios de aceptación: la columna de resultado se calcula en el XLSX con las pruebas citadas.
@@ -204,6 +204,7 @@ const tareas = [
   ['T-08', 18, 'Liberación, despliegue y rollback', 4, 'Terminada'],
   ['T-09', 19, 'Video demostrativo', 4, 'Pendiente'],
   ['T-10', 20, 'Colaboración en dos proyectos de compañeros', 4, 'Pendiente'],
+  ['T-11', 44, 'Correcciones de la auditoría de entregables', 4, 'Terminada'],
 ].map(objeto(['id', 'issue', 'tarea', 'iteracion', 'estado']));
 
 const pendientes = [

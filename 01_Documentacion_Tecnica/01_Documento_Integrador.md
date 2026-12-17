@@ -32,7 +32,7 @@ El objetivo general es desarrollar y entregar una aplicación web que permita re
 |---|---|---|
 | Planeación | Problema, alcance, factibilidad, iteraciones y riesgos | `02_Vision_y_Planeacion` |
 | Requisitos | 10 funcionales, 5 no funcionales y 4 reglas de negocio | `03_Ingenieria_de_Requisitos` |
-| Diseño | Monolito en capas, 13 diagramas de software y diccionario de datos | `04_Diseno_de_Software` |
+| Diseño | Monolito en capas, 15 diagramas de software y diccionario de datos | `04_Diseno_de_Software` |
 | Construcción | 72 clases de Java, sin dependencias externas | `03_Software` |
 | Calidad interna | 4 patrones principales y una refactorización medida | `05_Patrones_y_Calidad_Interna` |
 | Pruebas | 43 automatizadas por cada cambio, más carga, responsividad y operación | `05_Pruebas_y_Calidad` |
@@ -45,7 +45,7 @@ Se trabajó por iteraciones con issues, ramas y pull requests. La construcción 
 
 {{requisitos-resumen}}
 
-Los requisitos provienen de una **entrevista simulada**. Funcionan como supuestos y deben confirmarse con un cliente real.
+Los requisitos se apoyan en los supuestos S-01 a S-10, que deben confirmarse con un cliente real. Su origen está en el documento Elicitación y análisis.
 
 ## 5. Diseño
 
@@ -72,6 +72,8 @@ Se encontraron cinco defectos y todos están corregidos. El más importante, DEF
 | Rollback de 1.0.0 a 0.9.0 | [Ejecución 49827672476](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49827672476) |
 
 El entorno «pruebas» es temporal. No hay un servidor permanente.
+
+El regreso automático a la versión anterior y el respaldo con restauración se probaron en un equipo local; los registros están en `Evidencias_de_Ejecucion`.
 
 ## 8. Riesgos
 
@@ -106,9 +108,10 @@ Se usó Claude Code (Anthropic) como apoyo para programar, escribir pruebas, rev
 | Código y pruebas | Compilación sin avisos, 43 pruebas, CodeQL y ejecución en GitHub Actions |
 | Revisión del código | Los hallazgos se reprodujeron antes de corregirlos |
 | Documentos | Los datos se tomaron de ejecuciones, archivos y commits del repositorio |
+| Entrevista y revisión por papeles | Son simuladas y así se indica; sus respuestas se tratan como supuestos |
 | Capturas y mediciones | Se obtuvieron de la aplicación en ejecución |
 
-La IA no hizo entrevistas, pruebas con usuarios ni aportaciones de compañeros, y nada de eso se reporta como realizado. El autor es responsable de comprender y defender el contenido.
+No hubo entrevistas con clientes reales, pruebas con usuarios ni aportaciones de compañeros, y nada de eso se reporta como realizado. El autor es responsable de comprender y defender el contenido.
 
 ## 12. Referencias
 
