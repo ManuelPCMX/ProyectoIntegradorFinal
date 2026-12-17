@@ -9,6 +9,7 @@ const SOFTWARE = path.join(__dirname, '..', '03_Software');
 const NAVEGADORES = {
   Chrome: [process.env.SIGSOP_CHROME, 'C:/Program Files/Google/Chrome/Application/chrome.exe', '/usr/bin/google-chrome'],
   Edge: [process.env.SIGSOP_EDGE, 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/usr/bin/microsoft-edge'],
+  Firefox: [process.env.SIGSOP_FIREFOX, 'C:/Program Files/Mozilla Firefox/firefox.exe', '/usr/bin/firefox'],
 };
 
 /** Ruta del navegador instalado o null. */
@@ -19,6 +20,7 @@ function rutaNavegador(nombre) {
 async function abrirNavegador(nombre = 'Chrome') {
   const ruta = rutaNavegador(nombre);
   if (!ruta) throw new Error(`${nombre} no está instalado`);
+  if (nombre === 'Firefox') return puppeteer.launch({ browser: 'firefox', executablePath: ruta, headless: true });
   return puppeteer.launch({ executablePath: ruta, headless: true, args: ['--hide-scrollbars', '--lang=es-MX'] });
 }
 

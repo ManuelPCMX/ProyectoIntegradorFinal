@@ -1,0 +1,47 @@
+# CP-42 · RNF-05: revisa en Firefox las pantallas de RF-01 y RF-06 a 360 y 1366 px.
+# Usa el Firefox que ya trae el servidor de GitHub Actions.
+name: Compatibilidad con Firefox
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "03_Software/src/**"
+      - "herramientas/navegador.js"
+      - "herramientas/verificar-responsivo.js"
+      - ".github/workflows/compatibilidad.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  firefox:
+    name: Verificación responsiva en Firefox (CP-42)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Construir SIGSOP-Lab
+        working-directory: 03_Software
+        run: ./scripts/construir.sh
+      - name: Instalar las herramientas
+        working-directory: herramientas
+        run: npm ci --ignore-scripts
+      - name: Revisar las pantallas
+        working-directory: herramientas
+        run: node verificar-responsivo.js "$RUNNER_TEMP/firefox" Firefox
+      - name: Publicar resultados y capturas
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: responsivo-firefox-${{ github.sha }}
+          path: ${{ runner.temp }}/firefox/
+          retention-days: 30
