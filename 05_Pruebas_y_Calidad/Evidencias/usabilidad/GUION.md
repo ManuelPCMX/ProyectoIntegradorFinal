@@ -26,3 +26,5 @@ Lea solo este texto:
 ## Registro
 
 Cada participante copia [PLANTILLA.md](PLANTILLA.md) como `P1.md`, `P2.md`, etc. No se escriben nombres, matrículas ni correos.
+
+Hay un ejemplo con datos simulados en [Validación de requisitos](../../../01_Documentacion_Tecnica/03_Ingenieria_de_Requisitos/Validacion_de_Requisitos.md#ensayo-simulado-de-usabilidad), sección 4.
