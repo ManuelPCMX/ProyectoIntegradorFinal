@@ -31,7 +31,7 @@ public final class Rutas {
         ControladorSolicitudes solicitudes = new ControladorSolicitudes(c, plantilla);
         ControladorPanel panel = new ControladorPanel(c, plantilla, solicitudes, reloj);
         ControladorReportes reportes = new ControladorReportes(c, plantilla);
-        ControladorAdministracion admin = new ControladorAdministracion(c, plantilla);
+        ControladorAdministracion admin = new ControladorAdministracion(c, plantilla, sesiones);
 
         return new Enrutador()
                 // Públicas

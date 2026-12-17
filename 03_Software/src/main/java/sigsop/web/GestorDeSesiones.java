@@ -91,6 +91,17 @@ public final class GestorDeSesiones {
         }
     }
 
+    /**
+     * Cierra las sesiones de un usuario, salvo la indicada. Se usa al cambiar o restablecer
+     * la contraseña para expulsar a quien hubiera entrado con la anterior.
+     *
+     * @param usuarioId usuario cuyas sesiones se cierran
+     * @param excepto   sesión que se conserva (puede ser {@code null})
+     */
+    public void cerrarDeUsuario(long usuarioId, Sesion excepto) {
+        sesiones.values().removeIf(s -> s != excepto && s.usuarioId() != null && s.usuarioId() == usuarioId);
+    }
+
     /** Elimina las sesiones expiradas (se invoca periódicamente). */
     public void depurar() {
         Instant limite = reloj.instant().minus(inactividad);

@@ -18,16 +18,19 @@ public final class ControladorAdministracion {
 
     private final Contenedor c;
     private final Plantilla plantilla;
+    private final GestorDeSesiones sesiones;
 
     /**
      * Crea el controlador.
      *
      * @param contenedor servicios
      * @param plantilla  plantilla
+     * @param sesiones   gestor de sesiones
      */
-    public ControladorAdministracion(Contenedor contenedor, Plantilla plantilla) {
+    public ControladorAdministracion(Contenedor contenedor, Plantilla plantilla, GestorDeSesiones sesiones) {
         this.c = contenedor;
         this.plantilla = plantilla;
+        this.sesiones = sesiones;
     }
 
     // ------------------------------------------------------------------ usuarios
@@ -111,7 +114,8 @@ public final class ControladorAdministracion {
     }
 
     /**
-     * POST /admin/usuarios/{id}/contrasena.
+     * POST /admin/usuarios/{id}/contrasena: restablece la contraseña y cierra las sesiones del usuario.
+     * Si el administrador restablece la suya, conserva la sesión desde la que lo hace.
      *
      * @param p petición
      * @return redirección
@@ -119,7 +123,10 @@ public final class ControladorAdministracion {
     public Respuesta restablecer(Peticion p) {
         Usuario u = usuario(p);
         return accion(p, "/admin/usuarios/" + u.getId(), "Contraseña restablecida y cuenta desbloqueada.",
-                () -> c.usuarios().restablecerContrasena(p.usuario(), u.getId(), p.campo("contrasena")));
+                () -> {
+                    c.usuarios().restablecerContrasena(p.usuario(), u.getId(), p.campo("contrasena"));
+                    sesiones.cerrarDeUsuario(u.getId(), p.sesion());
+                });
     }
 
     private Usuario usuario(Peticion p) {
