@@ -1,0 +1,44 @@
+@startuml 11_patron_state
+!include ../estilo.iuml
+title Patrón State: ciclo de vida de una solicitud
+hide empty members
+class Solicitud <<Contexto>> {
+  -estado: EstadoSolicitud
+  +asignar(tecnico, prioridad, momento): TipoEvento
+  +cambiarEstado(destino)
+  +exigirComentable()
+  +cerrar(solucion, autor, momento)
+}
+enum EstadoSolicitud {
+  REGISTRADA
+  ASIGNADA
+  EN_ATENCION
+  EN_ESPERA
+  CERRADA
+  +comportamiento(): EstadoDeSolicitud
+}
+abstract class EstadoDeSolicitud <<State>> {
+  +destinosDelTecnico(): Set<EstadoSolicitud>
+  +admiteCambios(): boolean
+  +admiteCierre(): boolean
+  ~{abstract} asignar(s, ...): TipoEvento
+  ~cambiarA(s, destino)
+  ~exigirComentable()
+  ~{abstract} cerrar(s, ...)
+}
+class Registrada
+abstract class ConTecnico
+class Asignada
+class EnAtencion
+class EnEspera
+class Cerrada
+Solicitud --> "1" EstadoSolicitud : estado
+EstadoSolicitud --> "1" EstadoDeSolicitud : delega en
+EstadoDeSolicitud <|-- Registrada
+EstadoDeSolicitud <|-- ConTecnico
+EstadoDeSolicitud <|-- Cerrada
+ConTecnico <|-- Asignada
+ConTecnico <|-- EnAtencion
+ConTecnico <|-- EnEspera
+note right of EstadoDeSolicitud : Jerarquía sellada.\nLo no redefinido se rechaza.
+@enduml

@@ -4,7 +4,7 @@ titulo: Documento de diseño de software (SDD)
 
 ## 1. Arquitectura
 
-SIGSOP-Lab es un **monolito en capas**: una sola aplicación, un solo proceso y cuatro capas con dependencias hacia el dominio.
+SIGSOP-Lab es un **monolito en capas**: una sola aplicación, un solo proceso y cuatro capas. Todas pueden usar el dominio, que no depende de ninguna.
 
 ![Arquitectura general en capas](Arquitectura/arquitectura_general.png)
 
@@ -82,7 +82,7 @@ La única dependencia externa es el JDK, con los módulos `jdk.httpserver`, `jav
 
 ### Registro de una solicitud
 
-![Secuencia de registro con detección de duplicados](Diagramas_UML/05_secuencia_registrar.png)
+![Secuencia de registro con detección de duplicados](Diagramas_UML/05_secuencia_registrar.png "apaisada")
 
 El servicio valida primero los datos mínimos, después busca duplicados y solo entonces guarda. El historial se escribe antes de publicar el hecho, de modo que un fallo en los avisos no pierde la solicitud.
 
@@ -105,6 +105,14 @@ Un grupo fijo de 32 hilos atiende las peticiones. Las operaciones que modifican 
 | Error inesperado | 500 con código de incidente; el detalle queda solo en el registro |
 
 ## 6. Datos y persistencia
+
+### Modelo lógico
+
+Ocho entidades, sin depender del medio de almacenamiento. SOLICITUD guarda el laboratorio aunque el equipo ya pertenece a uno, porque una falla puede no tener equipo específico.
+
+![Modelo lógico relacional](Modelos_de_Datos/modelo_logico.png)
+
+### Modelo físico
 
 ![Modelo físico de las tablas TSV](Modelos_de_Datos/modelo_fisico.png)
 
@@ -151,7 +159,7 @@ La aplicación no incluye TLS. En una red debe publicarse detrás de un proxy co
 | Decorator | `Filtros` | Combinar autenticación, rol y CSRF por ruta |
 | Inyección de dependencias | `Contenedor` | Sustituir repositorios y reloj en las pruebas |
 
-![Servicios, notificadores y repositorios](Diagramas_UML/03_clases_servicios.png)
+![Servicios, notificadores y repositorios](Diagramas_UML/03_clases_servicios.png "apaisada")
 
 El documento Patrones y calidad interna muestra el código y la refactorización.
 
@@ -164,6 +172,7 @@ El documento Patrones y calidad interna muestra el código y la refactorización
 | Requisito | Java 17 o superior; probado en CI con 17 y 21 |
 | Paquete | `sigsop-lab-1.0.0.zip` con JAR, scripts, configuración de ejemplo y semilla |
 | Puerto | 8080, configurable |
+| Scripts de despliegue | `desplegar.sh`, `revertir.sh` y `detener.sh` se usan desde `03_Software` del repositorio; no vienen en el ZIP |
 | Versiones | Una carpeta por versión y los datos en una carpeta compartida |
 | Salud | `GET /salud` devuelve estado y versión |
 

@@ -7,31 +7,33 @@ rectangle "Presentación · sigsop.web" as P {
   rectangle "Filtros\nsesión, rol, CSRF" as FI
   rectangle "Controladores\ny Plantilla" as CO
 }
-rectangle "Aplicación · sigsop.servicios" as A {
-  rectangle "Solicitudes" as S1
+rectangle "Aplicación · sigsop.servicios y sigsop.notificaciones" as A {
   rectangle "Autenticación" as S2
   rectangle "Reportes" as S3
-  rectangle "Usuarios y catálogos" as S4
+  rectangle "Usuarios\ny catálogos" as S4
+  rectangle "Solicitudes" as S1
+  rectangle "Notificaciones\n(Observer)" as NO
 }
 rectangle "Dominio · sigsop.dominio" as D {
   rectangle "Entidades, estados (State)\ny horario hábil" as DO
 }
-rectangle "Infraestructura" as I {
+rectangle "Infraestructura · sigsop.persistencia y sigsop.config" as I {
   rectangle "Persistencia\n(Repository, Factory)" as PE
-  rectangle "Notificaciones\n(Observer)" as NO
+  rectangle "Configuración\ny armado" as CF
 }
 database "Datos TSV" as TSV
 file "Buzón de salida" as BU
 NAV -down-> SW : HTTP
 SW -right-> FI
 FI -right-> CO
-CO -down-> S1
 CO -down-> S2
 CO -down-> S3
 CO -down-> S4
+CO -down-> S1
 S1 -down-> DO
 S1 -down-> PE
-S1 -down-> NO
+S1 -right-> NO
+NO -down-> PE
 PE -down-> TSV
 NO -down-> BU
 @enduml

@@ -1,13 +1,14 @@
 @startuml 05_secuencia_registrar
 !include ../estilo.iuml
 title CU-01 Registrar solicitud (POST /solicitudes)
+skinparam defaultFontSize 15
 actor Solicitante as U
 participant "ServidorWeb" as W
 participant "Filtros\n(Decorator)" as F
-participant "ControladorSolicitudes" as C
-participant "ServicioSolicitudes" as S
-participant "RepositorioSolicitudes" as R
-participant "PublicadorDeEventos" as P
+participant "Controlador\nSolicitudes" as C
+participant "Servicio\nSolicitudes" as S
+participant "Repositorio\nSolicitudes" as R
+participant "Publicador\nDeEventos" as P
 participant "Notificadores\n(Observer)" as N
 U -> W : POST /solicitudes (formulario, cookie)
 W -> F : manejar(peticion)

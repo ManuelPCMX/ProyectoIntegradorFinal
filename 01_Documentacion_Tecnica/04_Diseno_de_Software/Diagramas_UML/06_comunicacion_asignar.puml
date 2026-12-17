@@ -1,7 +1,6 @@
 @startuml 06_comunicacion_asignar
 !include ../estilo.iuml
 title CU-03 Asignar solicitud (diagrama de comunicación)
-left to right direction
 actor Coordinador as U
 rectangle ":ControladorSolicitudes" as C
 rectangle ":ServicioSolicitudes" as S
@@ -11,12 +10,12 @@ rectangle ":RepositorioSolicitudes" as R
 rectangle ":PublicadorDeEventos" as P
 rectangle ":NotificadorEnAplicacion" as N1
 rectangle ":NotificadorPorCorreo" as N2
-U --> C : 1: POST /asignar
-C --> S : 2: asignar(actor, folio, técnico, prioridad)
-S --> X : 3: asignar(técnico, prioridad, ahora)
-X --> E : 3.1: asignar(s, ...) = ASIGNACION
-S --> R : 4: guardar(s)\n5: agregarEvento(ASIGNACION)
-S --> P : 6: publicar(ASIGNADA)
-P --> N1 : 6.1: alOcurrir(evento)
-P --> N2 : 6.2: alOcurrir(evento)
+U -down-> C : 1: POST /asignar
+C -down-> S : 2: asignar(actor, folio,\ntécnico, prioridad)
+S -left-> X : 3: asignar(técnico,\nprioridad, ahora)
+X -down-> E : 3.1: asignar(s, ...)
+S -right-> R : 4: guardar(s)\n5: agregarEvento(ASIGNACION)
+S -down-> P : 6: publicar(ASIGNADA)
+P -down-> N1 : 6.1: alOcurrir(evento)
+P -down-> N2 : 6.2: alOcurrir(evento)
 @enduml

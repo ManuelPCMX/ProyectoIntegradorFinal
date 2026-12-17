@@ -1,6 +1,6 @@
 @startuml modelo_fisico
 !include ../estilo.iuml
-title Modelo lógico y físico: tablas TSV
+title Modelo físico: tablas TSV
 hide circle
 hide methods
 entity "usuarios.tsv" as u {

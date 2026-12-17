@@ -1,6 +1,6 @@
 @startuml 02_clases_dominio
 !include ../estilo.iuml
-title Clases del dominio y patrón State (paquete sigsop.dominio)
+title Clases del dominio (paquete sigsop.dominio)
 hide empty members
 class Solicitud {
   -folio: String {id}
@@ -25,23 +25,7 @@ enum EstadoSolicitud {
   CERRADA
   +etiqueta(): String
   +estaAbierta(): boolean
-  +comportamiento(): EstadoDeSolicitud
 }
-abstract class EstadoDeSolicitud <<State>> {
-  +destinosDelTecnico(): Set<EstadoSolicitud>
-  +admiteCambios(): boolean
-  +admiteCierre(): boolean
-  ~{abstract} asignar(s, ...): TipoEvento
-  ~cambiarA(s, destino)
-  ~exigirComentable()
-  ~{abstract} cerrar(s, ...)
-}
-class Registrada
-abstract class ConTecnico
-class Asignada
-class EnAtencion
-class EnEspera
-class Cerrada
 enum Prioridad {
   ALTA
   MEDIA
@@ -106,12 +90,4 @@ Solicitud "1" <-- "1..*" EventoHistorial
 Solicitud "1" <-- "*" Vinculacion
 Vinculacion "*" --> "1" Usuario
 Notificacion "*" --> "1" Usuario
-EstadoSolicitud --> "1" EstadoDeSolicitud : delega en
-EstadoDeSolicitud <|-- Registrada
-EstadoDeSolicitud <|-- ConTecnico
-EstadoDeSolicitud <|-- Cerrada
-ConTecnico <|-- Asignada
-ConTecnico <|-- EnAtencion
-ConTecnico <|-- EnEspera
-note bottom of EstadoDeSolicitud : Jerarquía sellada.\nLo no redefinido se rechaza.
 @enduml
