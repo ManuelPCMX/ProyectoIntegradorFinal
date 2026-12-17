@@ -12,7 +12,7 @@ Aún no hay aportaciones. Para agregar la tuya, sigue [CONTRIBUTING.md](CONTRIBU
 |---|---|---|---|---|
 | 1 | _libre_ | | | |
 | 2 | _libre_ | | | |
-| 3 | _libre_ | | | |
+| 3 | Evelin Cabrera Cabello ([@evelincabrera139-bit](https://github.com/evelincabrera139-bit)) | [#37](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/37) y [#50](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/50) | Pruebas CP-61 y CP-62, y corrección de los minutos hábiles al cruzar de día | [#52](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/pull/52) |
 | 4 | _libre_ | | | |
 | 5 | _libre_ | | | |
 | 6 | _libre_ | | | |
