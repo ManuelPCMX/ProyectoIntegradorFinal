@@ -5,14 +5,14 @@ indice: secciones
 
 ## 1. Situación
 
-> **Informe incompleto.** Al 17/12/2026 hay dos aportaciones en un proyecto; falta el segundo. Los campos marcados PENDIENTE deben llenarse solo con contribuciones reales, hechas desde la cuenta del estudiante.
+Al 17/12/2026 están publicadas las cuatro aportaciones, dos en cada proyecto, desde la cuenta del autor. Las cuatro esperan la revisión de los compañeros.
 
-Las aportaciones se prepararon con apoyo de Claude Code, y así lo indica cada una. El autor reprodujo los errores, comprobó las soluciones y autorizó su publicación.
+Las aportaciones se prepararon con apoyo de Claude Code, y así lo indica cada una. En el proyecto A, el autor reprodujo los errores y comprobó las soluciones. En el proyecto B, las comprobaciones las ejecutó Claude Code en el equipo del autor. El autor autorizó la publicación de todas.
 
 | Meta | Requerido | Realizado |
 |---|---|---|
-| Proyectos de compañeros | 2 | 1 |
-| Aportaciones técnicas | 4 (2 por proyecto) | 2 |
+| Proyectos de compañeros | 2 | 2 |
+| Aportaciones técnicas | 4 (2 por proyecto) | 4 |
 
 ## 2. Qué cuenta como aportación
 
@@ -61,35 +61,45 @@ Cuentan una corrección con su prueba, la revisión de un pull request con halla
 
 | Dato | Contenido |
 |---|---|
-| Nombre del proyecto | PENDIENTE |
-| Estudiante | PENDIENTE |
-| Repositorio | PENDIENTE |
+| Nombre del proyecto | The Bear, sistema de cafetería (aplicación web en Java 17) |
+| Estudiante | [evelincabrera139-bit](https://github.com/evelincabrera139-bit) (usuario de GitHub) |
+| Repositorio | [proyecto_integrador_final](https://github.com/evelincabrera139-bit/proyecto_integrador_final) |
 
-### Aportación 3
-
-| Campo | Contenido |
-|---|---|
-| Problema identificado | PENDIENTE |
-| Contribución realizada | PENDIENTE |
-| Justificación técnica | PENDIENTE |
-| Resultado obtenido | PENDIENTE |
-| Enlace directo (issue, PR o commit) | PENDIENTE |
-| Captura | PENDIENTE |
-
-### Aportación 4
+### Aportación 3: compilar en Windows con espacios en la ruta
 
 | Campo | Contenido |
 |---|---|
-| Problema identificado | PENDIENTE |
-| Contribución realizada | PENDIENTE |
-| Justificación técnica | PENDIENTE |
-| Resultado obtenido | PENDIENTE |
-| Enlace directo (issue, PR o commit) | PENDIENTE |
-| Captura | PENDIENTE |
+| Problema identificado | En Windows el proyecto no compila si la ruta de la carpeta tiene espacios, y en Git Bash no compila en ninguna carpeta |
+| Contribución realizada | Pull request que corrige `compilar.bat`, `compilar.sh` y `comun.sh` |
+| Justificación técnica | `javac` separa por espacios las rutas sin comillas de un archivo de argumentos, y Java no entiende rutas como `/c/Users`. Ahora las listas usan rutas relativas y Git Bash convierte la raíz a `C:/` |
+| Resultado obtenido | Antes no compilaba; con el cambio compila y pasan las 53 pruebas del proyecto. No se probó en Linux ni macOS. En espera de revisión |
+| Enlace directo (issue, PR o commit) | [Pull request #9](https://github.com/evelincabrera139-bit/proyecto_integrador_final/pull/9) |
+
+![Pull request 9 en el proyecto The Bear](Evidencias/proyecto-B-aportacion-1.png)
+
+### Aportación 4: pipeline detenido por el Javadoc
+
+| Campo | Contenido |
+|---|---|
+| Problema identificado | El pipeline falla en «Calidad y seguridad», así que nunca llega a empaquetar ni a liberar |
+| Contribución realizada | Pull request que documenta los parámetros de 10 constructores compactos, sin cambiar código |
+| Justificación técnica | El Javadoc de Java 17, que usa el pipeline, da 59 avisos que las versiones nuevas no muestran. Cambiar la versión en el pipeline dejaría el error a quien use Java 17, la mínima del proyecto |
+| Resultado obtenido | Con Java 17, el control de calidad pasa de 59 avisos y un control fallido a 6 de 6. En espera de revisión; el pipeline aún no se ejecuta con el cambio |
+| Enlace directo (issue, PR o commit) | [Pull request #10](https://github.com/evelincabrera139-bit/proyecto_integrador_final/pull/10) |
+
+![Pull request 10 en el proyecto The Bear](Evidencias/proyecto-B-aportacion-2.png)
 
 ## 5. Aportaciones recibidas en este proyecto
 
-No se han recibido aportaciones hasta ahora. El SRS v0.1, punto de partida de este proyecto, se elaboró con Evelin Cabrera Cabello en la práctica 01. Es un antecedente y no una aportación a este repositorio.
+El 17/12/2026 se recibieron un issue y dos pull requests de [evelincabrera139-bit](https://github.com/evelincabrera139-bit). Están en revisión y todavía no forman parte del producto:
+
+| Aportación | Contenido |
+|---|---|
+| [Issue #50](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/50) | Los minutos hábiles pierden segundos al cruzar de día y una solicitud vencida puede no marcarse (RN-03) |
+| [Pull request #51](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/pull/51) | Cierra las demás sesiones al cambiar o restablecer la contraseña, con una prueba |
+| [Pull request #52](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/pull/52) | Corrige el defecto del issue #50 y agrega dos pruebas |
+
+El SRS v0.1, punto de partida de este proyecto, se elaboró con Evelin Cabrera Cabello en la práctica 01. Es un antecedente y no una aportación a este repositorio.
 
 Se prepararon estas tareas para los compañeros:
 
@@ -105,4 +115,4 @@ Se prepararon estas tareas para los compañeros:
 
 | Colaborador | Aportación | Pull request | Efecto en el proyecto |
 |---|---|---|---|
-| Ninguno todavía | | | |
+| Ninguno integrado todavía | | | |
