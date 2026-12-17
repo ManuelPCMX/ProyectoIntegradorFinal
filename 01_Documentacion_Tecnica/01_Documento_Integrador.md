@@ -85,9 +85,9 @@ El repositorio acepta aportaciones externas mediante pull request. Hay siete tar
 
 ## 10. Conclusiones individuales
 
-> Borrador basado en los resultados del proyecto. El autor debe revisarlo y completarlo con su propia experiencia antes de entregar.
-
 **José Manuel Carpio Peña**
+
+### Conclusiones del proyecto
 
 El proyecto muestra que un requisito solo sirve si se puede comprobar. Varios criterios iniciales parecían claros, pero al construir el sistema surgieron dudas: si los 30 minutos para asignar incluían la noche, o cómo se probaría un correo sin tener un servidor. Precisarlos cambió el diseño y las pruebas.
 
@@ -97,7 +97,17 @@ También quedó claro que un pipeline no reemplaza la revisión. Las pruebas pas
 
 Lo más débil es la validación con personas. El sistema responde rápido y cumple sus reglas, pero aún no se sabe si alguien que no lo conoce puede usarlo sin ayuda. Ese es el siguiente paso antes de pensar en nuevas funciones.
 
-**Reflexión personal del autor:** _(por completar: qué fue lo más difícil, qué haría distinto y qué aprendió)_
+### Reflexión personal
+
+Al empezar SIGSOP-Lab pensé que lo difícil sería programar, pero me costó más entender bien el problema. Que falle una computadora en un laboratorio parece algo simple, hasta que te preguntas quién la reporta, quién la atiende, qué pasa si tres personas avisan lo mismo y cómo se entera el docente de que ya quedó. De ahí salieron casi todas las reglas del sistema.
+
+Lo que mejor entendí fue para qué sirven los patrones de diseño. Antes los veía como definiciones para un examen. Aquí las reglas de los estados estaban repetidas en seis lugares, y con State quedaron en uno solo. Que las 43 pruebas pasaran antes y después me hizo ver que refactorizar es mejorar el código sin romper lo que ya funciona.
+
+También aprendí que un programa que funciona no siempre está bien hecho. Uno de los defectos permitía mandar al usuario a otro sitio después de iniciar sesión, algo que a simple vista no se nota.
+
+Usé Claude Code como apoyo en el código, las pruebas, los diagramas y los documentos. Me ayudó a avanzar, pero también me obligó a revisar y entender lo que entregaba, porque soy yo quien tiene que explicarlo.
+
+Reconozco que el proyecto tiene límites: la entrevista fue simulada y falta probarlo con personas reales. Si lo volviera a hacer, hablaría con usuarios desde el principio. Me quedo con que la ingeniería de software también es entender a la gente, decidir y poder justificar por qué.
 
 ## 11. Uso de inteligencia artificial
 
