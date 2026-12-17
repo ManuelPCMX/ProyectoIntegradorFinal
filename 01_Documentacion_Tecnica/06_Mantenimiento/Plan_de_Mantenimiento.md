@@ -74,7 +74,7 @@ El registro completo, con las sumas SHA-256, está en `02_Gestion_CI_CD/Registro
 | L-03 | Sin HTTPS propio | Riesgo si se expone directamente | Proxy con TLS |
 | L-04 | Accesos simultáneos lentos | Hasta 15.8 s con 50 entradas a la vez | Solo afecta al inicio de sesión |
 | L-05 | No hay transacción entre tablas | Un corte de energía puede dejar una operación a medias | Restaurar el respaldo |
-| L-06 | Firefox, usabilidad y disponibilidad sin verificar | RNF-02, RNF-04 y RNF-05 incompletos | Issues #35 y #36 |
+| L-06 | Usabilidad, disponibilidad y versiones anteriores de los navegadores sin verificar | RNF-02, RNF-04 y RNF-05 incompletos | Issue #36 |
 
 ### Defectos corregidos
 
@@ -115,7 +115,7 @@ Son metas propuestas; aún no hay un servicio en operación que las haya medido.
 | Versión | Propuesta | Motivo |
 |---|---|---|
 | 1.0.1 | MEJ-01 y MEJ-02 | Limitaciones conocidas |
-| 1.1 | Buscar solicitudes, accesibilidad y Firefox | Uso diario y RNF-05 |
+| 1.1 | Buscar solicitudes, accesibilidad y versiones anteriores de los navegadores | Uso diario y RNF-05 |
 | 1.2 | Envío por SMTP con reintentos | Completar RF-05 |
 | 2.0 | Base de datos relacional y cuentas institucionales | Más datos, transacciones y varias instancias |
 

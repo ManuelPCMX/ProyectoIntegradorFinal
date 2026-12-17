@@ -26,7 +26,7 @@ const requisitos = [
   ['RNF-02', 'No funcional', 'Usabilidad', 'Un usuario nuevo puede registrar una solicitud sin capacitación previa.', 'S-07, S-02', 'Alta', 'De 5 usuarios, al menos 4 registran una solicitud completa en menos de 2 minutos y sin ayuda.', 'Implementado', 'No verificado', 'Falta la sesión con 5 personas (issue #36).'],
   ['RNF-03', 'No funcional', 'Seguridad', 'El acceso requiere autenticación y los permisos dependen del rol.', 'S-09', 'Alta', 'Sin sesión no hay acceso; un solicitante recibe 403 en funciones de coordinación; contraseñas con PBKDF2 y sal; bloqueo de 15 min tras 5 fallos; sesión de 30 min de inactividad.', 'Implementado', 'Verificado', ''],
   ['RNF-04', 'No funcional', 'Disponibilidad', 'El sistema está disponible durante el horario de atención.', 'S-05', 'Media', 'Disponibilidad mínima del 95 % de lunes a sábado de 7:00 a 21:00, medida mensualmente.', 'Implementado', 'No verificado', 'Requiere un mes de operación. Existe /salud para medirla.'],
-  ['RNF-05', 'No funcional', 'Compatibilidad', 'La interfaz se adapta a distintos tamaños de pantalla.', 'S-07', 'Media', 'RF-01 y RF-06 se usan sin desplazamiento horizontal a 360 y 1366 px en las dos versiones más recientes de Chrome, Firefox y Edge.', 'Implementado', 'Parcial', 'Cumple en Chrome 159 y Edge 159. Faltan Firefox (issue #35) y las versiones anteriores.'],
+  ['RNF-05', 'No funcional', 'Compatibilidad', 'La interfaz se adapta a distintos tamaños de pantalla.', 'S-07', 'Media', 'RF-01 y RF-06 se usan sin desplazamiento horizontal a 360 y 1366 px en las dos versiones más recientes de Chrome, Firefox y Edge.', 'Implementado', 'Parcial', 'Cumple en Chrome 159, Edge 159 y Firefox 162. Faltan las versiones anteriores.'],
   ['RN-01', 'Regla de negocio', 'Datos mínimos', 'Toda solicitud tiene solicitante, laboratorio, equipo (o «sin equipo específico»), tipo de falla, descripción e indicador de impacto.', 'S-02', 'Alta', 'No existen solicitudes registradas con alguno de estos datos vacío.', 'Implementado', 'Verificado', ''],
   ['RN-02', 'Regla de negocio', 'Responsable único', 'Una solicitud tiene un solo técnico responsable; solo el coordinador la reasigna.', 'S-03', 'Alta', 'Un técnico no puede tomar ni reasignarse solicitudes; toda reasignación queda en el historial.', 'Implementado', 'Verificado', ''],
   ['RN-03', 'Regla de negocio', 'Prioridad alta', 'Con impacto, la solicitud es de prioridad Alta y debe asignarse en 30 minutos hábiles o menos.', 'S-04', 'Alta', 'Las de prioridad Alta con más de 30 minutos hábiles entre registro y asignación se marcan «vencidas» en el reporte.', 'Implementado', 'Verificado', ''],
@@ -48,7 +48,7 @@ const trazabilidad = {
   'RNF-02': ['CU-01', 'SDD 7; prototipos', 'ControladorSolicitudes, app.js', 'CP-48', '#36'],
   'RNF-03': ['Todos', 'SDD 8', 'Filtros, GestorDeSesiones, CifradorDeContrasenas, Html', 'CP-24, CP-25, CP-30, CP-31, CP-32, CP-33, CP-34, CP-39, CP-46', '#11, #29, PR #28'],
   'RNF-04': ['Todos', 'SDD 10; diagrama 09', 'ControladorPanel (/salud), verificar-salud.sh', 'CP-37, CP-49', '#18'],
-  'RNF-05': ['CU-01, CU-02', 'SDD 7', 'estilos.css, Plantilla', 'CP-42', '#14, #35, PR #33'],
+  'RNF-05': ['CU-01, CU-02', 'SDD 7', 'estilos.css, Plantilla', 'CP-42', '#14, #35, PR #33, PR #46'],
   'RN-01': ['CU-01', 'SDD 3', 'ServicioSolicitudes.registrar', 'CP-02, CP-36', '#2, PR #26'],
   'RN-02': ['CU-03', 'SDD 3', 'ServicioSolicitudes.asignar', 'CP-09', '#4, PR #26'],
   'RN-03': ['CU-03, CU-07', 'SDD 3', 'HorarioAtencion, ServicioReportes', 'CP-08, CP-17, CP-18', '#4, #9, PR #26'],
@@ -131,7 +131,7 @@ function resultadosDeCi() {
 // Pruebas que no forman parte de la suite automatizada.
 const pruebasExternas = [
   ['CP-41', 'Rendimiento', 'Prueba de carga del RNF-01', 'Aprobada', 'CI: p95 = 186 ms. Windows: p95 = 862 ms. 1500 operaciones y 0 errores en cada una.', 'Evidencias/prueba-carga-v1.0.0-ci.txt y Evidencias/prueba-carga-local.txt', 'Automática'],
-  ['CP-42', 'Compatibilidad', 'Verificación responsiva del RNF-05', 'Parcial', '16 de 16 comprobaciones cumplen en Chrome 159 y Edge 159. Firefox no se ejecutó.', 'Evidencias/responsivo/resultado.txt', 'Automática (local)'],
+  ['CP-42', 'Compatibilidad', 'Verificación responsiva del RNF-05', 'Aprobada', '24 de 24 comprobaciones cumplen en Chrome 159, Edge 159 y Firefox 162.', 'Evidencias/responsivo/resultado.txt y Evidencias/responsivo/firefox/resultado.txt', 'Automática (local y CI)'],
   ['CP-44', 'Aceptación', 'Prueba de humo del paquete liberado', 'Aprobada', 'Despliegue de 1.0.0 EXITOSO en «pruebas».', `${REPO}/actions/runs/${RUN.liberacion}`, 'Automática'],
   ['CP-45', 'Operación', 'Rollback de 1.0.0 a 0.9.0', 'Aprobada', '/salud informó 0.9.0 después de revertir; prueba de humo exitosa.', `${REPO}/actions/runs/${RUN.rollback}`, 'Automática'],
   ['CP-48', 'Aceptación', 'Prueba de usabilidad del RNF-02 con 5 personas', 'No ejecutada', 'Pendiente de participantes (issue #36).', `${REPO}/issues/36`, 'Manual'],
@@ -205,12 +205,12 @@ const tareas = [
   ['T-09', 19, 'Video demostrativo', 4, 'Pendiente'],
   ['T-10', 20, 'Colaboración en dos proyectos de compañeros', 4, 'Pendiente'],
   ['T-11', 44, 'Correcciones de la auditoría de entregables', 4, 'Terminada'],
+  ['COL-01', 35, 'Verificar la interfaz en Firefox', 4, 'Terminada'],
 ].map(objeto(['id', 'issue', 'tarea', 'iteracion', 'estado']));
 
 const pendientes = [
   ['MEJ-01', 30, 'Distinguir datos dañados de entradas inválidas', 'Media'],
   ['MEJ-02', 31, 'Cerrar las demás sesiones al cambiar la contraseña', 'Alta'],
-  ['COL-01', 35, 'Verificar la interfaz en Firefox', 'Alta'],
   ['COL-02', 36, 'Prueba de usabilidad con 5 personas', 'Alta'],
   ['COL-03', 37, 'Agregar casos de prueba', 'Media'],
   ['COL-04', 38, 'Buscar solicitudes por folio o texto', 'Media'],

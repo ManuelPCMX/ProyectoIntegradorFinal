@@ -17,7 +17,7 @@
 
 ## ¿Eres compañero y quieres aportar?
 
-Hay tareas preparadas para ti: pruebas, accesibilidad, Firefox, un buscador y revisión de código. Haz un *fork*, sube tus commits con tu cuenta y abre un pull request.
+Hay tareas preparadas para ti: pruebas, accesibilidad, un buscador y revisión de código. Haz un *fork*, sube tus commits con tu cuenta y abre un pull request.
 
 1. Lee [CONTRIBUTING.md](CONTRIBUTING.md).
 2. Elige un issue con la etiqueta [`para-companeros`](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues?q=is%3Aissue+is%3Aopen+label%3Apara-companeros).
@@ -59,7 +59,7 @@ Configuración, respaldos y operación: [03_Software/README.md](03_Software/READ
 |---|---|
 | Requisitos funcionales implementados | 10 de 10 |
 | Requisitos con trazabilidad completa | 19 de 19 |
-| Pruebas ejecutadas / aprobadas | 47 de 49 / 46 de 47 |
+| Pruebas ejecutadas / aprobadas | 47 de 49 / 47 de 47 |
 | Requisitos no funcionales verificados | 2 de 5 |
 | Defectos críticos abiertos | 0 |
 
@@ -68,7 +68,7 @@ Configuración, respaldos y operación: [03_Software/README.md](03_Software/READ
 - Video demostrativo ([#19](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/19)).
 - Cuatro aportaciones a proyectos de compañeros ([#20](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/20)).
 - Prueba de usabilidad con 5 personas ([#36](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/36)).
-- Verificación en Firefox ([#35](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/35)).
+- Compatibilidad con la versión anterior de Chrome, Edge y Firefox; la actual ya se comprobó.
 - Un mes de operación para medir la disponibilidad.
 
 ## Índice de entregables
@@ -100,7 +100,7 @@ Configuración, respaldos y operación: [03_Software/README.md](03_Software/READ
 | [Evidencias de ejecución](02_Gestion_CI_CD/Evidencias_de_Ejecucion/Evidencias_CI_CD.pdf) | Fallo controlado, corrección, liberación y rollback |
 | [Registro de cambios](02_Gestion_CI_CD/Registro_de_Cambios/Registro_de_Cambios.pdf) | Cambios relevantes y su impacto; [CHANGELOG](02_Gestion_CI_CD/Registro_de_Cambios/CHANGELOG.md) |
 | [Plan de despliegue](02_Gestion_CI_CD/Plan_de_Despliegue.pdf) · [Plan de rollback](02_Gestion_CI_CD/Plan_de_Rollback.pdf) · [Registro de liberación](02_Gestion_CI_CD/Registro_de_Liberacion.pdf) | Operación de versiones |
-| [ci-cd.yml](.github/workflows/ci-cd.yml) · [desplegar.yml](.github/workflows/desplegar.yml) | Flujos de GitHub Actions |
+| [ci-cd.yml](.github/workflows/ci-cd.yml) · [desplegar.yml](.github/workflows/desplegar.yml) · [compatibilidad.yml](.github/workflows/compatibilidad.yml) | Flujos de GitHub Actions |
 
 ### 03 a 07
 

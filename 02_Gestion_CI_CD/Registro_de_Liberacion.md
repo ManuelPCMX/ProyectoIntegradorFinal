@@ -35,7 +35,7 @@ indice: secciones
 | Despliegue en «pruebas» | Salud y prueba de humo correctas |
 | Rollback | Probado |
 | Usabilidad con 5 personas | **Pendiente** |
-| Compatibilidad con Firefox | **Pendiente** |
+| Compatibilidad con Firefox | **Pendiente** al liberar; comprobada el 17/12/2026 en Firefox 162 |
 
 **Decisión.** Se liberó con dos comprobaciones pendientes porque no hay defectos críticos y el uso previsto es académico. Antes de un uso institucional deben completarse.
 

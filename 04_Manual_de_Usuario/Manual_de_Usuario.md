@@ -20,7 +20,7 @@ Las capturas son de la versión 1.0.0 con datos ficticios.
 
 ### Qué necesita
 
-- Un navegador actualizado. Se comprobó en Chrome y Edge; en Firefox aún no.
+- Un navegador actualizado. Se comprobó en Chrome 159, Edge 159 y Firefox 162.
 - Computadora o celular, desde 360 px de ancho.
 - La dirección del sistema y una cuenta. En una instalación local la dirección es `http://127.0.0.1:8080`.
 
