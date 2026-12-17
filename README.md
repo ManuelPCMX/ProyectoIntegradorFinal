@@ -66,7 +66,7 @@ Configuración, respaldos y operación: [03_Software/README.md](03_Software/READ
 **Pendiente:**
 
 - Video demostrativo ([#19](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/19)).
-- Cuatro aportaciones a proyectos de compañeros ([#20](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/20)).
+- Dos de las cuatro aportaciones a proyectos de compañeros ([#20](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/20)).
 - Prueba de usabilidad con 5 personas ([#36](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/36)).
 - Compatibilidad con la versión anterior de Chrome, Edge y Firefox; la actual ya se comprobó.
 - Un mes de operación para medir la disponibilidad.
