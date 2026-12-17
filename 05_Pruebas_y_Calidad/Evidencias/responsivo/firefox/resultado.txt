@@ -1,0 +1,12 @@
+CP-42 · Verificación responsiva RNF-05 · SIGSOP-Lab 1.0.0 · 2026-12-17T15:46:47.028Z
+navegador	ancho	pantalla	HTTP	ancho del contenido	resultado
+firefox/162.0	360	Inicio de sesión	200	360	CUMPLE
+firefox/162.0	360	Registrar solicitud (RF-01)	200	360	CUMPLE
+firefox/162.0	360	Mis solicitudes (RF-06)	200	360	CUMPLE
+firefox/162.0	360	Detalle e historial (RF-06)	200	360	CUMPLE
+firefox/162.0	1366	Inicio de sesión	200	1366	CUMPLE
+firefox/162.0	1366	Registrar solicitud (RF-01)	200	1366	CUMPLE
+firefox/162.0	1366	Mis solicitudes (RF-06)	200	1366	CUMPLE
+firefox/162.0	1366	Detalle e historial (RF-06)	200	1366	CUMPLE
+
+CUMPLE en los navegadores ejecutados

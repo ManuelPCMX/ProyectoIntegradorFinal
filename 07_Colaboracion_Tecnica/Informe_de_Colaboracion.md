@@ -91,7 +91,6 @@ Se prepararon estas tareas para los compañeros:
 
 | Issue | Tarea |
 |---|---|
-| [#35](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/35) | Verificar la interfaz en Firefox |
 | [#36](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/36) | Participar en la prueba de usabilidad |
 | [#37](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/37) | Agregar casos de prueba |
 | [#38](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/38) | Buscar solicitudes por folio o texto |

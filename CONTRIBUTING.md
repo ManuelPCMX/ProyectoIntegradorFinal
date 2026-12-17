@@ -6,7 +6,6 @@ Este proyecto recibe aportaciones de compañeros de Ingeniería de Software. No 
 
 | Tarea | Qué harás | Necesitas |
 |---|---|---|
-| [#35 · COL-01](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/35) | Verificar la interfaz en Firefox | Firefox y Java 17 |
 | [#36 · COL-02](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/36) | Participar en la prueba de usabilidad | Un cronómetro y Java 17 |
 | [#37 · COL-03](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/37) | Agregar dos pruebas | JDK 17 |
 | [#38 · COL-04](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/38) | Agregar un buscador de solicitudes | JDK 17 |

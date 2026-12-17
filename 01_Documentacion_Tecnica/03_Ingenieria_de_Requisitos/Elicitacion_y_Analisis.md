@@ -151,7 +151,7 @@ Este orden guio las iteraciones: primero el dominio y el registro, después la i
 | RNF-01 y RNF-03 | Factibles y medidos |
 | RNF-02 | Factible; medirlo requiere 5 personas |
 | RNF-04 | Factible; medirlo requiere un mes de operación |
-| RNF-05 | Factible; falta Firefox y las versiones anteriores |
+| RNF-05 | Factible; faltan las versiones anteriores de los navegadores |
 
 ## 8. Preguntas abiertas para un cliente real
 

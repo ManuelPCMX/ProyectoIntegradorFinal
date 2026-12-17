@@ -14,6 +14,7 @@ indice: secciones
 | Pull request a `main` y cambio en `main` | Construcción, pruebas, calidad, CodeQL y empaquetado |
 | Etiqueta `vX.Y.Z` | Lo anterior, más liberación y despliegue en «pruebas» |
 | A petición (`desplegar.yml`) | Despliegue de una versión y simulacro de rollback |
+| Pull request que cambia el producto (`compatibilidad.yml`) | Verificación responsiva en Firefox (CP-42) |
 
 ## 3. Etapas
 

@@ -12,11 +12,11 @@ SIGSOP-Lab es una aplicación web para registrar, asignar, atender, cerrar y rep
 | Implementación funcional | 10 de 10 (100 %) | 100 % |
 | Cobertura de trazabilidad | 19 de 19 (100 %) | 100 % |
 | Ejecución de pruebas | 47 de 49 (95.9 %) | 95 % |
-| Aprobación de pruebas | 46 de 47 (97.9 %) | 95 % |
+| Aprobación de pruebas | 47 de 47 (100 %) | 95 % |
 | Verificación no funcional | 2 de 5 (40 %) | 80 % |
 | Defectos críticos pendientes | 0 | 0 |
 
-**Lo que falta.** La verificación no funcional no alcanza la meta: no se ha probado la usabilidad con personas, no hay un mes de operación para medir la disponibilidad y no se comprobó en Firefox. También están pendientes el video demostrativo y las cuatro aportaciones a proyectos de compañeros.
+**Lo que falta.** La verificación no funcional no alcanza la meta: no se ha probado la usabilidad con personas, no hay un mes de operación para medir la disponibilidad y la compatibilidad solo se comprobó en la versión actual de cada navegador, no en la anterior. También están pendientes el video demostrativo y las cuatro aportaciones a proyectos de compañeros.
 
 ## 2. Problema y propuesta
 
@@ -81,7 +81,7 @@ El regreso automático a la versión anterior y el respaldo con restauración se
 
 ## 9. Colaboración
 
-El repositorio acepta aportaciones externas mediante pull request. Hay ocho tareas abiertas y un espacio para que cada compañero documente la suya. Hasta ahora no se han recibido aportaciones ni se han hecho en proyectos de compañeros; el informe de colaboración lo indica.
+El repositorio acepta aportaciones externas mediante pull request. Hay siete tareas abiertas y un espacio para que cada compañero documente la suya. Hasta ahora no se han recibido aportaciones ni se han hecho en proyectos de compañeros; el informe de colaboración lo indica.
 
 ## 10. Conclusiones individuales
 
