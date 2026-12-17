@@ -10,7 +10,7 @@ Aún no hay aportaciones. Para agregar la tuya, sigue [CONTRIBUTING.md](CONTRIBU
 
 | N.º | Nombre o usuario de GitHub | Issue | Qué aportó | Pull request |
 |---|---|---|---|---|
-| 1 | _libre_ | | | |
+| 1 | Evelin Cabrera Cabello ([@evelincabrera139-bit](https://github.com/evelincabrera139-bit)) | [#31](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/31) | Cierre de las demás sesiones al cambiar o restablecer la contraseña, con prueba CP-60 | [#51](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/pull/51) |
 | 2 | _libre_ | | | |
 | 3 | _libre_ | | | |
 | 4 | _libre_ | | | |
