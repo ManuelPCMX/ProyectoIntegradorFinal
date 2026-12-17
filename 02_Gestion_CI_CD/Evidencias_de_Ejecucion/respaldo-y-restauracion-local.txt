@@ -1,0 +1,23 @@
+Prueba local en Windows 11 con Git Bash, 17/12/2026. La carpeta personal se sustituyó por <carpeta>.
+
+$ respaldar.sh datos respaldos
+Respaldo verificado: 8 tablas · 2697 bytes
+<carpeta>/resp/sigsop-datos-20261217-091407.tar.gz
+SHA-256 de las tablas antes: c6c689e1cb41947875a9ba61692322078c5b1962c69e8eeeeda0b3aa9a7befde
+
+$ restaurar.sh (con la aplicación en ejecución)
+sigsop-datos-20261217-091407.tar.gz: OK
+SIGSOP-Lab está en ejecución en http://127.0.0.1:8097: deténgalo antes de restaurar (o use --forzar).
+Código de salida: 1
+
+Deteniendo la instancia en ejecución (PID 1952)...
+SIGSOP-Lab detenido (destino <carpeta>/despliegue).
+Daño intencional: se alteró solicitudes.tsv y se borró historial.tsv
+
+$ restaurar.sh (con la aplicación detenida)
+sigsop-datos-20261217-091407.tar.gz: OK
+Datos actuales conservados en despliegue/compartido/datos.antes-de-restaurar-20261217-091451
+Restaurado sigsop-datos-20261217-091407.tar.gz en despliegue/compartido/datos (8 tablas).
+Código de salida: 0
+SHA-256 de las tablas después: c6c689e1cb41947875a9ba61692322078c5b1962c69e8eeeeda0b3aa9a7befde
+Resultado: los datos son idénticos

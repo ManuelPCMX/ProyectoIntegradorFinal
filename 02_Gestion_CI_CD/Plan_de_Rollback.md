@@ -17,7 +17,7 @@ La decisión la toma el responsable de TI y la informa a la coordinación.
 ## 2. Procedimiento
 
 1. Anote el problema y la hora.
-2. Ejecute:
+2. En `03_Software` del repositorio (el script no viene en el ZIP), ejecute:
 
 ```bash
 ./scripts/revertir.sh --destino /opt/sigsop          # última versión anterior exitosa
@@ -55,7 +55,17 @@ Se hizo el 16/12/2026 con las versiones publicadas ([ejecución 49827672476](htt
 
 ![Ejecución del simulacro de rollback](Evidencias_de_Ejecucion/04-rollback.png)
 
-La reversión automática ante un paquete defectuoso se probó en el equipo local.
+### Reversión automática
+
+Se probó el 17/12/2026 en un equipo local con un paquete 1.0.1 armado solo para la prueba, que contenía el JAR 1.0.0. `/salud` no informó la versión esperada, el despliegue terminó con error y la 1.0.0 volvió al servicio.
+
+| Hora local | Acción | Versión | Resultado |
+|---|---|---|---|
+| 09:12:09 | Despliegue | 1.0.0 | Exitoso |
+| 09:13:49 | Despliegue | 1.0.1 de prueba | Fallido |
+| 09:14:03 | Reversión automática | 1.0.0 | Exitosa |
+
+Registro completo: [reversion-automatica-local.txt](Evidencias_de_Ejecucion/reversion-automatica-local.txt).
 
 ## 5. Después de revertir
 
