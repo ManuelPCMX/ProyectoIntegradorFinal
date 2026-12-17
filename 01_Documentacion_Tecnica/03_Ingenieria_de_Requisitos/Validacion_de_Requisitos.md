@@ -12,6 +12,7 @@ El autor revisó los requisitos con una lista de control y los contrastó con el
 | Revisión con lista de control | Autor, con apoyo de IA | Hecha |
 | Comprobación con prototipo y producto | Autor | Hecha |
 | Revisión simulada por papeles | Autor, con apoyo de IA | Hecha (sección 4) |
+| Ensayo simulado de usabilidad | Autor | Hecho (sección 4) |
 | Pruebas de aceptación automatizadas | Pipeline de CI/CD | Hechas |
 | Prueba de usabilidad con 5 personas | Compañeros | Pendiente ([#36](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/36)) |
 | Aprobación de un cliente real | Coordinación de laboratorios | Pendiente |
@@ -55,6 +56,22 @@ Se recorrió la versión 1.0.0 desde el punto de vista de cada papel de la entre
 | Responsable de TI | Pide que no quede expuesto en la red | Publicarlo solo detrás de HTTPS y con contraseñas nuevas | Plan de mantenimiento |
 
 Ningún acuerdo cambió los requisitos de la versión 1.0.0.
+
+### Ensayo simulado de usabilidad
+
+Muestra cómo se registrará y evaluará la prueba del RNF-02. El criterio es que 4 de 5 personas registren una solicitud en menos de 2 minutos y sin ayuda.
+
+| Perfil | Dispositivo | Tiempo | Ayuda | Observación | ¿Cumpliría? |
+|---|---|---|---|---|---|
+| 1 | Computadora | 1:32 | No | Ninguna | Sí |
+| 2 | Computadora | 1:45 | No | Ninguna | Sí |
+| 3 | Computadora | 1:24 | No | Ninguna | Sí |
+| 4 | Computadora | 1:51 | No | Ninguna | Sí |
+| 5 | Computadora | 3:00 | Sí | Le costó orientarse y no encontró rápido el folio | No |
+
+_Datos simulados por el autor. No cuentan como prueba ejecutada: CP-48 sigue pendiente._
+
+Con estos valores cumplirían 4 de 5. En la prueba real se observará sobre todo si la persona encuentra el folio después de registrar.
 
 ## 5. Criterios de aceptación comprobados
 

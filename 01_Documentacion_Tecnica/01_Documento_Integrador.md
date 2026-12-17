@@ -118,7 +118,7 @@ Se usó Claude Code (Anthropic) como apoyo para programar, escribir pruebas, rev
 | Código y pruebas | Compilación sin avisos, 43 pruebas, CodeQL y ejecución en GitHub Actions |
 | Revisión del código | Los hallazgos se reprodujeron antes de corregirlos |
 | Documentos | Los datos se tomaron de ejecuciones, archivos y commits del repositorio |
-| Entrevista y revisión por papeles | Son simuladas y así se indica; sus respuestas se tratan como supuestos |
+| Entrevista, revisión por papeles y ensayo de usabilidad | Son simulados y así se indica; se tratan como supuestos |
 | Capturas y mediciones | Se obtuvieron de la aplicación en ejecución |
 
 No hubo entrevistas con clientes reales, pruebas con usuarios ni aportaciones de compañeros, y nada de eso se reporta como realizado. El autor es responsable de comprender y defender el contenido.
