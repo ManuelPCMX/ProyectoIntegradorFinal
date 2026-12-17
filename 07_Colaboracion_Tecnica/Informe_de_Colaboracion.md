@@ -5,12 +5,14 @@ indice: secciones
 
 ## 1. Situación
 
-> **Informe incompleto.** A la fecha de este documento no se ha hecho ninguna aportación a proyectos de compañeros. Los campos marcados PENDIENTE deben llenarse solo con contribuciones reales, hechas desde la cuenta del estudiante.
+> **Informe incompleto.** Al 17/12/2026 hay dos aportaciones en un proyecto; falta el segundo. Los campos marcados PENDIENTE deben llenarse solo con contribuciones reales, hechas desde la cuenta del estudiante.
+
+Las aportaciones se prepararon con apoyo de Claude Code, y así lo indica cada una. El autor reprodujo los errores, comprobó las soluciones y autorizó su publicación.
 
 | Meta | Requerido | Realizado |
 |---|---|---|
-| Proyectos de compañeros | 2 | 0 |
-| Aportaciones técnicas | 4 (2 por proyecto) | 0 |
+| Proyectos de compañeros | 2 | 1 |
+| Aportaciones técnicas | 4 (2 por proyecto) | 2 |
 
 ## 2. Qué cuenta como aportación
 
@@ -27,31 +29,33 @@ Cuentan una corrección con su prueba, la revisión de un pull request con halla
 
 | Dato | Contenido |
 |---|---|
-| Nombre del proyecto | PENDIENTE |
-| Estudiante | PENDIENTE |
-| Repositorio | PENDIENTE |
+| Nombre del proyecto | Berserker, fábrica de prendas en consola |
+| Estudiante | [cuh512510685-png](https://github.com/cuh512510685-png) (usuario de GitHub) |
+| Repositorio | [Actividades-de-segundo-parcial](https://github.com/cuh512510685-png/Actividades-de-segundo-parcial), rama `berserker-entrega-completa` |
 
-### Aportación 1
-
-| Campo | Contenido |
-|---|---|
-| Problema identificado | PENDIENTE |
-| Contribución realizada | PENDIENTE |
-| Justificación técnica | PENDIENTE |
-| Resultado obtenido | PENDIENTE |
-| Enlace directo (issue, PR o commit) | PENDIENTE |
-| Captura | PENDIENTE |
-
-### Aportación 2
+### Aportación 1: una prenda por solicitud
 
 | Campo | Contenido |
 |---|---|
-| Problema identificado | PENDIENTE |
-| Contribución realizada | PENDIENTE |
-| Justificación técnica | PENDIENTE |
-| Resultado obtenido | PENDIENTE |
-| Enlace directo (issue, PR o commit) | PENDIENTE |
-| Captura | PENDIENTE |
+| Problema identificado | El SRS pide una prenda por solicitud. Con «camiseta y sudadera» se entregaba la camiseta y la otra se descartaba sin avisar |
+| Contribución realizada | Pull request que corrige `AgenteAnalizador`, agrega las pruebas CP14 a CP16 y actualiza el SRS, el manual y el README |
+| Justificación técnica | El analizador devolvía la primera coincidencia. Ahora reúne todas y, si hay más de una, usa el error controlado que la aplicación ya maneja |
+| Resultado obtenido | Con el código anterior fallan 2 de las 3 pruebas nuevas; con el cambio pasan las 16. En espera de revisión del compañero |
+| Enlace directo (issue, PR o commit) | [Pull request #5](https://github.com/cuh512510685-png/Actividades-de-segundo-parcial/pull/5) |
+
+![Pull request 5 en el proyecto Berserker](Evidencias/proyecto-A-aportacion-1.png)
+
+### Aportación 2: «pantalón» en la consola de Windows
+
+| Campo | Contenido |
+|---|---|
+| Problema identificado | El manual admite `pantalón`, pero la consola de Windows lo rechazaba con «Prenda no disponible» |
+| Contribución realizada | Reporte del defecto con pasos, causa y solución propuesta |
+| Justificación técnica | `Scanner` leía con la codificación de Java (windows-1252) y no con la de la consola (850), así que la «ó» llegaba como otro carácter |
+| Resultado obtenido | El autor reprodujo el error en su equipo y comprobó que la solución lo corrige. En espera de respuesta del compañero |
+| Enlace directo (issue, PR o commit) | [Issue #6](https://github.com/cuh512510685-png/Actividades-de-segundo-parcial/issues/6) |
+
+![Issue 6 en el proyecto Berserker](Evidencias/proyecto-A-aportacion-2.png)
 
 ## 4. Proyecto B
 
