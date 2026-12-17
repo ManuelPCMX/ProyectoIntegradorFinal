@@ -47,7 +47,7 @@ Para la coordinación, los técnicos y las personas que usan los laboratorios de
 
 ## 6. Supuestos
 
-Los supuestos S-01 a S-10 provienen de una entrevista simulada. Si uno resulta falso, cambian los requisitos que lo citan en su campo «Origen». Los más sensibles son S-04 (qué es prioritario), S-07 (uso desde el celular) y S-10 (capacidad del servidor).
+Los supuestos S-01 a S-10 se describen en Elicitación y análisis. Si uno resulta falso, cambian los requisitos que lo citan en su campo «Origen». Los más sensibles son S-04 (qué es prioritario), S-07 (uso desde el celular) y S-10 (capacidad del servidor).
 
 ## 7. Criterios de éxito
 
