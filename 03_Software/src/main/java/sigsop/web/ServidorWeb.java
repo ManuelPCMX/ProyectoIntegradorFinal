@@ -189,6 +189,10 @@ public final class ServidorWeb {
         }
         byte[] cuerpo = r.cuerpo();
         boolean sinCuerpo = r.estado() == 303 || "HEAD".equalsIgnoreCase(intercambio.getRequestMethod());
+        if (sinCuerpo) {
+            // El servidor del JDK 17 cierra la conexión tras una respuesta vacía: se avisa para que el cliente no la reutilice.
+            cabeceras.set("Connection", "close");
+        }
         intercambio.sendResponseHeaders(r.estado(), sinCuerpo ? -1 : cuerpo.length);
         if (!sinCuerpo) {
             try (OutputStream salida = intercambio.getResponseBody()) {

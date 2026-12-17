@@ -3,6 +3,14 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). La numeración sigue [Versionado Semántico](https://semver.org/lang/es/).
 Cada versión enlaza sus issues y pull requests en GitHub.
 
+## [1.0.1] · 2026-12-17
+### Corregido
+- DEF-06 (#50): los minutos hábiles perdían segundos al cruzar de día y una solicitud vencida podía no marcarse (PR #52).
+- DEF-07 (#54): un envío podía fallar si llegaba justo después de una redirección.
+- MEJ-02 (#31): cambiar o restablecer la contraseña cierra las demás sesiones del usuario (PR #51).
+### Agregado
+- Pruebas CP-60 a CP-63.
+
 ## [1.0.0] · 2026-12-16
 ### Cambiado
 - El ciclo de vida de la solicitud usa el patrón State: `ServicioSolicitudes` baja de 55 a 42 puntos de decisión (#13, PR #32).

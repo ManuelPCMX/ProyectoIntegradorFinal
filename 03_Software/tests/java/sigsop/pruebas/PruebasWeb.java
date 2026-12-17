@@ -163,6 +163,12 @@ final class PruebasWeb {
             sesion(puerto, "sesiones60", "Temporal2026");
         });
 
+        v.prueba("CP-63", "Una redirección avisa que la conexión se cierra, para que el siguiente envío no se pierda (#54)", () -> {
+            HttpResponse<String> r = new Navegador(puerto).get("/solicitudes");
+            sonIguales(303, r.statusCode(), "redirección");
+            sonIguales("close", r.headers().firstValue("Connection").orElse("sin cabecera"), "cabecera Connection");
+        });
+
         v.grupo("Flujos completos por HTTP", "Aceptación");
 
         v.prueba("CP-35", "Flujo completo: registrar → asignar → atender → cerrar → consultar historial y avisos (EA-01, EA-03, EA-07)", () -> {
