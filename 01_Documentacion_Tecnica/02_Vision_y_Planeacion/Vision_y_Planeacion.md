@@ -28,7 +28,7 @@ Se eligió desarrollar un sistema propio porque el supuesto S-10 excluye gastar 
 
 **Objetivo general.** Desarrollar y entregar una aplicación web que permita registrar, asignar, dar seguimiento y cerrar las solicitudes de soporte técnico de los laboratorios, conservando el historial completo de cada una.
 
-| ID | Objetivo específico | Cómo se comprueba | Situación en la 1.0.0 |
+| ID | Objetivo específico | Cómo se comprueba | Situación en la 1.0.1 |
 |---|---|---|---|
 | OE-1 | Ofrecer un único canal de registro | RF-01 con CP-01, CP-02 y CP-35 | Cumplido en el sistema |
 | OE-2 | Evitar solicitudes duplicadas | RF-02 con CP-05 y CP-06 | Cumplido |
@@ -83,7 +83,7 @@ Se usó un proceso **iterativo e incremental con prácticas ágiles**: backlog p
 | Iteraciones | [5 milestones](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/milestones?state=all) |
 | Cambios pequeños y revisables | [Pull requests](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/pulls?q=is%3Apr+is%3Amerged) |
 | Integración continua | [Ejecuciones de GitHub Actions](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions) |
-| Entregas incrementales | [Releases 0.9.0 y 1.0.0](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/releases) |
+| Entregas incrementales | [Releases 0.9.0, 1.0.0 y 1.0.1](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/releases) |
 
 ## 8. Plan de trabajo y cronograma
 
@@ -97,8 +97,9 @@ Las fechas son las que registra el repositorio. La construcción se concentró e
 | 2 · Interfaz web y seguridad | Pantallas, sesiones, reportes, operación | 15 y 16/12/2026 | PR #28 y versión 0.9.0 |
 | 3 · Refactorización y calidad | State, carga y responsividad | 16/12/2026 | PR #32 y PR #33 |
 | 4 · Liberación y operación | Versión 1.0.0, rollback y documentos | 16/12/2026 | PR #34 y versión 1.0.0 |
+| Mantenimiento | Aportaciones recibidas y correcciones | 17/12/2026 | PR #51, #52 y #55, y versión 1.0.1 |
 
-Siguen abiertos el video demostrativo, las colaboraciones en proyectos de compañeros y las tareas reservadas para quienes quieran aportar a este proyecto.
+Siguen abiertos el video demostrativo y las tareas reservadas para quienes quieran aportar a este proyecto.
 
 ### Tablero
 

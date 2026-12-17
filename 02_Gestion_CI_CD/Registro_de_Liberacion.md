@@ -3,7 +3,34 @@ titulo: Registro de liberación
 indice: secciones
 ---
 
-## 1. Versión 1.0.0
+## 1. Versión 1.0.1
+
+| Dato | Valor |
+|---|---|
+| Etiqueta y commit | `v1.0.1`, `0820d0d` |
+| Publicación | 17/12/2026, 18:19:36 UTC |
+| Autor | José Manuel Carpio Peña, con aportaciones de evelincabrera139-bit |
+| Release | [github.com/ManuelPCMX/ProyectoIntegradorFinal/releases/tag/v1.0.1](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/releases/tag/v1.0.1) |
+| Pipeline | [Ejecución 50124158939](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50124158939) |
+| Cambios | DEF-06, DEF-07 y cierre de sesiones al cambiar la contraseña |
+| Compatibilidad | Mismo formato de datos que la 1.0.0 |
+
+| Archivo | SHA-256 |
+|---|---|
+| `sigsop-lab-1.0.1.zip` | `6b49fd6566fea8babd6e3a11e837ca9a72d5a7792002e6445fecd64aa11a709c` |
+| `sigsop-lab-1.0.1.jar` | `e14041277d5644488385a3337600fd6e2ce0cda35b108380526420a499c1157c` |
+
+| Control | Resultado |
+|---|---|
+| Compila en JDK 17 y 21 sin avisos | Cumple |
+| Pruebas automatizadas | 47 de 47 |
+| Prueba de carga en CI | p95 = 232 ms, 0 errores |
+| Defectos críticos abiertos | 0 |
+| Despliegue en «pruebas» | Salud y prueba de humo correctas |
+| Rollback a la 1.0.0 | Probado ([ejecución 50124722529](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50124722529)) |
+| Usabilidad con 5 personas | **Pendiente** |
+
+## 2. Versión 1.0.0
 
 | Dato | Valor |
 |---|---|
@@ -39,7 +66,7 @@ indice: secciones
 
 **Decisión.** Se liberó con dos comprobaciones pendientes porque no hay defectos críticos y el uso previsto es académico. Antes de un uso institucional deben completarse.
 
-## 2. Versión 0.9.0
+## 3. Versión 0.9.0
 
 | Dato | Valor |
 |---|---|
@@ -48,10 +75,10 @@ indice: secciones
 | Pipeline | [Ejecución 49822298617](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49822298617) |
 | Contenido | Primera versión con todas las funciones |
 
-## 3. Versión candidata rechazada
+## 4. Versión candidata rechazada
 
 `v0.9.0-rc.1` (commit `576bbf1`) **no se publicó**. CP-46 detectó DEF-05 y el pipeline se detuvo ([ejecución 49821232713](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49821232713)).
 
-## 4. Documentos posteriores
+## 5. Documentos posteriores
 
-Los documentos del repositorio se terminaron después de publicar la versión 1.0.0 para poder citar resultados reales. Están en la rama `main` y no cambian el producto liberado.
+Los documentos del repositorio se terminaron después de publicar cada versión para poder citar resultados reales. Están en la rama `main` y no cambian el producto liberado.

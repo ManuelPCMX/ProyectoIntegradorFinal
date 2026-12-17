@@ -1,6 +1,6 @@
 ---
 titulo: Manual de usuario
-subtitulo: SIGSOP-Lab 1.0.0
+subtitulo: SIGSOP-Lab 1.0.1
 ---
 
 ## 1. Para qué sirve
@@ -14,7 +14,7 @@ SIGSOP-Lab reúne los reportes de fallas de los laboratorios de informática. Co
 | Coordinador | Asignar, supervisar y generar reportes | Sección 6 |
 | Administrador | Mantener usuarios y catálogos | Sección 7 |
 
-Las capturas son de la versión 1.0.0 con datos ficticios.
+Las capturas son de la versión 1.0.0 con datos ficticios; en la 1.0.1 las pantallas son iguales.
 
 ## 2. Requisitos y acceso
 
@@ -113,7 +113,7 @@ Recibirá un aviso cuando su solicitud se registre, se asigne y se cierre. **Mar
 
 ### Cambiar la contraseña
 
-En **Mi cuenta**, escriba la contraseña actual y dos veces la nueva. Debe tener de 8 a 64 caracteres, con letras y números.
+En **Mi cuenta**, escriba la contraseña actual y dos veces la nueva. Debe tener de 8 a 64 caracteres, con letras y números. Al guardarla se cierran sus sesiones en otros equipos.
 
 ![Mi cuenta](capturas/16-mi-cuenta.png)
 
@@ -166,7 +166,7 @@ Para reasignar, repita los pasos con otro técnico. El cambio queda en el histor
 
 1. Elija **Usuarios**.
 2. En **Nuevo usuario**, capture usuario, nombre, correo, rol y una contraseña temporal. Presione **Crear usuario**.
-3. Con **Editar** puede cambiar los datos y el rol, dar de baja la cuenta o restablecer la contraseña. Restablecerla también desbloquea la cuenta.
+3. Con **Editar** puede cambiar los datos y el rol, dar de baja la cuenta o restablecer la contraseña. Restablecerla también desbloquea la cuenta y cierra las sesiones de ese usuario.
 
 ![Administración de usuarios](capturas/14-usuarios.png)
 
@@ -200,5 +200,4 @@ En **Catálogos** se mantienen laboratorios, equipos y tipos de falla. Cambie el
 - Los avisos aparecen dentro del sistema; no se envían correos.
 - No se pueden adjuntar fotografías ni reabrir solicitudes.
 - La lista se filtra por estado, pero no tiene buscador.
-- Cambiar la contraseña no cierra las sesiones abiertas en otros equipos.
 - Si muchas personas entran al mismo tiempo, el acceso puede tardar varios segundos.

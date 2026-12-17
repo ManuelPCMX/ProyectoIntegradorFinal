@@ -48,7 +48,7 @@ despliegue/
 ```bash
 git clone https://github.com/ManuelPCMX/ProyectoIntegradorFinal.git   # solo la primera vez
 cd ProyectoIntegradorFinal/03_Software
-./scripts/desplegar.sh ruta/sigsop-lab-1.0.0.zip --destino /opt/sigsop --humo
+./scripts/desplegar.sh ruta/sigsop-lab-1.0.1.zip --destino /opt/sigsop --humo
 ```
 
 Para probar el sistema en un solo equipo no hace falta este procedimiento: basta descomprimir el ZIP y usar `ejecutar.sh` o `ejecutar.ps1`.
@@ -68,8 +68,8 @@ El script hace lo siguiente:
 
 | Comprobación | Resultado esperado |
 |---|---|
-| `./scripts/verificar-salud.sh http://127.0.0.1:8080 1.0.0` | `Salud OK · versión 1.0.0` |
-| Pie de página | «SIGSOP-Lab v1.0.0» |
+| `./scripts/verificar-salud.sh http://127.0.0.1:8080 1.0.1` | `Salud OK · versión 1.0.1` |
+| Pie de página | «SIGSOP-Lab v1.0.1» |
 | Iniciar sesión y abrir una solicitud existente | Los datos anteriores siguen ahí |
 | `historial.tsv` | `DESPLIEGUE`, `EXITOSO` |
 
@@ -79,4 +79,4 @@ Si la salud o la prueba de humo fallan, `desplegar.sh` regresa solo a la versió
 
 ## 8. Resultado real
 
-La versión 1.0.0 se desplegó en «pruebas» el 16/12/2026 desde el paquete publicado, con salud y prueba de humo correctas ([ejecución 49827124020](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49827124020)). No se ha desplegado en un servidor permanente.
+La versión 1.0.0 se desplegó en «pruebas» el 16/12/2026 desde el paquete publicado, con salud y prueba de humo correctas ([ejecución 49827124020](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49827124020)). La 1.0.1 se desplegó igual el 17/12/2026 ([ejecución 50124158939](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50124158939)). No se ha desplegado en un servidor permanente.

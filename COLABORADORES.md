@@ -6,7 +6,7 @@
 
 ## Aportaciones de compañeros
 
-Aún no hay aportaciones. Para agregar la tuya, sigue [CONTRIBUTING.md](CONTRIBUTING.md) y reemplaza una fila libre en tu pull request. Cada compañero llena la suya con su propia cuenta.
+Para agregar la tuya, sigue [CONTRIBUTING.md](CONTRIBUTING.md) y reemplaza una fila libre en tu pull request. Cada compañero llena la suya con su propia cuenta.
 
 | N.º | Nombre o usuario de GitHub | Issue | Qué aportó | Pull request |
 |---|---|---|---|---|

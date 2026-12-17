@@ -7,12 +7,10 @@ Este proyecto recibe aportaciones de compañeros de Ingeniería de Software. No 
 | Tarea | Qué harás | Necesitas |
 |---|---|---|
 | [#36 · COL-02](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/36) | Participar en la prueba de usabilidad | Un cronómetro y Java 17 |
-| [#37 · COL-03](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/37) | Agregar dos pruebas | JDK 17 |
 | [#38 · COL-04](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/38) | Agregar un buscador de solicitudes | JDK 17 |
 | [#39 · COL-05](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/39) | Revisar la accesibilidad | Navegador con Lighthouse |
 | [#40 · COL-06](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/40) | Revisar un componente a fondo | Leer Java |
 | [#30 · MEJ-01](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/30) | Distinguir datos dañados de entradas inválidas | JDK 17 |
-| [#31 · MEJ-02](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/31) | Cerrar las demás sesiones al cambiar la contraseña | JDK 17 |
 
 Comenta en el issue para apartarlo. También puedes proponer otra mejora con un issue nuevo.
 
@@ -30,15 +28,15 @@ Comenta en el issue para apartarlo. También puedes proponer otra mejora con un 
 # Antes: presiona «Fork» en la página del repositorio
 git clone https://github.com/TU_USUARIO/ProyectoIntegradorFinal.git
 cd ProyectoIntegradorFinal
-git switch -c aporte/37-pruebas-reportes
+git switch -c aporte/38-buscador
 
 cd 03_Software
 ./scripts/ejecutar.sh     # abre http://127.0.0.1:8080; usuarios en 03_Software/README.md
 ./scripts/probar.sh       # compila y corre las pruebas
 
 git add -A
-git commit -m "test: filtros combinados del reporte (#37)"
-git push -u origin aporte/37-pruebas-reportes
+git commit -m "feat: buscar solicitudes por folio o texto (#38)"
+git push -u origin aporte/38-buscador
 ```
 
 Después abre el pull request hacia `main`. En Windows usa Git Bash para los scripts.

@@ -12,7 +12,7 @@ titulo: Mantenimiento y operación
 
 ### Instalación rápida
 
-1. Descargue `sigsop-lab-1.0.0.zip` y `SHA256SUMS.txt` de [Releases](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/releases/tag/v1.0.0).
+1. Descargue `sigsop-lab-1.0.1.zip` y `SHA256SUMS.txt` de [Releases](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/releases/tag/v1.0.1).
 2. Verifique el paquete: `sha256sum -c SHA256SUMS.txt --ignore-missing`.
 3. Descomprima y ejecute `./scripts/ejecutar.sh` o, en PowerShell, `powershell -ExecutionPolicy Bypass -File scripts\ejecutar.ps1`.
 4. Abra `http://127.0.0.1:8080`.
@@ -55,11 +55,11 @@ Es una aceptación técnica hecha por el autor con pruebas automatizadas. **No h
 
 | Dato | Valor |
 |---|---|
-| Versión | 1.0.0, etiqueta `v1.0.0`, commit `20adecb` |
-| Publicación | 16/12/2026, 15:03 UTC |
-| Pipeline | [Ejecución 49827124020](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49827124020), 8 trabajos correctos |
-| Pruebas | 43 de 43 automatizadas |
-| Versión anterior | 0.9.0 |
+| Versión | 1.0.1, etiqueta `v1.0.1`, commit `0820d0d` |
+| Publicación | 17/12/2026, 18:19 UTC |
+| Pipeline | [Ejecución 50124158939](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50124158939), 8 trabajos correctos |
+| Pruebas | 47 de 47 automatizadas |
+| Versión anterior | 1.0.0 |
 
 El registro completo, con las sumas SHA-256, está en `02_Gestion_CI_CD/Registro_de_Liberacion.pdf`.
 
@@ -68,7 +68,6 @@ El registro completo, con las sumas SHA-256, está en `02_Gestion_CI_CD/Registro
 | ID | Limitación | Efecto | Alternativa |
 |---|---|---|---|
 | MEJ-01 ([#30](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/30)) | Un dato dañado en los TSV se muestra como error 400 | Confunde el diagnóstico | No editar los TSV a mano; restaurar un respaldo |
-| MEJ-02 ([#31](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/31)) | Cambiar la contraseña no cierra las demás sesiones | Una sesión ajena dura hasta 30 minutos sin actividad | Reiniciar la aplicación cierra todas |
 | L-01 | No se envían correos | El aviso solo se ve en la aplicación | Revisar `correos-salientes.txt` |
 | L-02 | Una sola instancia | No hay alta disponibilidad | Respaldos y reversión |
 | L-03 | Sin HTTPS propio | Riesgo si se expone directamente | Proxy con TLS |
@@ -114,7 +113,7 @@ Son metas propuestas; aún no hay un servicio en operación que las haya medido.
 
 | Versión | Propuesta | Motivo |
 |---|---|---|
-| 1.0.1 | MEJ-01 y MEJ-02 | Limitaciones conocidas |
+| 1.0.2 | MEJ-01 | Limitación conocida |
 | 1.1 | Buscar solicitudes, accesibilidad y versiones anteriores de los navegadores | Uso diario y RNF-05 |
 | 1.2 | Envío por SMTP con reintentos | Completar RF-05 |
 | 2.0 | Base de datos relacional y cuentas institucionales | Más datos, transacciones y varias instancias |

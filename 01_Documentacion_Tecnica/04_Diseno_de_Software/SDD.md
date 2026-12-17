@@ -138,7 +138,7 @@ Los campos, tipos y reglas están en `Diccionario_de_Datos.pdf`.
 |---|---|---|---|
 | Robo de contraseñas | PBKDF2-HMAC-SHA256, 600 000 iteraciones y sal única | `CifradorDeContrasenas` | CP-25 |
 | Adivinar contraseñas | Bloqueo de 15 minutos tras 5 fallos y mensaje genérico | `ServicioAutenticacion` | CP-23, CP-24 |
-| Robo o fijación de sesión | Identificador de 256 bits renovado al entrar; `HttpOnly` y `SameSite` | `GestorDeSesiones` | CP-34, CP-39 |
+| Robo o fijación de sesión | Identificador de 256 bits renovado al entrar; `HttpOnly` y `SameSite`; cambiar la contraseña cierra las demás sesiones | `GestorDeSesiones` | CP-34, CP-39, CP-60 |
 | Acceso a funciones de otro rol | Filtro por rol en cada ruta y permisos en el servicio | `Filtros`, `Permisos` | CP-12, CP-31 |
 | Peticiones falsificadas | Token CSRF en todos los formularios | `Filtros.conCsrf` | CP-32 |
 | Código inyectado en textos | Escape de HTML y política CSP | `Html`, `Respuesta` | CP-33, CP-34 |
@@ -170,7 +170,7 @@ El documento Patrones y calidad interna muestra el código y la refactorización
 | Elemento | Valor |
 |---|---|
 | Requisito | Java 17 o superior; probado en CI con 17 y 21 |
-| Paquete | `sigsop-lab-1.0.0.zip` con JAR, scripts, configuración de ejemplo y semilla |
+| Paquete | `sigsop-lab-1.0.1.zip` con JAR, scripts, configuración de ejemplo y semilla |
 | Puerto | 8080, configurable |
 | Scripts de despliegue | `desplegar.sh`, `revertir.sh` y `detener.sh` se usan desde `03_Software` del repositorio; no vienen en el ZIP |
 | Versiones | Una carpeta por versión y los datos en una carpeta compartida |

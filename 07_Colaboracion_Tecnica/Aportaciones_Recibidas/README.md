@@ -6,4 +6,4 @@ Este espacio es para los compañeros que aporten a SIGSOP-Lab.
 2. Complétala con tu trabajo real. Si incluyes capturas, guárdalas en una carpeta `tu-usuario/`.
 3. Inclúyela en el mismo pull request que tu cambio y llena una fila de [COLABORADORES.md](../../COLABORADORES.md).
 
-**Situación actual:** aún no hay aportaciones. El autor no llena estos archivos en nombre de otras personas.
+**Situación actual:** hay dos aportaciones de evelincabrera139-bit, integradas en la versión 1.0.1. El autor no llena estos archivos en nombre de otras personas.

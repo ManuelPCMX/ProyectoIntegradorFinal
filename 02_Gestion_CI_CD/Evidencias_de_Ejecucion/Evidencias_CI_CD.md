@@ -11,8 +11,10 @@ indice: secciones
 | Corrección del defecto | [49821747220](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49821747220) | Correcta |
 | Liberación y despliegue de 1.0.0 | [49827124020](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49827124020) | Correcta, 8 trabajos |
 | Rollback de 1.0.0 a 0.9.0 | [49827672476](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49827672476) | Correcta |
+| Liberación y despliegue de 1.0.1 | [50124158939](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50124158939) | Correcta, 8 trabajos |
+| Rollback de 1.0.1 a 1.0.0 | [50124722529](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50124722529) | Correcta |
 
-La lista completa está en [ejecuciones.tsv](ejecuciones.tsv): incluye también los tres primeros intentos, que fallaron por DEF-01 y DEF-02.
+La lista hasta la versión 1.0.0 está en [ejecuciones.tsv](ejecuciones.tsv): incluye también los tres primeros intentos, que fallaron por DEF-01 y DEF-02.
 
 ## 2. Una versión defectuosa no se libera
 
@@ -58,7 +60,23 @@ El flujo desplegó 0.9.0, actualizó a 1.0.0 y regresó a 0.9.0. Después de cad
 | Un paquete defectuoso provoca la reversión automática | Volvió a 1.0.0 | [reversion-automatica-local.txt](reversion-automatica-local.txt) |
 | Respaldo, daño intencional y restauración | Datos idénticos | [respaldo-y-restauracion-local.txt](respaldo-y-restauracion-local.txt) |
 
-## 6. Revisión técnica
+## 6. Versión 1.0.1
+
+La etiqueta `v1.0.1` pasó los 8 trabajos y se desplegó en «pruebas». Después se ensayó el regreso a la 1.0.0.
+
+![Ejecución de la etiqueta v1.0.1](07-liberacion-v1.0.1.png)
+
+![Release 1.0.1 con sus artefactos](08-release-v1.0.1.png)
+
+| Hora (UTC) | Acción | Versión | Desde | Resultado |
+|---|---|---|---|---|
+| 18:20:22 | Despliegue | 1.0.0 | Ninguna | Exitoso |
+| 18:20:25 | Despliegue | 1.0.1 | 1.0.0 | Exitoso |
+| 18:20:27 | Reversión | 1.0.0 | 1.0.1 | Exitoso |
+
+![Ejecución del rollback de 1.0.1 a 1.0.0](09-rollback-v1.0.1.png)
+
+## 7. Revisión técnica
 
 El PR #28 incluye una revisión con tres hallazgos: DEF-05, MEJ-01 y MEJ-02. Es una autorrevisión con apoyo de IA y no sustituye la de un compañero.
 

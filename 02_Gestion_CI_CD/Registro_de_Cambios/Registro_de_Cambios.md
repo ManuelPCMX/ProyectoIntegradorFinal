@@ -58,3 +58,13 @@ Este registro explica los cambios que más afectaron al producto. El historial p
 | Impacto | Inicio de sesión; ninguna versión publicada contenía el defecto |
 | Verificación | CP-46 falló antes y pasó después de corregir |
 | Referencia | [#29](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/29), commits `576bbf1` y `f5b1b8b` |
+
+## 7. Correcciones de la versión 1.0.1
+
+| Aspecto | Detalle |
+|---|---|
+| Situación anterior | Una solicitud vencida podía no marcarse, las demás sesiones seguían abiertas al cambiar la contraseña y un envío podía perderse después de una redirección |
+| Cambio | Duración acumulada en `HorarioAtencion`, `GestorDeSesiones.cerrarDeUsuario` y `Connection: close` en `ServidorWeb` |
+| Impacto | Reportes y sesiones; los reportes pueden mostrar más solicitudes vencidas que antes |
+| Verificación | CP-60, CP-61 y CP-63 fallan con el código anterior y pasan con el nuevo |
+| Referencia | [#50](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/50), [#31](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/31), [#54](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/54); PR #51, #52 y #55 |
