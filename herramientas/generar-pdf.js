@@ -45,6 +45,7 @@ const TABLAS = {
 const ESTILO = `
 @page { size: Letter; margin: 22mm 19mm 20mm; }
 @page portada { margin: 0; }
+@page apaisada { size: Letter landscape; margin: 12mm 14mm 14mm; }
 * { box-sizing: border-box; }
 html { font: 10.5pt/1.5 "Segoe UI", Arial, sans-serif; color: #1d2733; }
 body { margin: 0; }
@@ -66,6 +67,7 @@ pre { background: #f4f6f8; border-left: 2.5pt solid #1f3a5f; padding: 7pt 9pt; w
 pre code { background: none; padding: 0; font-size: 8.3pt; }
 img { display: block; max-width: 100%; max-height: 190mm; margin: 6pt auto; }
 p.figura img[src$=".png"] { max-width: 84%; max-height: 165mm; }
+section.apaisada { page: apaisada; break-before: page; break-after: page; } section.apaisada h2, section.apaisada h3 { margin-top: 0; } section.apaisada p.figura img { max-width: 100%; max-height: 152mm; }
 p.figura { break-inside: avoid; text-align: center; margin: 8pt 0 12pt; font-size: 8.8pt; color: #44505c; }
 blockquote { margin: 6pt 0 11pt; padding: 7pt 11pt; background: #fff8e5; border-left: 2.5pt solid #c98a00; break-inside: avoid; } blockquote p:last-child { margin: 0; }
 .portada { page: portada; height: 278mm; padding: 34mm 24mm 22mm; display: flex; flex-direction: column; break-after: page; border-left: 9mm solid #1f3a5f; }
@@ -95,16 +97,17 @@ function aHtml(archivo) {
     return `<h${nivel} id="${id}">${html}</h${nivel}>\n`;
   };
   // Una imagen sola en su párrafo es una figura: el texto alternativo es también el pie.
+  // Con el título "apaisada" ocupa una página horizontal junto con su encabezado y el párrafo siguiente.
   let figura = 0;
   renderer.paragraph = (html) => {
-    const img = html.trim().match(/^<img src="([^"]+)" alt="([^"]*)"[^>]*>$/);
+    const img = html.trim().match(/^<img src="([^"]+)" alt="([^"]*)"([^>]*)>$/);
     if (!img) return `<p>${html}</p>\n`;
     figura++;
     const svg = img[1].replace(/\.png$/, '.svg');
     if (fs.existsSync(path.resolve(path.dirname(archivo), decodeURI(svg)))) img[1] = svg;
     const ruta = path.resolve(path.dirname(archivo), decodeURI(img[1]));
     if (!fs.existsSync(ruta)) throw new Error(`${archivo}: no existe la imagen ${img[1]}`);
-    return `<p class="figura"><img src="${pathToFileURL(ruta)}" alt="${img[2]}">Figura ${figura}. ${img[2]}</p>\n`;
+    return `<p class="figura${img[3].includes('title="apaisada"') ? ' ancha' : ''}"><img src="${pathToFileURL(ruta)}" alt="${img[2]}">Figura ${figura}. ${img[2]}</p>\n`;
   };
   // En el PDF los enlaces a archivos del repositorio apuntan a GitHub.
   const carpeta = path.relative(d.RAIZ, path.dirname(archivo)).split(path.sep).join('/');
@@ -115,13 +118,14 @@ function aHtml(archivo) {
   // Tablas cortas sin partir y los identificadores (RF-01, CP-35…) siempre en una línea.
   renderer.table = (cabecera, filas) => `<table${(filas.match(/<tr>/g) || []).length <= 8 ? ' class="corta"' : ''}><thead>${cabecera}</thead><tbody>${filas}</tbody></table>\n`;
   const cuerpo = marked.parse(texto, { renderer, gfm: true })
+    .replace(/(<h[23] id="[^"]*">[^\n]*<\/h[23]>\n)?<p class="figura ancha">[^\n]*<\/p>\n(<p>[^\n]*<\/p>\n)?/g, (s) => `<section class="apaisada">${s}</section>\n`)
     .replace(/(^|[\s(>;])((?:RF|RNF|RN|DD|CU|CP|HU|EA|OE|DEF|MEJ|COL|CC|SC|R|S|N|C|T)-\d{1,2})(?![\w-])(?![^<]*>)/gm, '$1<span class="id">$2</span>');
   const nivelMaximo = meta.indice === 'secciones' ? 2 : 3;
   const entradas = titulos.filter(([n]) => n <= nivelMaximo);
   const indice = meta.indice === 'no' ? '' : `<nav class="indice"><h2>Contenido</h2><ol${entradas.length > 34 ? ' class="larga"' : ''}>${entradas.map(([n, t, id]) => `<li class="n${n}"><a href="#${id}">${t}</a></li>`).join('')}</ol></nav>`;
   const portada = `<section class="portada"><div class="institucion">Centro Universitario Hidalguense · Ingeniería de Software<br>Proyecto Integrador Final</div>
 <h1>${meta.titulo}</h1><div class="sub">${meta.subtitulo || 'SIGSOP-Lab · Gestión de solicitudes de soporte técnico de laboratorios'}</div>
-<dl><dt>Autor</dt><dd>José Manuel Carpio Peña</dd><dt>Docente</dt><dd>Erick Renato Vega Ceron</dd><dt>Versión</dt><dd>SIGSOP-Lab ${d.VERSION}</dd><dt>Fecha</dt><dd>16 de diciembre de 2026</dd><dt>Repositorio</dt><dd>${d.REPO.replace('https://', '')}</dd></dl></section>`;
+<dl><dt>Autor</dt><dd>José Manuel Carpio Peña</dd><dt>Docente</dt><dd>Erick Renato Vega Ceron</dd><dt>Versión</dt><dd>SIGSOP-Lab ${d.VERSION}</dd><dt>Fecha</dt><dd>17 de diciembre de 2026</dd><dt>Repositorio</dt><dd>${d.REPO.replace('https://', '')}</dd></dl></section>`;
   return { meta, html: `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${meta.titulo}</title><style>${ESTILO}</style></head><body>${portada}${indice}<main>${cuerpo}</main></body></html>` };
 }
 
