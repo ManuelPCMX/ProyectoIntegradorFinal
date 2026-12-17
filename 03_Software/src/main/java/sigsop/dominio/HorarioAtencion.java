@@ -48,7 +48,8 @@ public final class HorarioAtencion {
 
     /**
      * Minutos dentro del horario de atención entre dos instantes. Los minutos fuera
-     * del horario (noches, domingos) no cuentan.
+     * del horario (noches, domingos) no cuentan. Los segundos se acumulan entre días y
+     * solo se descartan al final, para no perder hasta un minuto por cada día cruzado.
      *
      * @param desde instante inicial
      * @param hasta instante final
@@ -58,7 +59,7 @@ public final class HorarioAtencion {
         if (!hasta.isAfter(desde)) {
             return 0;
         }
-        long minutos = 0;
+        Duration acumulado = Duration.ZERO;
         for (LocalDate dia = desde.toLocalDate(); !dia.isAfter(hasta.toLocalDate()); dia = dia.plusDays(1)) {
             if (!dias.contains(dia.getDayOfWeek())) {
                 continue;
@@ -68,10 +69,10 @@ public final class HorarioAtencion {
             LocalDateTime a = desde.isAfter(aperturaDelDia) ? desde : aperturaDelDia;
             LocalDateTime b = hasta.isBefore(cierreDelDia) ? hasta : cierreDelDia;
             if (b.isAfter(a)) {
-                minutos += Duration.between(a, b).toMinutes();
+                acumulado = acumulado.plus(Duration.between(a, b));
             }
         }
-        return minutos;
+        return acumulado.toMinutes();
     }
 
     /** @return días hábiles */
