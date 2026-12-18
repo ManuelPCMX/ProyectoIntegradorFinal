@@ -108,7 +108,7 @@ Configuración, respaldos y operación: [03_Software/README.md](03_Software/READ
 | [Manual de usuario](04_Manual_de_Usuario/Manual_de_Usuario.pdf) | Uso por rol, con capturas |
 | [Registro de calidad](05_Pruebas_y_Calidad/Registro_de_Calidad.xlsx) | 11 hojas con trazabilidad, pruebas, defectos e indicadores |
 | [Evidencias de pruebas](05_Pruebas_y_Calidad/Evidencias/) | Resultados de CI, carga y pantallas |
-| [Video demostrativo](06_Video_Demostrativo/) | **Pendiente**; incluye el guion |
+| [Video demostrativo](06_Video_Demostrativo/) | **Pendiente** |
 | [Colaboración técnica](07_Colaboracion_Tecnica/) | [Informe](07_Colaboracion_Tecnica/Informe_de_Colaboracion.pdf) y espacio para compañeros |
 
 Los PDF y los libros de Excel se generan con las [herramientas](herramientas/) a partir de los `.md`, los diagramas y los resultados de las pruebas.
