@@ -1,6 +1,6 @@
 # Video demostrativo
 
-[Demostracion.mp4](Demostracion.mp4) muestra la versión 1.0.1 de SIGSOP-Lab en uso real. Lo grabó y narró el estudiante.
+[Demostracion.mp4](Demostracion.mp4) muestra la versión 1.0.1 de SIGSOP-Lab en uso real. Lo grabó y narró el estudiante. La versión vigente es la 1.1.0: guarda los datos en una base de datos, pero sus pantallas y funciones son las mismas.
 
 | Requisito | Valor |
 |---|---|

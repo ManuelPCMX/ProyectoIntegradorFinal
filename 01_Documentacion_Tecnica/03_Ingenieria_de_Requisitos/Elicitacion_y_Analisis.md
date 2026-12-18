@@ -145,7 +145,7 @@ Este orden guio las iteraciones: primero el dominio y el registro, después la i
 
 | Requisitos | Análisis |
 |---|---|
-| RF-01 a RF-04, RF-06, RF-07, RF-09 y RF-10 | Factibles con el JDK y archivos; sin dependencias |
+| RF-01 a RF-04, RF-06, RF-07, RF-09 y RF-10 | Factibles con el JDK y una base de datos embebida gratuita |
 | RF-05 | Factible en la aplicación; el correo real depende de la institución |
 | RF-08 | CSV factible; el PDF se resuelve con la impresión del navegador (CC-03) |
 | RNF-01 y RNF-03 | Factibles y medidos |

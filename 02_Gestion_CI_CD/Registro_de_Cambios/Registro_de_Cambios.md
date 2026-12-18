@@ -68,3 +68,25 @@ Este registro explica los cambios que más afectaron al producto. El historial p
 | Impacto | Reportes y sesiones; los reportes pueden mostrar más solicitudes vencidas que antes |
 | Verificación | CP-60, CP-61 y CP-63 fallan con el código anterior y pasan con el nuevo |
 | Referencia | [#50](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/50), [#31](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/31), [#54](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/54); PR #51, #52 y #55 |
+
+## 8. CC-05 · Base de datos relacional
+
+| Aspecto | Detalle |
+|---|---|
+| Origen | Observación de la revisión del proyecto del 18/12/2026 |
+| Situación anterior | Los datos estaban en archivos TSV, sin transacciones ni comprobación de referencias |
+| Cambio | Base H2 embebida con 8 tablas; nuevos repositorios por JDBC, transacciones y migración en ambos sentidos |
+| Impacto | Paquetes `persistencia` y `config`, scripts de operación y pruebas. Las pantallas y las reglas del dominio no cambian |
+| Riesgo | Perder datos al actualizar o revertir; se cubrió con CP-64, CP-65 y un ensayo local de tres cambios de versión |
+| Costo | Una dependencia externa y respuestas más lentas: medidas el mismo día en el mismo equipo, la 1.0.1 dio un p95 de 1241 ms y la 1.1.0 de 1842 ms (límite: 3000 ms) |
+| Referencia | [#63](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/63), PR #65, versión 1.1.0 |
+
+## 9. CC-06 · Un diagrama por caso de uso
+
+| Aspecto | Detalle |
+|---|---|
+| Origen | Observación de la revisión del proyecto del 18/12/2026 |
+| Situación anterior | El documento solo tenía un diagrama general para los ocho casos |
+| Cambio | Ocho diagramas, de CU-01 a CU-08, junto a la especificación de cada caso |
+| Impacto | `Casos_de_Uso.pdf` y el catálogo de diagramas; el producto no cambia |
+| Referencia | [#64](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/64), PR #65 |

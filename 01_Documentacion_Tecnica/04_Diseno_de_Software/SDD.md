@@ -13,17 +13,17 @@ SIGSOP-Lab es un **monolito en capas**: una sola aplicación, un solo proceso y 
 | Presentación | `sigsop.web` | Recibe peticiones HTTP, controla el acceso y genera HTML |
 | Aplicación | `sigsop.servicios`, `sigsop.notificaciones` | Ejecuta los casos de uso y avisa de los hechos |
 | Dominio | `sigsop.dominio` | Entidades, estados, horario hábil y reglas |
-| Infraestructura | `sigsop.persistencia`, `sigsop.config` | Archivos, configuración y armado de la aplicación |
+| Infraestructura | `sigsop.persistencia`, `sigsop.config` | Base de datos, configuración y armado de la aplicación |
 
-**Por qué este estilo.** El sistema lo mantiene una persona, atiende a una institución y corre en un servidor limitado. Los microservicios agregarían red, despliegues y monitoreo sin resolver ninguna necesidad del SRS. Las capas permiten probar las reglas sin servidor ni archivos, y cambiar la persistencia sin tocar los casos de uso.
+**Por qué este estilo.** El sistema lo mantiene una persona, atiende a una institución y corre en un servidor limitado. Los microservicios agregarían red, despliegues y monitoreo sin resolver ninguna necesidad del SRS. Las capas permiten probar las reglas sin servidor ni base de datos. También permitieron pasar de archivos a una base relacional en la 1.1.0 sin cambiar las reglas de los casos de uso.
 
 ## 2. Decisiones de diseño
 
 | ID | Decisión | Razón | Costo aceptado |
 |---|---|---|---|
 | DD-01 | Monolito en capas | Simple de instalar, probar y respaldar | No escala por partes |
-| DD-02 | Solo el JDK | Sin licencias ni vulnerabilidades de terceros | Enrutador, plantillas y ejecutor de pruebas propios |
-| DD-03 | Persistencia en TSV con copia en memoria | Respaldar es copiar una carpeta; lecturas rápidas | Una sola instancia y datos acotados por la memoria |
+| DD-02 | Solo el JDK, más el motor H2 | Pocas dependencias que vigilar; H2 es libre y se verifica con SHA-256 | Enrutador, plantillas y ejecutor de pruebas propios |
+| DD-03 | Base de datos relacional H2 embebida, usada solo por JDBC y con SQL común | Transacciones, claves foráneas y reglas en la base, sin instalar un servidor; cambiar de motor es cambiar URL y controlador | Una sola instancia; hay que detener la aplicación para respaldar. Sustituye a los TSV de la 1.0.x (CC-05) |
 | DD-04 | HTML generado en el servidor | Funciona en celulares y equipos modestos | Menos interacción que una aplicación de una página |
 | DD-05 | Estados con el patrón State | Cada regla está en un solo lugar | Más clases pequeñas |
 | DD-06 | Avisos con Observer | Agregar un canal no modifica los casos de uso | El flujo es menos directo de leer |
@@ -41,7 +41,9 @@ SIGSOP-Lab es un **monolito en capas**: una sola aplicación, un solo proceso y 
 | `ServicioUsuarios` y `ServicioCatalogos` | Altas, cambios y bajas lógicas (CU-08) | Operaciones por entidad |
 | `ServicioAutenticacion` | Verificación de credenciales y bloqueo (RF-10) | Inicio de sesión y cambio de contraseña |
 | `PublicadorDeEventos` | Entregar cada hecho a los oyentes (CU-06) | `suscribir`, `publicar` |
-| Repositorios | Guardar y recuperar entidades | Interfaces `Repositorio…` con versión en memoria y en archivo |
+| Repositorios | Guardar y recuperar entidades | Interfaces `Repositorio…` con versión en base de datos y en memoria |
+| `BaseDeDatos` | Conexiones, consultas con parámetros y transacciones | `consultar`, `insertar`, `actualizar`, `ejecutar` |
+| `PreparadorDeDatos` y `MigradorTsv` | Crear las tablas, cargar los datos iniciales y pasar datos desde y hacia la 1.0.x | `preparar`, `importar`, `exportar` |
 | `ServidorWeb`, `Enrutador`, `Filtros` | Atender HTTP, elegir la ruta y proteger el acceso | `Manejador.manejar(Peticion)` |
 | Controladores y `Plantilla` | Traducir formularios a casos de uso y resultados a páginas | Un método por ruta en `Rutas` |
 | `Contenedor` | Crear y conectar los objetos | Métodos de acceso a los servicios |
@@ -66,17 +68,17 @@ SIGSOP-Lab es un **monolito en capas**: una sola aplicación, un solo proceso y 
 
 ![Paquetes y sus dependencias](Diagramas_UML/10_paquetes.png)
 
-El dominio no depende de ningún otro paquete y no hay ciclos. La tabla cuenta las importaciones internas en la versión 1.0.0.
+El dominio no depende de ningún otro paquete y no hay ciclos. La tabla cuenta las importaciones internas en la versión 1.1.0.
 
 | Desde | Hacia | Importaciones |
 |---|---|---|
 | web | config, servicios, dominio | 10, 4, 45 |
-| config | servicios, notificaciones, persistencia, dominio | 6, 3, 1, 1 |
-| servicios | persistencia, notificaciones, dominio | 7, 2, 43 |
+| config | servicios, notificaciones, persistencia, dominio | 8, 3, 5, 3 |
+| servicios | persistencia, notificaciones, dominio | 8, 2, 43 |
 | notificaciones | persistencia, dominio | 5, 5 |
 | persistencia | dominio | 28 |
 
-La única dependencia externa es el JDK, con los módulos `jdk.httpserver`, `java.base` y `java.logging`.
+El código solo importa paquetes del JDK: `jdk.httpserver`, `java.base`, `java.logging` y `java.sql`. La única biblioteca externa es H2 2.5.252, que implementa JDBC y va dentro del JAR. Ninguna clase la menciona por su nombre; solo aparece en la URL de conexión.
 
 ## 5. Comportamiento
 
@@ -84,7 +86,7 @@ La única dependencia externa es el JDK, con los módulos `jdk.httpserver`, `jav
 
 ![Secuencia de registro con detección de duplicados](Diagramas_UML/05_secuencia_registrar.png "apaisada")
 
-El servicio valida primero los datos mínimos, después busca duplicados y solo entonces guarda. El historial se escribe antes de publicar el hecho, de modo que un fallo en los avisos no pierde la solicitud.
+El servicio valida primero los datos mínimos, después busca duplicados y solo entonces guarda. La solicitud y su historial se guardan en una transacción: quedan los dos o ninguno. El hecho se publica después, de modo que un fallo en los avisos no pierde la solicitud.
 
 ### Estados
 
@@ -92,7 +94,7 @@ El servicio valida primero los datos mínimos, después busca duplicados y solo 
 
 ### Concurrencia
 
-Un grupo fijo de 32 hilos atiende las peticiones. Las operaciones que modifican solicitudes son `synchronized` en el servicio, por lo que dos registros simultáneos no repiten folio. Los repositorios en memoria también sincronizan sus escrituras.
+Un grupo fijo de 32 hilos atiende las peticiones. Las operaciones que modifican solicitudes son `synchronized` en el servicio, por lo que dos registros simultáneos no repiten folio. Los cambios a un usuario apartan su fila (`SELECT … FOR UPDATE`), así que dos cambios simultáneos no se pisan (CP-68). Cada hilo toma una conexión libre y la devuelve al terminar.
 
 ### Errores
 
@@ -114,11 +116,21 @@ Ocho entidades, sin depender del medio de almacenamiento. SOLICITUD guarda el la
 
 ### Modelo físico
 
-![Modelo físico de las tablas TSV](Modelos_de_Datos/modelo_fisico.png)
+![Modelo físico de la base de datos](Modelos_de_Datos/modelo_fisico.png)
 
-Cada tabla es un archivo TSV en UTF-8 con encabezado. Al iniciar, los repositorios cargan las tablas en memoria. Las tablas que cambian se reescriben en un archivo temporal que reemplaza al anterior de forma atómica; el historial y las vinculaciones solo agregan filas.
+La base está en un solo archivo, `datos/sigsop.mv.db`. El esquema, `03_Software/database/esquema.sql`, define ocho tablas con claves primarias y foráneas, restricciones e índices. La aplicación lo ejecuta en cada inicio y solo crea lo que falta.
 
-**Limitación:** una operación que toca varias tablas no es una transacción. Si el equipo se apaga entre dos escrituras, puede faltar una fila del historial. Para una institución grande conviene migrar a una base de datos relacional, lo que exige una nueva implementación de los repositorios y no cambia los servicios.
+| Aspecto | Cómo se resuelve | Prueba |
+|---|---|---|
+| Integridad | Claves foráneas y restricciones para listas de valores y para RN-02, RN-03 y RN-04 | CP-66 |
+| Transacciones | La solicitud y su evento se confirman juntos y se escriben a disco al confirmar | CP-27 |
+| Inyección de SQL | Los datos del usuario viajan como parámetros, nunca dentro del texto de la consulta | CP-26 |
+| Migración desde la 1.0.x | En el primer inicio, los TSV se copian a la base en una transacción, sin modificarlos | CP-64 |
+| Regreso a la 1.0.1 | La base se exporta a los mismos archivos TSV | CP-65 |
+
+**Cambiar de motor.** Se añade el controlador JDBC y se cambian `bd.url` y `bd.usuario`; los repositorios solo usan `java.sql`. Hasta ahora solo se ha probado con H2. Los pasos están en `03_Software/database/README.md`.
+
+**Limitación:** H2 embebida admite un solo proceso. Para varias instancias hace falta un servidor de base de datos.
 
 Los campos, tipos y reglas están en `Diccionario_de_Datos.pdf`.
 
@@ -154,8 +166,8 @@ La aplicación no incluye TLS. En una red debe publicarse detrás de un proxy co
 |---|---|---|
 | State | `EstadoDeSolicitud` | Reglas de estado repetidas en varios `switch` |
 | Observer | `PublicadorDeEventos` | Avisar por varios canales sin acoplar el caso de uso |
-| Repository | `persistencia.Repositorio…` | Separar las reglas del formato de los archivos |
-| Factory | `FabricaDeRepositorios` | Elegir memoria o archivo por configuración |
+| Repository | `persistencia.Repositorio…` | Separar las reglas del SQL |
+| Factory | `FabricaDeRepositorios` | Elegir base de datos o memoria por configuración |
 | Decorator | `Filtros` | Combinar autenticación, rol y CSRF por ruta |
 | Inyección de dependencias | `Contenedor` | Sustituir repositorios y reloj en las pruebas |
 
@@ -170,13 +182,13 @@ El documento Patrones y calidad interna muestra el código y la refactorización
 | Elemento | Valor |
 |---|---|
 | Requisito | Java 17 o superior; probado en CI con 17 y 21 |
-| Paquete | `sigsop-lab-1.0.1.zip` con JAR, scripts, configuración de ejemplo y semilla |
+| Paquete | `sigsop-lab-1.1.0.zip` con JAR (incluye H2), scripts, configuración de ejemplo y SQL |
 | Puerto | 8080, configurable |
 | Scripts de despliegue | `desplegar.sh`, `revertir.sh` y `detener.sh` se usan desde `03_Software` del repositorio; no vienen en el ZIP |
 | Versiones | Una carpeta por versión y los datos en una carpeta compartida |
 | Salud | `GET /salud` devuelve estado y versión |
 
-**Rendimiento medido (CP-41).** Con 50 usuarios simultáneos, el percentil 95 de registro y consulta fue de 862 ms en Windows con 4 procesadores y de 186 ms en GitHub Actions, sin errores. El inicio de sesión es más lento a propósito: si 50 personas entran en el mismo instante puede tardar hasta 15.8 s.
+**Rendimiento medido (CP-41).** Con 50 usuarios simultáneos, el percentil 95 de registro y consulta de la versión 1.1.0 fue de 1842 ms en Windows con 4 procesadores y de 444 ms en GitHub Actions, sin errores. El mismo día y en el mismo equipo Windows, la 1.0.1, con los datos en memoria, dio 1241 ms. El inicio de sesión es más lento a propósito: si 50 personas entran en el mismo instante puede tardar hasta 21.0 s.
 
 El entorno «pruebas» es temporal: existe mientras corre el trabajo de GitHub Actions. No hay un servidor permanente.
 
@@ -184,4 +196,5 @@ El entorno «pruebas» es temporal: existe mientras corre el trabajo de GitHub A
 
 - Gamma, E., Helm, R., Johnson, R., y Vlissides, J. (1994). *Design patterns: Elements of reusable object-oriented software*. Addison-Wesley.
 - Fowler, M. (2002). *Patterns of enterprise application architecture*. Addison-Wesley.
+- H2 Group. (2026). *H2 Database Engine* (versión 2.5.252) [Software]. https://h2database.com
 - Oracle. (2021). *Java Platform, Standard Edition 17 API specification*. https://docs.oracle.com/en/java/javase/17/docs/api/

@@ -5,14 +5,14 @@ subtitulo: SIGSOP-Lab · Sistema de gestión de solicitudes de soporte técnico 
 
 ## 1. Resumen
 
-SIGSOP-Lab es una aplicación web para registrar, asignar, atender, cerrar y reportar las fallas de los laboratorios de informática. La versión 1.0.1 está publicada, se instala con un paquete verificable y solo requiere Java 17.
+SIGSOP-Lab es una aplicación web para registrar, asignar, atender, cerrar y reportar las fallas de los laboratorios de informática. La versión 1.1.0 está publicada, guarda la información en una base de datos relacional, se instala con un paquete verificable y solo requiere Java 17.
 
 | Indicador | Resultado | Meta |
 |---|---|---|
 | Implementación funcional | 10 de 10 (100 %) | 100 % |
 | Cobertura de trazabilidad | 19 de 19 (100 %) | 100 % |
-| Ejecución de pruebas | 52 de 53 (98.1 %) | 95 % |
-| Aprobación de pruebas | 52 de 52 (100 %) | 95 % |
+| Ejecución de pruebas | 58 de 59 (98.3 %) | 95 % |
+| Aprobación de pruebas | 58 de 58 (100 %) | 95 % |
 | Verificación no funcional | 3 de 5 (60 %) | 80 % |
 | Defectos críticos pendientes | 0 | 0 |
 
@@ -32,14 +32,14 @@ El objetivo general es desarrollar y entregar una aplicación web que permita re
 |---|---|---|
 | Planeación | Problema, alcance, factibilidad, iteraciones y riesgos | `02_Vision_y_Planeacion` |
 | Requisitos | 10 funcionales, 5 no funcionales y 4 reglas de negocio | `03_Ingenieria_de_Requisitos` |
-| Diseño | Monolito en capas, 15 diagramas de software y diccionario de datos | `04_Diseno_de_Software` |
-| Construcción | 72 clases de Java, sin dependencias externas | `03_Software` |
+| Diseño | Monolito en capas, 23 diagramas de software, uno por cada caso de uso entre ellos, y diccionario de datos | `04_Diseno_de_Software` |
+| Construcción | 75 clases de Java y base de datos H2 embebida | `03_Software` |
 | Calidad interna | 4 patrones principales y una refactorización medida | `05_Patrones_y_Calidad_Interna` |
-| Pruebas | 47 automatizadas por cada cambio, más carga, responsividad y operación | `05_Pruebas_y_Calidad` |
-| Liberación | Pipeline, versiones 1.0.0 y 1.0.1, despliegue y rollback | `02_Gestion_CI_CD` |
+| Pruebas | 53 automatizadas por cada cambio, más carga, responsividad y operación | `05_Pruebas_y_Calidad` |
+| Liberación | Pipeline, versiones 1.0.0, 1.0.1 y 1.1.0, despliegue y rollback | `02_Gestion_CI_CD` |
 | Mantenimiento | Respaldo, limitaciones y evolución | `06_Mantenimiento` |
 
-Se trabajó por iteraciones con issues, ramas y pull requests. La construcción se hizo el 15 y 16 de diciembre de 2026 a partir del SRS v0.1 del 12 de noviembre. El 17 se publicó la 1.0.1, con las correcciones de una compañera.
+Se trabajó por iteraciones con issues, ramas y pull requests. La construcción se hizo el 15 y 16 de diciembre de 2026 a partir del SRS v0.1 del 12 de noviembre. El 17 se publicó la 1.0.1, con las correcciones de una compañera. El 18, después de una revisión del proyecto, se publicó la 1.1.0 con la base de datos y un diagrama por caso de uso.
 
 ## 4. Requisitos
 
@@ -51,7 +51,9 @@ Los requisitos se apoyan en los supuestos S-01 a S-10, que deben confirmarse con
 
 ![Arquitectura general](04_Diseno_de_Software/Arquitectura/arquitectura_general.png)
 
-El dominio no depende de otras capas. Los servicios ejecutan los casos de uso, la persistencia guarda archivos TSV y la capa web genera las páginas. Esta arquitectura es fácil de instalar y probar; a cambio, admite una sola instancia.
+El dominio no depende de otras capas. Los servicios ejecutan los casos de uso, la persistencia usa una base de datos relacional H2 por medio de JDBC y la capa web genera las páginas. Esta arquitectura es fácil de instalar y probar; a cambio, admite una sola instancia.
+
+La base comprueba las referencias y las reglas RN-02, RN-03 y RN-04, y guarda cada solicitud junto con su historial en una transacción. Hasta la 1.0.1 los datos estaban en archivos TSV; la 1.1.0 los copia sola en el primer inicio.
 
 El patrón State concentra las reglas del ciclo de vida. Antes estaban en seis `switch`; la refactorización redujo los puntos de decisión de `ServicioSolicitudes` de 55 a 42 y las 43 pruebas que había pasaron antes y después sin modificarse.
 
@@ -59,7 +61,7 @@ El patrón State concentra las reglas del ciclo de vida. Antes estaban en seis `
 
 {{aceptacion}}
 
-La prueba de carga con 50 usuarios simultáneos dio un percentil 95 de 862 ms en el equipo local y de 186 ms en GitHub Actions, con un límite de 3 s. Con la 1.0.1 fue de 232 ms en GitHub Actions.
+La prueba de carga con 50 usuarios simultáneos de la versión 1.1.0 dio un percentil 95 de 1842 ms en el equipo local y de 444 ms en GitHub Actions, con un límite de 3 s. El mismo día y en el mismo equipo local, la 1.0.1 dio 1241 ms: la base de datos responde más lento que los datos en memoria, pero sigue dentro del límite.
 
 Se encontraron siete defectos y todos están corregidos. El más importante, DEF-05, era una redirección abierta que se detectó en la revisión del código. Se reprodujo con una prueba y el pipeline impidió liberar la versión candidata que lo contenía. DEF-06 lo encontró una compañera: una solicitud vencida podía no marcarse si pasaba de un día a otro.
 
@@ -71,6 +73,8 @@ Se encontraron siete defectos y todos están corregidos. El más importante, DEF
 | Versión 1.0.0 publicada y desplegada en «pruebas» | [Ejecución 49827124020](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49827124020) |
 | Rollback de 1.0.0 a 0.9.0 | [Ejecución 49827672476](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49827672476) |
 | Versión 1.0.1 publicada y desplegada en «pruebas» | [Ejecución 50124158939](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50124158939) |
+| Versión 1.1.0 publicada y desplegada en «pruebas» | [Ejecución 50357328439](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50357328439) |
+| Rollback de 1.1.0 a 1.0.1, de base de datos a archivos TSV | [Ejecución 50358144081](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50358144081) |
 | Rollback de 1.0.1 a 1.0.0 | [Ejecución 50124722529](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50124722529) |
 
 El entorno «pruebas» es temporal. No hay un servidor permanente.
@@ -83,7 +87,7 @@ El regreso automático a la versión anterior y el respaldo con restauración se
 
 ## 9. Colaboración
 
-El repositorio acepta aportaciones externas mediante pull request. Hay cinco tareas abiertas y un espacio para que cada compañero documente la suya. evelincabrera139-bit reportó DEF-06 y aportó dos pull requests con sus pruebas; los dos están integrados en la 1.0.1. El autor hizo cuatro aportaciones: una corrección y un reporte de defecto en Berserker, y dos correcciones en The Bear.
+El repositorio acepta aportaciones externas mediante pull request. Hay cuatro tareas abiertas y un espacio para que cada compañero documente la suya. evelincabrera139-bit reportó DEF-06 y aportó dos pull requests con sus pruebas; los dos están integrados en la 1.0.1. El autor hizo cuatro aportaciones: una corrección y un reporte de defecto en Berserker, y dos correcciones en The Bear.
 
 ## 10. Conclusiones individuales
 
@@ -117,7 +121,7 @@ Se usó Claude Code (Anthropic) como apoyo para programar, escribir pruebas, rev
 
 | Uso | Cómo se verificó |
 |---|---|
-| Código y pruebas | Compilación sin avisos, 47 pruebas, CodeQL y ejecución en GitHub Actions |
+| Código y pruebas | Compilación sin avisos, 53 pruebas, CodeQL y ejecución en GitHub Actions |
 | Revisión del código | Los hallazgos se reprodujeron antes de corregirlos |
 | Documentos | Los datos se tomaron de ejecuciones, archivos y commits del repositorio |
 | Entrevista, revisión por papeles y ensayo de usabilidad | Son simulados y así se indica; se tratan como supuestos |
@@ -133,6 +137,7 @@ No hubo entrevistas con clientes reales, y no se reportan como realizadas. El au
 - Fowler, M. (2002). *Patterns of enterprise application architecture*. Addison-Wesley.
 - Fowler, M. (2018). *Refactoring: Improving the design of existing code* (2.ª ed.). Addison-Wesley.
 - Gamma, E., Helm, R., Johnson, R., y Vlissides, J. (1994). *Design patterns: Elements of reusable object-oriented software*. Addison-Wesley.
+- H2 Group. (2026). *H2 Database Engine* (versión 2.5.252) [Software]. https://h2database.com
 - Humble, J., y Farley, D. (2010). *Continuous delivery: Reliable software releases through build, test, and deployment automation*. Addison-Wesley.
 - International Organization for Standardization. (2018). *Systems and software engineering: Life cycle processes: Requirements engineering* (ISO/IEC/IEEE 29148:2018).
 - Oracle. (2021). *Java Platform, Standard Edition 17 API specification*. https://docs.oracle.com/en/java/javase/17/docs/api/

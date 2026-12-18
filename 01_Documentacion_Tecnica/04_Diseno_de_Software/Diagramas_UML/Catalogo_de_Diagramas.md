@@ -13,6 +13,21 @@ Cada diagrama indica qué muestra, para qué sirve y con qué requisitos y compo
 
 **Descripción.** Actores y funciones del sistema. **Propósito.** Acordar qué puede hacer cada rol. **Relación.** RF-01 a RF-10; controladores de `sigsop.web`.
 
+### Un diagrama por caso de uso
+
+Muestran los pasos que cada caso siempre incluye, sus flujos alternos y los actores. Aparecen junto a su especificación en `Casos_de_Uso.pdf`, sección 3.
+
+| Caso | Diagrama | Requisitos |
+|---|---|---|
+| CU-01 | [Registrar solicitud](casos_de_uso/cu-01_registrar_solicitud.png) | RF-01, RF-02, RN-01 |
+| CU-02 | [Consultar estado e historial](casos_de_uso/cu-02_consultar_estado.png) | RF-06 |
+| CU-03 | [Asignar o reasignar solicitud](casos_de_uso/cu-03_asignar_solicitud.png) | RF-03, RN-02, RN-03 |
+| CU-04 | [Actualizar seguimiento](casos_de_uso/cu-04_actualizar_seguimiento.png) | RF-04 |
+| CU-05 | [Cerrar solicitud](casos_de_uso/cu-05_cerrar_solicitud.png) | RF-07, RN-04 |
+| CU-06 | [Notificar cambios](casos_de_uso/cu-06_notificar_cambios.png) | RF-05 |
+| CU-07 | [Generar reportes](casos_de_uso/cu-07_generar_reportes.png) | RF-08, RN-03 |
+| CU-08 | [Gestionar usuarios y catálogos](casos_de_uso/cu-08_gestionar_usuarios_y_catalogos.png) | RF-09 |
+
 ## 3. Clases del dominio
 
 ![Clases del dominio](02_clases_dominio.png "apaisada")
@@ -87,8 +102,8 @@ Cada diagrama indica qué muestra, para qué sirve y con qué requisitos y compo
 
 ![Modelo lógico](../Modelos_de_Datos/modelo_logico.png)
 
-**Descripción.** Tablas relacionales con claves primarias y foráneas, sin tipos ni formato de archivo. **Propósito.** Servir de base para otro medio de almacenamiento, por ejemplo una base de datos relacional. **Relación.** RF-01 a RF-09; `sigsop.dominio`.
+**Descripción.** Tablas relacionales con claves primarias y foráneas, sin los tipos de un motor concreto. **Propósito.** Servir de base para el modelo físico en cualquier motor relacional. **Relación.** RF-01 a RF-09; `sigsop.dominio`.
 
 ![Modelo físico](../Modelos_de_Datos/modelo_fisico.png)
 
-**Descripción.** Las tablas TSV con sus columnas y claves. **Propósito.** Consultar, respaldar o migrar los datos. **Relación.** Archivos de `database/semilla` y de la carpeta de datos.
+**Descripción.** Las tablas de la base de datos con sus columnas, tipos y claves. **Propósito.** Consultar o migrar los datos. **Relación.** `03_Software/database/esquema.sql`; `sigsop.persistencia`.

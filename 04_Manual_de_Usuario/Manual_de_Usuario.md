@@ -1,6 +1,6 @@
 ---
 titulo: Manual de usuario
-subtitulo: SIGSOP-Lab 1.0.1
+subtitulo: SIGSOP-Lab 1.1.0
 ---
 
 ## 1. Para qué sirve
@@ -14,7 +14,7 @@ SIGSOP-Lab reúne los reportes de fallas de los laboratorios de informática. Co
 | Coordinador | Asignar, supervisar y generar reportes | Sección 6 |
 | Administrador | Mantener usuarios y catálogos | Sección 7 |
 
-Las capturas son de la versión 1.0.0 con datos ficticios; en la 1.0.1 las pantallas son iguales.
+Las capturas son de la versión 1.0.0 con datos ficticios; en la 1.1.0 las pantallas son iguales.
 
 ## 2. Requisitos y acceso
 

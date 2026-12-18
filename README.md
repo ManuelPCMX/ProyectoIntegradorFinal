@@ -13,7 +13,7 @@
 | Autor | José Manuel Carpio Peña |
 | Materia | Ingeniería de Software · Centro Universitario Hidalguense |
 | Docente | Erick Renato Vega Ceron |
-| Versión | [1.0.1](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/releases/tag/v1.0.1) |
+| Versión | [1.1.0](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/releases/tag/v1.1.0) |
 
 ## ¿Eres compañero y quieres aportar?
 
@@ -27,7 +27,7 @@ Hay tareas preparadas para ti: pruebas, accesibilidad, un buscador y revisión d
 
 Solo necesitas **Java 17 o superior**.
 
-1. Descarga `sigsop-lab-1.0.1.zip` de [Releases](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/releases/latest) y descomprímelo.
+1. Descarga `sigsop-lab-1.1.0.zip` de [Releases](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/releases/latest) y descomprímelo.
 2. Dentro de la carpeta, ejecuta:
    - Linux, macOS o Git Bash: `./scripts/ejecutar.sh`
    - Windows PowerShell: `powershell -ExecutionPolicy Bypass -File scripts\ejecutar.ps1`
@@ -47,7 +47,7 @@ Son cuentas ficticias de demostración. No las uses en una instalación real.
 ```bash
 git clone https://github.com/ManuelPCMX/ProyectoIntegradorFinal.git
 cd ProyectoIntegradorFinal/03_Software
-./scripts/probar.sh      # compila y corre las 47 pruebas (JDK 17 y Bash)
+./scripts/probar.sh      # compila y corre las 53 pruebas (JDK 17 y Bash)
 ./scripts/ejecutar.sh
 ```
 
@@ -103,11 +103,12 @@ Configuración, respaldos y operación: [03_Software/README.md](03_Software/READ
 
 | Entregable | Contenido |
 |---|---|
-| [Software](03_Software/) | Código, pruebas, configuración, datos semilla y scripts |
+| [Software](03_Software/) | Código, pruebas, configuración y scripts |
+| [Base de datos](03_Software/database/README.md) | Esquema SQL, cuentas de demostración, consultas y migración |
 | [Manual de usuario](04_Manual_de_Usuario/Manual_de_Usuario.pdf) | Uso por rol, con capturas |
 | [Registro de calidad](05_Pruebas_y_Calidad/Registro_de_Calidad.xlsx) | 11 hojas con trazabilidad, pruebas, defectos e indicadores |
 | [Evidencias de pruebas](05_Pruebas_y_Calidad/Evidencias/) | Resultados de CI, carga y pantallas |
-| [Video demostrativo](06_Video_Demostrativo/Demostracion.mp4) | Recorrido de 3 minutos por la versión 1.0.1 |
+| [Video demostrativo](06_Video_Demostrativo/Demostracion.mp4) | Recorrido de 3 minutos por la versión 1.0.1; en la 1.1.0 las pantallas son iguales |
 | [Colaboración técnica](07_Colaboracion_Tecnica/) | [Informe](07_Colaboracion_Tecnica/Informe_de_Colaboracion.pdf) y espacio para compañeros |
 
 Los PDF y los libros de Excel se generan con las [herramientas](herramientas/) a partir de los `.md`, los diagramas y los resultados de las pruebas.

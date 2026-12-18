@@ -52,7 +52,7 @@ Los requisitos se basan en los supuestos S-01 a S-10. Su origen y su situación 
 
 ### Cómo leer el estado
 
-**Implementado** significa que la función está en la versión 1.0.1. **Verificado** exige además una prueba aprobada que cubra todo el criterio. **Parcial** y **No verificado** indican lo que falta.
+**Implementado** significa que la función está en la versión 1.1.0. **Verificado** exige además una prueba aprobada que cubra todo el criterio. **Parcial** y **No verificado** indican lo que falta.
 
 ## 3. Requisitos funcionales
 
@@ -72,7 +72,8 @@ Los requisitos se basan en los supuestos S-01 a S-10. Su origen y su situación 
 |---|---|
 | Usuario | Páginas HTML en español, utilizables con teclado y desde 360 px de ancho |
 | HTTP | Puerto configurable, 8080 por omisión; `/salud` informa estado y versión |
-| Archivos | Tablas TSV en UTF-8 y buzón de salida de correos en texto |
+| Base de datos | JDBC con SQL común, sobre H2 embebida |
+| Archivos | Buzón de salida de correos en texto; importación y exportación TSV de las versiones 1.0.x |
 | Exportación | CSV con las filas del reporte filtrado |
 
 ## 7. Trazabilidad

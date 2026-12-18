@@ -1,0 +1,12 @@
+CP-41 · Prueba de carga RNF-01: 50 usuarios concurrentes, 10 ciclos cada uno
+Entorno: Java 17.0.12+8-LTS-286, Windows 11, 4 procesadores
+
+operación             total  errores   p50 (ms)   p95 (ms)   máx (ms)
+inicio de sesión         50        0     9198.8    16281.3    17348.9
+registro                500        0      700.1     1447.4     1709.5
+lista                   500        0      102.0      215.6      436.4
+detalle                 500        0       98.6      209.5      298.3
+registro+consulta      1500        0      131.7     1240.7     1709.5
+
+Duración: 10.8 s · 139 operaciones/s
+Criterio: p95 de registro y consulta <= 3000 ms y 0 errores -> p95 = 1241 ms, errores = 0 -> CUMPLE

@@ -1,0 +1,114 @@
+Ensayo local de migración y rollback entre la 1.0.1 y la 1.1.0 · 18/12/2026 · Windows 11, Java 17
+Se usaron los paquetes publicados en GitHub y los scripts de 03_Software. En cada paso se registró una solicitud por HTTP.
+Pasos: 1) instalar 1.0.1  2) actualizar a 1.1.0  3) volver a 1.0.1  4) actualizar a 1.1.0  5) respaldar y restaurar
+Las rutas locales se sustituyeron por <pruebas>. El ERROR del paso 4 es esperado: se intentó abrir la base mientras estaba en uso.
+
+##### 1
+== Despliegue de SIGSOP-Lab 1.0.1 ==
+sigsop-lab-1.0.1.zip: OK
+Destino: <pruebas>/ensayo/destino · versión en servicio: ninguna
+Versión 1.0.1 instalada en versiones/1.0.1
+Se creó <pruebas>/ensayo/destino/compartido/config/sigsop.properties a partir del ejemplo de la versión 1.0.1.
+Versión 1.0.1 iniciada (PID 2024) en http://127.0.0.1:18090
+Salud OK · versión 1.0.1 · {"estado":"OK","version":"1.0.1","inicio":"2026-12-18T12:15:19.809236800","ahora":"2026-12-18T12:15:20.371328700"}
+Historial: DESPLIEGUE 1.0.1 (desde -) → EXITOSO
+Despliegue exitoso: SIGSOP-Lab 1.0.1 en http://127.0.0.1:18090
+registro en-1.0.1: 303 http://127.0.0.1:18090/solicitudes/SOL-2026-0006
+SOL-2026-0001 SOL-2026-0004 SOL-2026-0006 
+##### 2
+== Despliegue de SIGSOP-Lab 1.1.0 ==
+sigsop-lab-1.1.0.zip: OK
+Destino: <pruebas>/ensayo/destino · versión en servicio: 1.0.1
+Versión 1.1.0 instalada en versiones/1.1.0
+Deteniendo la instancia en ejecución (PID 2024)...
+Respaldando los datos antes del cambio...
+Respaldo verificado: archivos TSV (1.0.x) · 2896 bytes
+<pruebas>/ensayo/destino/compartido/respaldos/sigsop-datos-20261218-121528.tar.gz
+Versión 1.1.0 iniciada (PID 2106) en http://127.0.0.1:18090
+Salud OK · versión 1.1.0 · {"estado":"OK","version":"1.1.0","inicio":"2026-12-18T12:15:32.082423200","ahora":"2026-12-18T12:15:32.326548700"}
+== Prueba de humo de SIGSOP-Lab en http://127.0.0.1:18090 ==
+  [OK]    /salud responde con estado OK
+  [OK]    La página de inicio de sesión carga con token CSRF
+  [OK]    Recursos estáticos disponibles
+  [OK]    Inicio de sesión de coordinacion
+  [OK]    Panel principal con sesión activa
+  [OK]    Lista de solicitudes
+  [OK]    Reportes
+  [OK]    Cierre de sesión
+Prueba de humo: EXITOSA
+Historial: DESPLIEGUE 1.1.0 (desde 1.0.1) → EXITOSO
+Despliegue exitoso: SIGSOP-Lab 1.1.0 en http://127.0.0.1:18090
+registro en-1.1.0: 303 http://127.0.0.1:18090/solicitudes/SOL-2026-0007
+SOL-2026-0001 SOL-2026-0004 SOL-2026-0006 SOL-2026-0007 
+correos-salientes.txt
+equipos.tsv
+historial.tsv
+laboratorios.tsv
+notificaciones.tsv
+sigsop.mv.db
+solicitudes.tsv
+tipos_falla.tsv
+usuarios.tsv
+vinculaciones.tsv
+##### 3
+== Rollback de SIGSOP-Lab: 1.1.0 → 1.0.1 ==
+Deteniendo la instancia en ejecución (PID 2106)...
+Respaldando los datos antes del cambio...
+Respaldo verificado: base de datos · 21176 bytes
+<pruebas>/ensayo/destino/compartido/respaldos/sigsop-datos-20261218-121541.tar.gz
+Copiando la base de datos a archivos TSV para la versión 1.0.1...
+Se exportaron 62 filas a archivos TSV en datos.
+La base de datos se conserva en compartido/respaldos/sigsop-20261218-121543.mv.db
+Versión 1.0.1 iniciada (PID 2210) en http://127.0.0.1:18090
+Salud OK · versión 1.0.1 · {"estado":"OK","version":"1.0.1","inicio":"2026-12-18T12:15:45.148826800","ahora":"2026-12-18T12:15:45.509820500"}
+Historial: REVERSION 1.0.1 (desde 1.1.0) → EXITOSO
+Rollback exitoso: SIGSOP-Lab 1.0.1 en http://127.0.0.1:18090
+registro tras-rollback: 303 http://127.0.0.1:18090/solicitudes/SOL-2026-0008
+SOL-2026-0001 SOL-2026-0004 SOL-2026-0006 SOL-2026-0007 SOL-2026-0008 
+correos-salientes.txt
+equipos.tsv
+historial.tsv
+laboratorios.tsv
+notificaciones.tsv
+solicitudes.tsv
+tipos_falla.tsv
+usuarios.tsv
+vinculaciones.tsv
+##### 4
+== Despliegue de SIGSOP-Lab 1.1.0 ==
+sigsop-lab-1.1.0.zip: OK
+Destino: <pruebas>/ensayo/destino · versión en servicio: 1.0.1
+La versión 1.1.0 ya estaba instalada; se reutiliza.
+Deteniendo la instancia en ejecución (PID 2210)...
+Respaldando los datos antes del cambio...
+Respaldo verificado: archivos TSV (1.0.x) · 3038 bytes
+<pruebas>/ensayo/destino/compartido/respaldos/sigsop-datos-20261218-121552.tar.gz
+Versión 1.1.0 iniciada (PID 2289) en http://127.0.0.1:18090
+Salud OK · versión 1.1.0 · {"estado":"OK","version":"1.1.0","inicio":"2026-12-18T12:15:55.016975200","ahora":"2026-12-18T12:15:55.110785700"}
+Historial: DESPLIEGUE 1.1.0 (desde 1.0.1) → EXITOSO
+Despliegue exitoso: SIGSOP-Lab 1.1.0 en http://127.0.0.1:18090
+registro de-nuevo-1.1.0: 303 http://127.0.0.1:18090/solicitudes/SOL-2026-0009
+SOL-2026-0001 SOL-2026-0004 SOL-2026-0006 SOL-2026-0007 SOL-2026-0008 SOL-2026-0009 
+SIGSOP-Lab está en ejecución en http://127.0.0.1:18090: deténgalo antes de respaldar (o use --forzar).
+respaldar en uso -> 1
+ERROR: No se pudo abrir la base de datos. Compruebe que SIGSOP-Lab no esté ya en ejecución con los mismos datos y que bd.url, bd.usuario y bd.contrasena sean correctos. Detalle: La base de datos puede que ya esté siendo utilizada: "<pruebas>/ensayo/destino/compartido/datos/sigsop.mv.db". Soluciones Posibles: cierre todas las otras conexiones; use el modo server
+Deteniendo la instancia en ejecución (PID 2289)...
+SIGSOP-Lab detenido (destino <pruebas>/ensayo/destino).
+Respaldo verificado: base de datos · 21602 bytes
+<pruebas>/ensayo/r/sigsop-datos-20261218-121601.tar.gz
+fecha	accion	version	desde	resultado
+2026-12-18 12:15:21	DESPLIEGUE	1.0.1	-	EXITOSO
+2026-12-18 12:15:35	DESPLIEGUE	1.1.0	1.0.1	EXITOSO
+2026-12-18 12:15:45	REVERSION	1.0.1	1.1.0	EXITOSO
+2026-12-18 12:15:55	DESPLIEGUE	1.1.0	1.0.1	EXITOSO
+SHA256SUMS.txt
+sigsop-20261218-121543.mv.db
+sigsop-datos-20261218-121528.tar.gz
+sigsop-datos-20261218-121541.tar.gz
+sigsop-datos-20261218-121552.tar.gz
+##### 5 restaurar el respaldo de la base y uno de TSV
+sigsop-datos-20261218-121601.tar.gz: OK
+Restaurado sigsop-datos-20261218-121601.tar.gz en <pruebas>/ensayo/rest.
+correos-salientes.txt equipos.tsv historial.tsv laboratorios.tsv notificaciones.tsv sigsop.mv.db solicitudes.tsv tipos_falla.tsv usuarios.tsv vinculaciones.tsv sigsop-datos-20261218-121528.tar.gz: OK
+Restaurado sigsop-datos-20261218-121528.tar.gz en <pruebas>/ensayo/rest2.
+La base restaurada es idéntica a la respaldada.
