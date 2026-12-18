@@ -99,7 +99,7 @@ Las fechas son las que registra el repositorio. La construcción se concentró e
 | 4 · Liberación y operación | Versión 1.0.0, rollback y documentos | 16/12/2026 | PR #34 y versión 1.0.0 |
 | Mantenimiento | Aportaciones recibidas y correcciones | 17/12/2026 | PR #51, #52 y #55, y versión 1.0.1 |
 
-Siguen abiertos el video demostrativo y las tareas reservadas para quienes quieran aportar a este proyecto.
+Siguen abiertas las tareas reservadas para quienes quieran aportar a este proyecto.
 
 ### Tablero
 

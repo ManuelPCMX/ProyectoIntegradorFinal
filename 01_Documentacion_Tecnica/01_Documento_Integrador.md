@@ -16,7 +16,7 @@ SIGSOP-Lab es una aplicación web para registrar, asignar, atender, cerrar y rep
 | Verificación no funcional | 3 de 5 (60 %) | 80 % |
 | Defectos críticos pendientes | 0 | 0 |
 
-**Lo que falta.** La verificación no funcional no alcanza la meta: no hay un mes de operación para medir la disponibilidad y la compatibilidad solo se comprobó en la versión actual de cada navegador, no en la anterior. También está pendiente el video demostrativo.
+**Lo que falta.** La verificación no funcional no alcanza la meta: no hay un mes de operación para medir la disponibilidad y la compatibilidad solo se comprobó en la versión actual de cada navegador, no en la anterior.
 
 ## 2. Problema y propuesta
 
