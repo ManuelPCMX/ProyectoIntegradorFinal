@@ -5,7 +5,7 @@ indice: secciones
 
 ## 1. Situación
 
-Al 17/12/2026 están publicadas las cuatro aportaciones, dos en cada proyecto, desde la cuenta del autor. Las cuatro esperan la revisión de los compañeros.
+Al 17/12/2026 están publicadas las cuatro aportaciones, dos en cada proyecto, desde la cuenta del autor. En el proyecto B la compañera integró las dos el mismo día. Las dos del proyecto A esperan la revisión del compañero.
 
 Las aportaciones se prepararon con apoyo de Claude Code, y así lo indica cada una. En el proyecto A, el autor reprodujo los errores y comprobó las soluciones. En el proyecto B, las comprobaciones las ejecutó Claude Code en el equipo del autor. El autor autorizó la publicación de todas.
 
@@ -72,7 +72,7 @@ Cuentan una corrección con su prueba, la revisión de un pull request con halla
 | Problema identificado | En Windows el proyecto no compila si la ruta de la carpeta tiene espacios, y en Git Bash no compila en ninguna carpeta |
 | Contribución realizada | Pull request que corrige `compilar.bat`, `compilar.sh` y `comun.sh` |
 | Justificación técnica | `javac` separa por espacios las rutas sin comillas de un archivo de argumentos, y Java no entiende rutas como `/c/Users`. Ahora las listas usan rutas relativas y Git Bash convierte la raíz a `C:/` |
-| Resultado obtenido | Antes no compilaba; con el cambio compila y pasan las 53 pruebas del proyecto. No se probó en Linux ni macOS. En espera de revisión |
+| Resultado obtenido | Antes no compilaba; con el cambio compila y pasan las 53 pruebas del proyecto. No se probó en Linux ni macOS. La compañera lo integró el 17/12/2026 |
 | Enlace directo (issue, PR o commit) | [Pull request #9](https://github.com/evelincabrera139-bit/proyecto_integrador_final/pull/9) |
 
 ![Pull request 9 en el proyecto The Bear](Evidencias/proyecto-B-aportacion-1.png)
@@ -84,7 +84,7 @@ Cuentan una corrección con su prueba, la revisión de un pull request con halla
 | Problema identificado | El pipeline falla en «Calidad y seguridad», así que nunca llega a empaquetar ni a liberar |
 | Contribución realizada | Pull request que documenta los parámetros de 10 constructores compactos, sin cambiar código |
 | Justificación técnica | El Javadoc de Java 17, que usa el pipeline, da 59 avisos que las versiones nuevas no muestran. Cambiar la versión en el pipeline dejaría el error a quien use Java 17, la mínima del proyecto |
-| Resultado obtenido | Con Java 17, el control de calidad pasa de 59 avisos y un control fallido a 6 de 6. En espera de revisión; el pipeline aún no se ejecuta con el cambio |
+| Resultado obtenido | Con Java 17, el control de calidad pasa de 59 avisos y un control fallido a 6 de 6. La compañera lo integró el 17/12/2026. En su repositorio, «Calidad y seguridad» fallaba y el empaquetado no se ejecutaba ([ejecución 50123168406](https://github.com/evelincabrera139-bit/proyecto_integrador_final/actions/runs/50123168406)); con el cambio integrado ambos pasan ([ejecución 50124498757](https://github.com/evelincabrera139-bit/proyecto_integrador_final/actions/runs/50124498757)) |
 | Enlace directo (issue, PR o commit) | [Pull request #10](https://github.com/evelincabrera139-bit/proyecto_integrador_final/pull/10) |
 
 ![Pull request 10 en el proyecto The Bear](Evidencias/proyecto-B-aportacion-2.png)
