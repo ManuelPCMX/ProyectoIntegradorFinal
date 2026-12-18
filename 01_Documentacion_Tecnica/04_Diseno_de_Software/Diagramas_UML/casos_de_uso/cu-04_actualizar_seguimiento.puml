@@ -1,0 +1,25 @@
+@startuml cu-04_actualizar_seguimiento
+!include ../../estilo.iuml
+title CU-04 · Actualizar seguimiento
+left to right direction
+actor "Técnico asignado" as T
+rectangle "SIGSOP-Lab" {
+  usecase "**CU-04**\nActualizar\nseguimiento" as CU #D6E8F2
+  usecase "Comprobar que es\nel técnico asignado" as RES
+  usecase "Cambiar a\n«En atención»" as EST
+  usecase "Guardar autor, fecha\ny comentario" as HIS
+  usecase "Poner «En espera»\ny reanudar" as ESP #FFF8E1
+  usecase "Agregar un comentario" as COM #FFF8E1
+  usecase "Informar\n«Acceso denegado»" as DEN #FFF8E1
+}
+T --> CU
+CU ..> RES : <<include>>
+CU ..> EST : <<include>>
+CU ..> HIS : <<include>>
+EST <.. ESP : <<extend>>\n[A1: falta algo para seguir]
+CU <.. COM : <<extend>>\n[A2: sin cambio de estado]
+RES <.. DEN : <<extend>>\n[A3: es de otro técnico]
+legend bottom
+  RF-04. La solicitud está asignada y abierta.
+endlegend
+@enduml

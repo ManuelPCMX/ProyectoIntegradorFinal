@@ -1,0 +1,29 @@
+@startuml cu-06_notificar_cambios
+!include ../../estilo.iuml
+title CU-06 · Notificar cambios
+left to right direction
+actor "Solicitante y\nusuarios vinculados" as S
+actor "Buzón de salida\n(correo)" as B
+rectangle "SIGSOP-Lab" {
+  usecase "**CU-06**\nNotificar cambios" as CU #D6E8F2
+  usecase "CU-01 Registrar" as O1
+  usecase "CU-03 Asignar" as O2
+  usecase "CU-05 Cerrar" as O3
+  usecase "Reunir destinatarios" as DES
+  usecase "Crear aviso en\nla aplicación" as AVI
+  usecase "Agregar mensaje\nal buzón" as COR
+  usecase "Registrar el problema\nsin revertir la operación" as REG #FFF8E1
+}
+AVI --> S
+COR --> B
+O1 ..> CU : <<include>>
+O2 ..> CU : <<include>>
+O3 ..> CU : <<include>>
+CU ..> DES : <<include>>
+CU ..> AVI : <<include>>
+CU ..> COR : <<include>>
+COR <.. REG : <<extend>>\n[A1: no se puede escribir]
+legend bottom
+  RF-05. No lo inicia una persona: lo incluyen CU-01, CU-03 y CU-05.
+endlegend
+@enduml

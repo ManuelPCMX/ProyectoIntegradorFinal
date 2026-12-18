@@ -3,6 +3,20 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). La numeración sigue [Versionado Semántico](https://semver.org/lang/es/).
 Cada versión enlaza sus issues y pull requests en GitHub.
 
+## [1.1.0] · 2026-12-18
+### Cambiado
+- CC-05 (#63): la información se guarda en una base de datos relacional H2 incluida en la aplicación, en lugar de archivos TSV.
+- La solicitud y su historial se guardan en una sola transacción.
+- La búsqueda de duplicados y el contador de avisos consultan la base con índices en vez de leer todo.
+- `respaldar` exige detener la aplicación, como ya lo hacía `restaurar`.
+### Agregado
+- Copia automática de los datos TSV de las versiones 1.0.x en el primer inicio, y exportación a TSV para volver a ellas.
+- Claves `bd.url`, `bd.usuario` y `bd.contrasena`.
+- Pruebas CP-64 a CP-69. CP-26 a CP-28 ahora comprueban la base de datos.
+- CC-06 (#64): un diagrama por cada caso de uso, CU-01 a CU-08.
+### Corregido
+- MEJ-01 (#30): un dato dañado o un error interno responde 500 con código de incidente, no 400.
+
 ## [1.0.1] · 2026-12-17
 ### Corregido
 - DEF-06 (#50): los minutos hábiles perdían segundos al cruzar de día y una solicitud vencida podía no marcarse (PR #52).

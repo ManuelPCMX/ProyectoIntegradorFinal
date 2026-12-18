@@ -1,9 +1,13 @@
 package sigsop.config;
 
+import java.nio.file.Files;
 import java.time.Clock;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import sigsop.notificaciones.NotificadorEnAplicacion;
 import sigsop.notificaciones.NotificadorPorCorreo;
 import sigsop.notificaciones.PublicadorDeEventos;
+import sigsop.persistencia.ErrorDePersistencia;
 import sigsop.persistencia.FabricaDeRepositorios;
 import sigsop.servicios.CifradorDeContrasenas;
 import sigsop.servicios.ServicioAutenticacion;
@@ -18,6 +22,8 @@ import sigsop.servicios.ServicioUsuarios;
  * servicios y los oyentes de notificación, y los conecta por constructor.
  */
 public final class Contenedor implements AutoCloseable {
+
+    private static final Logger REGISTRO = Logger.getLogger(Contenedor.class.getName());
 
     private final Configuracion configuracion;
     private final FabricaDeRepositorios repositorios;
@@ -70,6 +76,24 @@ public final class Contenedor implements AutoCloseable {
     public ServicioSolicitudes solicitudes() { return solicitudes; }
     /** @return servicio de reportes */
     public ServicioReportes reportes() { return reportes; }
+
+    /**
+     * Comprueba el almacenamiento para el punto de salud.
+     *
+     * @return {@code true} si se puede escribir en el directorio de datos y la base responde
+     */
+    public boolean almacenamientoDisponible() {
+        if ("memoria".equalsIgnoreCase(configuracion.texto("persistencia.tipo"))) {
+            return true;
+        }
+        try {
+            repositorios.usuarios().buscarPorId(0);
+            return Files.isWritable(configuracion.directorioDeDatos());
+        } catch (ErrorDePersistencia e) {
+            REGISTRO.log(Level.SEVERE, "La base de datos no responde", e);
+            return false;
+        }
+    }
 
     /** Cierra la base de datos. */
     @Override

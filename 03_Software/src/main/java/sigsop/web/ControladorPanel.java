@@ -4,14 +4,11 @@ import static sigsop.web.Html.e;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.file.Files;
 import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import sigsop.config.Contenedor;
 import sigsop.config.InformacionDeVersion;
 import sigsop.dominio.EstadoSolicitud;
@@ -20,12 +17,10 @@ import sigsop.dominio.Notificacion;
 import sigsop.dominio.Prioridad;
 import sigsop.dominio.Solicitud;
 import sigsop.dominio.Usuario;
-import sigsop.persistencia.ErrorDePersistencia;
 
 /** Página de inicio por rol, notificaciones, punto de salud y recursos estáticos. */
 public final class ControladorPanel {
 
-    private static final Logger REGISTRO = Logger.getLogger(ControladorPanel.class.getName());
     private static final Map<String, String> TIPOS = Map.of("css", "text/css; charset=utf-8",
             "js", "text/javascript; charset=utf-8", "svg", "image/svg+xml", "ico", "image/x-icon");
 
@@ -157,21 +152,10 @@ public final class ControladorPanel {
      * @return 200 si la base de datos responde y su directorio es escribible, 503 si no
      */
     public Respuesta salud(Peticion p) {
-        boolean datosOk = "memoria".equalsIgnoreCase(c.configuracion().texto("persistencia.tipo"))
-                || Files.isWritable(c.configuracion().directorioDeDatos()) && baseDeDatosResponde();
+        boolean datosOk = c.almacenamientoDisponible();
         String json = "{\"estado\":\"" + (datosOk ? "OK" : "DEGRADADO") + "\",\"version\":\"" + InformacionDeVersion.version()
                 + "\",\"inicio\":\"" + inicio + "\",\"ahora\":\"" + LocalDateTime.now(reloj) + "\"}";
         return Respuesta.contenido(datosOk ? 200 : 503, "application/json; charset=utf-8", ServidorWeb.utf8(json));
-    }
-
-    private boolean baseDeDatosResponde() {
-        try {
-            c.repositorios().usuarios().buscarPorId(0);
-            return true;
-        } catch (ErrorDePersistencia e) {
-            REGISTRO.log(Level.SEVERE, "La base de datos no responde", e);
-            return false;
-        }
     }
 
     /**

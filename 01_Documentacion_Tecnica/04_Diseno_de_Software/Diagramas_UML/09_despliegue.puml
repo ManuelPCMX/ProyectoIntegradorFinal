@@ -6,11 +6,11 @@ node "Equipo del usuario\n(PC o celular)" as PC {
 }
 node "Servidor local del laboratorio\n(Windows o Linux)" as SRV {
   node "JVM 17 o superior" as JVM {
-    artifact "sigsop-lab-1.0.0.jar" as JAR
+    artifact "sigsop-lab-1.1.0.jar\n(incluye el motor H2)" as JAR
   }
   folder "compartido/" as C {
     artifact "config/sigsop.properties" as CFG
-    database "datos/*.tsv" as TSV
+    database "datos/sigsop.mv.db" as BD
     artifact "respaldos/*.tar.gz" as RES
   }
   folder "versiones/<v>/" as V
@@ -23,7 +23,7 @@ cloud "GitHub" as GH {
 PC --> PX : HTTPS
 PX --> JVM : HTTP 8080
 JAR --> CFG
-JAR --> TSV
+JAR --> BD : JDBC
 GA --> REL : publica y despliega
 REL --> V : desplegar.sh
 @enduml

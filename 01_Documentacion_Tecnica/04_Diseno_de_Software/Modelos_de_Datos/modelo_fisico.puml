@@ -1,77 +1,77 @@
 @startuml modelo_fisico
 !include ../estilo.iuml
-title Modelo físico: tablas TSV
+title Modelo físico: tablas de la base de datos (esquema.sql)
 hide circle
 hide methods
-entity "usuarios.tsv" as u {
-  * id : entero <<PK>>
-  * usuario : texto <<único>>
-  * nombre : texto
-  * correo : texto
-  * rol : Rol
-  * hash_contrasena : texto
-  * activo : 0/1
-  * intentos_fallidos : entero
-  bloqueado_hasta : fecha-hora
+entity "usuarios" as u {
+  * id : BIGINT <<PK>>
+  {field} * usuario : VARCHAR(30) <<único>>
+  {field} * nombre : VARCHAR(80)
+  {field} * correo : VARCHAR(320)
+  {field} * rol : VARCHAR(20)
+  {field} * hash_contrasena : VARCHAR(255)
+  * activo : BOOLEAN
+  * intentos_fallidos : INTEGER
+  bloqueado_hasta : TIMESTAMP
 }
-entity "laboratorios.tsv" as l {
-  * id : entero <<PK>>
-  * nombre : texto
-  ubicacion : texto
-  * activo : 0/1
+entity "laboratorios" as l {
+  * id : BIGINT <<PK>>
+  {field} * nombre : VARCHAR(60)
+  ubicacion : VARCHAR
+  * activo : BOOLEAN
 }
-entity "equipos.tsv" as e {
-  * id : entero <<PK>>
-  * laboratorio_id : entero <<FK>>
-  * codigo : texto
-  descripcion : texto
-  * activo : 0/1
+entity "equipos" as e {
+  * id : BIGINT <<PK>>
+  * laboratorio_id : BIGINT <<FK>>
+  {field} * codigo : VARCHAR(60)
+  descripcion : VARCHAR
+  * activo : BOOLEAN
 }
-entity "tipos_falla.tsv" as t {
-  * id : entero <<PK>>
-  * nombre : texto
-  * activo : 0/1
+entity "tipos_falla" as t {
+  * id : BIGINT <<PK>>
+  {field} * nombre : VARCHAR(60)
+  * activo : BOOLEAN
 }
-entity "solicitudes.tsv" as s {
-  * folio : SOL-AAAA-NNNN <<PK>>
-  * solicitante_id : entero <<FK>>
-  * laboratorio_id : entero <<FK>>
-  equipo_id : entero <<FK>>
-  * tipo_falla_id : entero <<FK>>
-  * descripcion : texto
-  * afecta_servicio : 0/1
-  prioridad : Prioridad
-  * estado : EstadoSolicitud
-  tecnico_id : entero <<FK>>
-  * fecha_registro : fecha-hora
-  fecha_asignacion : fecha-hora
-  fecha_cierre : fecha-hora
-  solucion : texto
-  cerrada_por_id : entero <<FK>>
+entity "solicitudes" as s {
+  {field} * folio : VARCHAR(20) <<PK>>
+  * solicitante_id : BIGINT <<FK>>
+  * laboratorio_id : BIGINT <<FK>>
+  equipo_id : BIGINT <<FK>>
+  * tipo_falla_id : BIGINT <<FK>>
+  {field} * descripcion : VARCHAR(1000)
+  * afecta_servicio : BOOLEAN
+  {field} prioridad : VARCHAR(10)
+  {field} * estado : VARCHAR(15)
+  tecnico_id : BIGINT <<FK>>
+  * fecha_registro : TIMESTAMP
+  fecha_asignacion : TIMESTAMP
+  fecha_cierre : TIMESTAMP
+  solucion : VARCHAR
+  cerrada_por_id : BIGINT <<FK>>
 }
-entity "historial.tsv" as h {
-  * id : entero <<PK>>
-  * folio : texto <<FK>>
-  * fecha : fecha-hora
-  * autor_id : entero <<FK>>
-  * tipo : TipoEvento
-  estado_anterior : EstadoSolicitud
-  estado_nuevo : EstadoSolicitud
-  detalle : texto
+entity "historial" as h {
+  * id : BIGINT <<PK>>
+  {field} * folio : VARCHAR(20) <<FK>>
+  * fecha : TIMESTAMP
+  * autor_id : BIGINT <<FK>>
+  {field} * tipo : VARCHAR(15)
+  {field} estado_anterior : VARCHAR(15)
+  {field} estado_nuevo : VARCHAR(15)
+  detalle : VARCHAR
 }
-entity "vinculaciones.tsv" as v {
-  * folio : texto <<PK, FK>>
-  * usuario_id : entero <<PK, FK>>
-  * fecha : fecha-hora
+entity "vinculaciones" as v {
+  {field} * folio : VARCHAR(20) <<PK, FK>>
+  * usuario_id : BIGINT <<PK, FK>>
+  * fecha : TIMESTAMP
 }
-entity "notificaciones.tsv" as n {
-  * id : entero <<PK>>
-  * usuario_id : entero <<FK>>
-  * folio : texto <<FK>>
-  * fecha : fecha-hora
-  * asunto : texto
-  * mensaje : texto
-  * leida : 0/1
+entity "notificaciones" as n {
+  * id : BIGINT <<PK>>
+  * usuario_id : BIGINT <<FK>>
+  {field} * folio : VARCHAR(20) <<FK>>
+  * fecha : TIMESTAMP
+  * asunto : VARCHAR
+  * mensaje : VARCHAR
+  * leida : BOOLEAN
 }
 u ||--o{ s
 l ||--o{ s

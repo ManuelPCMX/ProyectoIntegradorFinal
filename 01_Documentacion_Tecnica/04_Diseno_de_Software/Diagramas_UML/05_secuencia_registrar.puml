@@ -23,15 +23,17 @@ else autorizado
     S --> C : ErrorDeValidacion
     C --> U : 422 con campos marcados
   else datos válidos
-    S -> R : listar()
+    S -> R : abiertas(laboratorio, tipoFalla)
     R --> S : solicitudes
     alt hay duplicados sin confirmar
       S --> C : ResultadoRegistro(duplicados)
       C --> U : 200 ¿Es la misma falla?
     else sin duplicados o «es distinta»
       S -> R : siguienteFolio(año)
-      S -> R : guardar(solicitud)
-      S -> R : agregarEvento(REGISTRO)
+      group transacción
+        S -> R : guardar(solicitud)
+        S -> R : agregarEvento(REGISTRO)
+      end
       S -> P : publicar(REGISTRADA)
       P -> N : alOcurrir(evento)
       S --> C : ResultadoRegistro(solicitud)

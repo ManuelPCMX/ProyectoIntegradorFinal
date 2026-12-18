@@ -10,7 +10,9 @@ component "Configuración y composición\n(sigsop.config)" as CFG
 interface "HTTP" as HTTP
 interface "Repositorio*" as REP
 interface "OyenteDeSolicitudes" as OYE
-database "Archivos TSV" as TSV
+component "Motor H2\n(dentro del JAR)" as H2
+interface "JDBC" as JDBC
+database "sigsop.mv.db" as BD
 file "correos-salientes.txt" as BUZ
 HTTP -down- WEB
 WEB --> SRV
@@ -24,6 +26,8 @@ PER -up- REP
 SRV --> NOT : publica hechos
 OYE -up- NOT
 NOT ..> REP
-PER --> TSV
+PER ..> JDBC : requiere
+H2 -up- JDBC
+H2 --> BD
 NOT --> BUZ
 @enduml

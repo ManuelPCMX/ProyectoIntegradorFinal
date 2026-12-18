@@ -2,7 +2,7 @@
 titulo: Casos de uso
 ---
 
-## 1. Diagrama de casos de uso
+## 1. Diagrama general
 
 El diagrama resume qué puede hacer cada rol. CU-06 (notificar) se incluye en CU-01, CU-03 y CU-05. Todos los casos requieren haber iniciado sesión (RF-10).
 
@@ -17,7 +17,9 @@ El diagrama resume qué puede hacer cada rol. CU-06 (notificar) se incluye en CU
 | Coordinador | Principal | Repartir el trabajo y supervisarlo |
 | Administrador | Principal | Mantener usuarios y catálogos |
 
-## 3. Especificación
+## 3. Diagrama y especificación de cada caso
+
+Cada caso tiene su propio diagrama y su especificación. En los diagramas, el caso principal está en azul, `<<include>>` indica un paso que siempre ocurre y `<<extend>>`, en amarillo, uno que solo ocurre con la condición entre corchetes. A1, A2, etc. son los flujos alternos de la tabla.
 
 {{casos-de-uso}}
 
