@@ -94,10 +94,18 @@ public final class MigradorTsv {
 
     private static long mayorId(Path directorio, Tabla t) {
         try {
-            return t.archivo(directorio).leer().stream().mapToLong(f -> Long.parseLong(f[0])).max().orElse(0);
+            return t.archivo(directorio).leer().stream().mapToLong(f -> numero(f[0])).max().orElse(0);
+        } catch (ErrorDePersistencia e) {
+            throw new ErrorDePersistencia("No se pudo migrar " + t.nombre() + ".tsv: " + e.getMessage()
+                    + " No se copió nada y los archivos siguen intactos.", e);
+        }
+    }
+
+    private static long numero(String celda) {
+        try {
+            return Long.parseLong(celda);
         } catch (NumberFormatException e) {
-            throw new ErrorDePersistencia("No se pudo migrar " + t.nombre() + ".tsv: hay un identificador que no es un "
-                    + "número. " + e.getMessage() + ". No se copió nada y los archivos siguen intactos.", e);
+            throw new ErrorDePersistencia("«" + celda + "» no es un número.", e);
         }
     }
 
@@ -114,7 +122,7 @@ public final class MigradorTsv {
                 }
                 bd.actualizar(sql, valores);
             } catch (RuntimeException e) {
-                Throwable causa = e.getCause() == null ? e : e.getCause();
+                Throwable causa = e.getCause() instanceof SQLException rechazo ? rechazo : e;
                 throw new ErrorDePersistencia("No se pudo migrar la fila " + numero + " de " + t.nombre() + ".tsv: "
                         + causa.getMessage() + " No se copió nada y los archivos siguen intactos.", e);
             }
@@ -127,13 +135,13 @@ public final class MigradorTsv {
             return "1".equals(celda);
         }
         if ("intentos_fallidos".equals(columna)) {
-            return celda == null ? 0 : Integer.parseInt(celda);
+            return celda == null ? 0L : numero(celda);
         }
         if (celda == null) {
             return null;
         }
         if ("id".equals(columna) || columna.endsWith("_id")) {
-            return Long.valueOf(celda);
+            return numero(celda);
         }
         return esFecha(columna) ? LocalDateTime.parse(celda) : celda;
     }

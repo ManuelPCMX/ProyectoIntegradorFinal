@@ -150,6 +150,9 @@ final class PruebasDePersistencia {
             try (BaseDeDatos bd = PreparadorDeDatos.abrir(configuracion(danados, true))) {
                 esVerdadero(!PreparadorDeDatos.tieneDatos(bd), "con un dato dañado no se copia nada");
             }
+            Files.writeString(solicitudes, Files.readString(DATOS_1_0_1.resolve("solicitudes.tsv")).replaceFirst("\t5\t", "\tcinco\t"));
+            e = lanza(ErrorDePersistencia.class, () -> PreparadorDeDatos.preparar(configuracion(danados, true)));
+            esVerdadero(e.getMessage().contains("«cinco» no es un número"), "el error indica el valor: " + e.getMessage());
         });
 
         v.prueba("CP-65", "La base se exporta a los mismos archivos TSV de la 1.0.1 para poder volver a esa versión", () -> {
