@@ -33,6 +33,12 @@ public class RepositorioSolicitudesEnMemoria implements RepositorioSolicitudes {
     }
 
     @Override
+    public List<Solicitud> abiertas(long laboratorioId, long tipoFallaId) {
+        return listar().stream().filter(s -> s.getEstado().estaAbierta() && s.getLaboratorioId() == laboratorioId
+                && s.getTipoFallaId() == tipoFallaId).toList();
+    }
+
+    @Override
     public void guardar(Solicitud solicitud) {
         solicitudes.put(solicitud.getFolio(), solicitud);
     }

@@ -7,9 +7,10 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.Consumer;
 import sigsop.dominio.Usuario;
 
-/** Repositorio de usuarios en memoria (pruebas y base del repositorio en archivos). */
+/** Repositorio de usuarios en memoria (pruebas). */
 public class RepositorioUsuariosEnMemoria implements RepositorioUsuarios {
 
     private final Map<Long, Usuario> usuarios = new ConcurrentHashMap<>();
@@ -45,6 +46,13 @@ public class RepositorioUsuariosEnMemoria implements RepositorioUsuarios {
             secuencia.accumulateAndGet(usuario.getId(), Math::max);
         }
         usuarios.put(usuario.getId(), usuario);
+        return usuario;
+    }
+
+    @Override
+    public synchronized Optional<Usuario> modificar(long id, Consumer<Usuario> cambio) {
+        Optional<Usuario> usuario = buscarPorId(id);
+        usuario.ifPresent(cambio);
         return usuario;
     }
 }

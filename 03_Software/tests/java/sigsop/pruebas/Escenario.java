@@ -22,6 +22,7 @@ import sigsop.persistencia.RepositorioSolicitudes;
 import sigsop.persistencia.RepositorioSolicitudesEnMemoria;
 import sigsop.persistencia.RepositorioUsuarios;
 import sigsop.persistencia.RepositorioUsuariosEnMemoria;
+import sigsop.persistencia.Transacciones;
 import sigsop.servicios.CifradorDeContrasenas;
 import sigsop.servicios.DatosNuevaSolicitud;
 import sigsop.servicios.ServicioAutenticacion;
@@ -91,7 +92,8 @@ final class Escenario {
         PublicadorDeEventos publicador = new PublicadorDeEventos();
         publicador.suscribir(new NotificadorEnAplicacion(repoNotificaciones, repoSolicitudes));
         publicador.suscribir(new NotificadorPorCorreo(buzon, repoUsuarios, repoSolicitudes));
-        solicitudes = new ServicioSolicitudes(repoSolicitudes, repoCatalogos, repoUsuarios, publicador, reloj);
+        solicitudes = new ServicioSolicitudes(repoSolicitudes, repoCatalogos, repoUsuarios,
+                Transacciones.SIN_TRANSACCION, publicador, reloj);
         autenticacion = new ServicioAutenticacion(repoUsuarios, cifrador, reloj, 5, 15);
         usuarios = new ServicioUsuarios(repoUsuarios, cifrador);
         catalogos = new ServicioCatalogos(repoCatalogos);

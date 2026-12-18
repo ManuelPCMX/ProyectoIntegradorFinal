@@ -17,7 +17,7 @@ import sigsop.servicios.ServicioUsuarios;
  * conoce las clases concretas. Crea los repositorios según la configuración, los
  * servicios y los oyentes de notificación, y los conecta por constructor.
  */
-public final class Contenedor {
+public final class Contenedor implements AutoCloseable {
 
     private final Configuracion configuracion;
     private final FabricaDeRepositorios repositorios;
@@ -35,11 +35,8 @@ public final class Contenedor {
      */
     public Contenedor(Configuracion configuracion, Clock reloj) {
         this.configuracion = configuracion;
-        String tipo = configuracion.texto("persistencia.tipo");
-        if ("archivo".equalsIgnoreCase(tipo) && configuracion.booleano("datos.semilla")) {
-            CargadorDeSemilla.cargarSiEstaVacio(configuracion.directorioDeDatos());
-        }
-        this.repositorios = FabricaDeRepositorios.crear(tipo, configuracion.directorioDeDatos());
+        this.repositorios = FabricaDeRepositorios.crear(configuracion.texto("persistencia.tipo"),
+                () -> PreparadorDeDatos.preparar(configuracion));
 
         CifradorDeContrasenas cifrador = new CifradorDeContrasenas(configuracion.entero("seguridad.iteracionesPbkdf2"));
         this.autenticacion = new ServicioAutenticacion(repositorios.usuarios(), cifrador, reloj,
@@ -54,7 +51,7 @@ public final class Contenedor {
                 repositorios.usuarios(), repositorios.solicitudes()));
 
         this.solicitudes = new ServicioSolicitudes(repositorios.solicitudes(), repositorios.catalogos(),
-                repositorios.usuarios(), publicador, reloj);
+                repositorios.usuarios(), repositorios.transacciones(), publicador, reloj);
         this.reportes = new ServicioReportes(repositorios.solicitudes(), catalogos, usuarios, configuracion.horario(),
                 configuracion.entero("reglas.minutosAsignacionAlta"), reloj);
     }
@@ -73,4 +70,8 @@ public final class Contenedor {
     public ServicioSolicitudes solicitudes() { return solicitudes; }
     /** @return servicio de reportes */
     public ServicioReportes reportes() { return reportes; }
+
+    /** Cierra la base de datos. */
+    @Override
+    public void close() { repositorios.close(); }
 }

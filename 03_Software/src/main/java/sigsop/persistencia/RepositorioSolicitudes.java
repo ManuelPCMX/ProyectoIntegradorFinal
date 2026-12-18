@@ -19,6 +19,13 @@ public interface RepositorioSolicitudes {
     List<Solicitud> listar();
 
     /**
+     * @param laboratorioId laboratorio
+     * @param tipoFallaId   tipo de falla
+     * @return solicitudes sin cerrar de ese laboratorio y tipo de falla
+     */
+    List<Solicitud> abiertas(long laboratorioId, long tipoFallaId);
+
+    /**
      * Inserta o actualiza una solicitud.
      *
      * @param solicitud solicitud

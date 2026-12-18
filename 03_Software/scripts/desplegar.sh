@@ -3,7 +3,7 @@
 #  desplegar.sh — Despliega un paquete liberado sigsop-lab-<v>.zip.
 #   1. Verifica la integridad con SHA256SUMS.txt (si está junto al ZIP).
 #   2. Instala la versión en versiones/<v> (no toca las anteriores).
-#   3. Respalda los datos compartidos y detiene la versión en servicio.
+#   3. Detiene la versión en servicio y respalda los datos compartidos.
 #   4. Inicia la nueva versión y comprueba /salud con la versión esperada
 #      (y la prueba de humo con --humo).
 #   5. Si la verificación falla, vuelve AUTOMÁTICAMENTE a la versión
@@ -50,9 +50,10 @@ else
   echo "La versión $VERSION ya estaba instalada; se reutiliza."
 fi
 
-respaldar_datos
 detener
 asegurar_puerto_libre
+respaldar_datos
+adaptar_datos "$VERSION" "$ANTERIOR" || { iniciar "$ANTERIOR"; error "no se pudieron adaptar los datos; sigue en servicio la versión $ANTERIOR"; }
 iniciar "$VERSION" || error "no se pudo iniciar la versión $VERSION"
 
 if verificar "$VERSION" && { [ "$HUMO" = 0 ] || "$SCRIPTS/prueba-humo.sh" "$(url_base)"; }; then
@@ -67,7 +68,7 @@ registrar DESPLIEGUE "$VERSION" "$ANTERIOR" FALLIDO
 detener
 if [ -n "$ANTERIOR" ] && [ "$ANTERIOR" != "$VERSION" ]; then
   echo "Reversión automática a la versión $ANTERIOR..."
-  if iniciar "$ANTERIOR" && verificar "$ANTERIOR"; then
+  if adaptar_datos "$ANTERIOR" "$VERSION" sin-exportar && iniciar "$ANTERIOR" && verificar "$ANTERIOR"; then
     registrar REVERSION_AUTOMATICA "$ANTERIOR" "$VERSION" EXITOSO
   else
     registrar REVERSION_AUTOMATICA "$ANTERIOR" "$VERSION" FALLIDO

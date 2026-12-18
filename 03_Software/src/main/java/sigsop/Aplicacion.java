@@ -10,6 +10,8 @@ import java.util.logging.Logger;
 import sigsop.config.Configuracion;
 import sigsop.config.Contenedor;
 import sigsop.config.InformacionDeVersion;
+import sigsop.config.PreparadorDeDatos;
+import sigsop.persistencia.ErrorDePersistencia;
 import sigsop.servicios.CifradorDeContrasenas;
 import sigsop.web.GestorDeSesiones;
 import sigsop.web.Rutas;
@@ -26,6 +28,10 @@ import sigsop.web.ServidorWeb;
  *   <li>{@code --version}: muestra la versión.</li>
  *   <li>{@code --hash}: lee una contraseña de la entrada estándar y muestra su hash
  *       PBKDF2 (para preparar datos semilla sin guardar contraseñas en claro).</li>
+ *   <li>{@code --inicializar=CORREO}: crea la base de datos solo con la cuenta
+ *       {@code admin}; lee su contraseña de la entrada estándar.</li>
+ *   <li>{@code --exportar-tsv=DIRECTORIO}: copia la base a los archivos TSV que usa la
+ *       versión 1.0.1, para poder volver a ella.</li>
  * </ul>
  */
 public final class Aplicacion {
@@ -43,6 +49,17 @@ public final class Aplicacion {
      */
     public static void main(String[] argumentos) throws IOException {
         System.setProperty("java.util.logging.SimpleFormatter.format", "%1$tF %1$tT %4$-7s %3$s · %5$s%6$s%n");
+        try {
+            ejecutar(argumentos);
+        } catch (ErrorDePersistencia e) {
+            System.err.println("ERROR: " + e.getMessage());
+            System.exit(1);
+        }
+    }
+
+    private static void ejecutar(String... argumentos) throws IOException {
+        String correo = null;
+        String destino = null;
         Path archivoConfig = Path.of("config", "sigsop.properties");
         for (String a : argumentos) {
             if ("--version".equals(a)) {
@@ -50,21 +67,41 @@ public final class Aplicacion {
                 return;
             }
             if ("--hash".equals(a)) {
-                BufferedReader entrada = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
-                String contrasena = entrada.readLine();
                 System.out.println(new CifradorDeContrasenas(CifradorDeContrasenas.ITERACIONES_RECOMENDADAS)
-                        .cifrar(contrasena == null ? "" : contrasena.strip()));
+                        .cifrar(leerContrasena()));
                 return;
+            }
+            if (a.startsWith("--inicializar=")) {
+                correo = a.substring("--inicializar=".length());
+            }
+            if (a.startsWith("--exportar-tsv=")) {
+                destino = a.substring("--exportar-tsv=".length());
             }
             if (a.startsWith("--config=")) {
                 archivoConfig = Path.of(a.substring("--config=".length()));
             }
         }
-        ServidorWeb servidor = iniciar(Configuracion.cargar(archivoConfig), Clock.systemDefaultZone());
+        Configuracion configuracion = Configuracion.cargar(archivoConfig);
+        if (correo != null) {
+            PreparadorDeDatos.inicializar(configuracion, correo, leerContrasena());
+            System.out.println("Base de datos creada en " + configuracion.directorioDeDatos() + " con la cuenta «admin».");
+            return;
+        }
+        if (destino != null) {
+            int filas = PreparadorDeDatos.exportar(configuracion, Path.of(destino));
+            System.out.println("Se exportaron " + filas + " filas a archivos TSV en " + destino + ".");
+            return;
+        }
+        ServidorWeb servidor = iniciar(configuracion, Clock.systemDefaultZone());
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             REGISTRO.info("Deteniendo SIGSOP-Lab...");
             servidor.detener();
         }, "detener-sigsop"));
+    }
+
+    private static String leerContrasena() throws IOException {
+        String linea = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8)).readLine();
+        return linea == null ? "" : linea.strip();
     }
 
     /**

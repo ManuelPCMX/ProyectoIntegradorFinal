@@ -11,5 +11,5 @@ cd "$(dirname "$0")/.."
 SEP=":"
 case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) SEP=";" ;; esac
 mkdir -p build/reportes
-java -Dstdout.encoding=UTF-8 -cp "build/clases${SEP}build/pruebas" sigsop.pruebas.PruebaDeCarga "${@:-50}" \
+java -Dstdout.encoding=UTF-8 -cp "build/clases${SEP}build/pruebas${SEP}$(echo lib/h2-*.jar)" sigsop.pruebas.PruebaDeCarga "${@:-50}" \
   | tee build/reportes/prueba-carga.txt

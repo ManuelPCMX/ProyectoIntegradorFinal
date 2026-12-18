@@ -114,10 +114,11 @@ public final class ServicioUsuarios {
         if (u.getId() == actor.getId() && Rol.valueOf(rol) != Rol.ADMINISTRADOR) {
             throw new OperacionNoPermitida("No puede quitarse a sí mismo el rol de administrador.");
         }
-        u.setNombreCompleto(Textos.limpiar(nombreCompleto));
-        u.setCorreo(Textos.limpiar(correo));
-        u.setRol(Rol.valueOf(rol));
-        usuarios.guardar(u);
+        usuarios.modificar(id, m -> {
+            m.setNombreCompleto(Textos.limpiar(nombreCompleto));
+            m.setCorreo(Textos.limpiar(correo));
+            m.setRol(Rol.valueOf(rol));
+        });
     }
 
     /**
@@ -133,8 +134,7 @@ public final class ServicioUsuarios {
         if (u.getId() == actor.getId() && !activo) {
             throw new OperacionNoPermitida("No puede darse de baja a sí mismo.");
         }
-        u.setActivo(activo);
-        usuarios.guardar(u);
+        usuarios.modificar(id, m -> m.setActivo(activo));
     }
 
     /**
@@ -146,16 +146,18 @@ public final class ServicioUsuarios {
      */
     public synchronized void restablecerContrasena(Usuario actor, long id, String contrasenaTemporal) {
         Permisos.exigirRol(actor, Rol.ADMINISTRADOR);
-        Usuario u = obtener(id);
+        obtener(id);
         try {
             ServicioAutenticacion.validarPolitica(contrasenaTemporal);
         } catch (ErrorDeValidacion e) {
             throw ErrorDeValidacion.de("contrasena", e.getErrores().get("nueva"));
         }
-        u.setHashContrasena(cifrador.cifrar(contrasenaTemporal));
-        u.setIntentosFallidos(0);
-        u.setBloqueadoHasta(null);
-        usuarios.guardar(u);
+        String hash = cifrador.cifrar(contrasenaTemporal);
+        usuarios.modificar(id, m -> {
+            m.setHashContrasena(hash);
+            m.setIntentosFallidos(0);
+            m.setBloqueadoHasta(null);
+        });
     }
 
     private Usuario obtener(long id) {

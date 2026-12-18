@@ -6,8 +6,8 @@
 #       con sintaxis, HTML y referencias válidas) tratados como errores.
 #    2. Búsqueda de secretos (tokens, llaves privadas, contraseñas) en los
 #       archivos versionados.
-#    3. Control de dependencias: el producto solo puede usar el JDK
-#       (sin JAR de terceros ni paquetes externos).
+#    3. Control de dependencias: el código solo importa paquetes del JDK y el
+#       único JAR de terceros es el motor H2 autorizado en lib/SHA256SUMS.txt.
 #    4. Métricas de tamaño y complejidad por clase (build/reportes/metricas.tsv).
 #  Uso:  ./scripts/verificar-calidad.sh
 # =====================================================================
@@ -40,14 +40,16 @@ if [ -f config/sigsop.properties ] && (cd "$REPO" && git ls-files --error-unmatc
   echo "   ERROR: config/sigsop.properties (configuración real) está versionado."; FALLOS=$((FALLOS+1))
 fi
 
-echo "== 3. Control de dependencias (solo JDK) =="
-JARS="$(cd "$REPO" && git ls-files '*.jar' 2>/dev/null || true)"
+echo "== 3. Control de dependencias =="
+MOTOR="$(awk '{print $2}' lib/SHA256SUMS.txt | tr -d '*\r')"
+JARS="$(cd "$REPO" && git ls-files '*.jar' 2>/dev/null | grep -vxF "03_Software/lib/$MOTOR" || true)"
+(cd lib && sha256sum -c SHA256SUMS.txt) || { echo "   ERROR: la suma SHA-256 del motor no coincide."; FALLOS=$((FALLOS+1)); }
 EXTERNOS="$(grep -rhoE '^import (static )?[a-zA-Z0-9_.]+' src/main/java | awk '{print $NF}' \
             | grep -vE '^(java|javax|jdk|com\.sun\.net\.httpserver|sigsop)\.' | sort -u || true)"
 if [ -n "$JARS" ] || [ -n "$EXTERNOS" ]; then
   echo "   ERROR: dependencias externas no autorizadas:"; echo "$JARS"; echo "$EXTERNOS"; FALLOS=$((FALLOS+1))
 else
-  echo "   OK: 0 dependencias externas (solo módulos del JDK)."
+  echo "   OK: el código solo usa el JDK; único JAR externo: $MOTOR."
 fi
 
 echo "== 4. Métricas por clase =="

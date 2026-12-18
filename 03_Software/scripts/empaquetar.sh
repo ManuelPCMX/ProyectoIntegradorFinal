@@ -2,8 +2,8 @@
 # =====================================================================
 #  empaquetar.sh — Genera el paquete de distribución reproducible de
 #  SIGSOP-Lab a partir del JAR construido:
-#    dist/sigsop-lab-<v>.zip   JAR + configuración de ejemplo + datos
-#                              semilla + scripts de operación
+#    dist/sigsop-lab-<v>.zip   JAR + configuración de ejemplo + SQL
+#                              + scripts de operación
 #    dist/SHA256SUMS.txt       sumas de verificación de los artefactos
 #  Uso:  ./scripts/empaquetar.sh   (requiere ./scripts/construir.sh antes)
 # =====================================================================
@@ -30,6 +30,7 @@ for s in ejecutar inicializar-datos respaldar restaurar verificar-salud prueba-h
 done
 cp README.md "$ETAPA/LEEME.md" 2>/dev/null || true
 cp ../LICENSE "$ETAPA/LICENSE" 2>/dev/null || true
+cp lib/LEEME.md "$ETAPA/LICENCIA-H2.md"
 echo "$VERSION" > "$ETAPA/VERSION"
 
 # Un ZIP se crea con la herramienta jar del JDK (-M: sin manifiesto) para no

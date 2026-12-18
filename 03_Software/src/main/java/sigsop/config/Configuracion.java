@@ -26,7 +26,10 @@ public final class Configuracion {
             Map.entry("servidor.host", "127.0.0.1"),
             Map.entry("servidor.puerto", "8080"),
             Map.entry("servidor.hilos", "32"),
-            Map.entry("persistencia.tipo", "archivo"),
+            Map.entry("persistencia.tipo", "bd"),
+            Map.entry("bd.url", ""),
+            Map.entry("bd.usuario", "sigsop"),
+            Map.entry("bd.contrasena", ""),
             Map.entry("datos.directorio", "datos"),
             Map.entry("datos.semilla", "true"),
             Map.entry("sesion.minutosInactividad", "30"),
@@ -132,6 +135,19 @@ public final class Configuracion {
     /** @return directorio de datos */
     public Path directorioDeDatos() {
         return Path.of(texto("datos.directorio"));
+    }
+
+    /**
+     * URL de la base de datos. Sin {@code bd.url} se usa una base H2 en el directorio de
+     * datos; WRITE_DELAY=0 hace que cada transacción confirmada se escriba de inmediato.
+     *
+     * @return URL de JDBC
+     */
+    public String urlDeBaseDeDatos() {
+        String url = texto("bd.url");
+        return !url.isEmpty() ? url : "jdbc:h2:file:"
+                + directorioDeDatos().toAbsolutePath().normalize().resolve("sigsop").toString().replace('\\', '/')
+                + ";WRITE_DELAY=0;DB_CLOSE_ON_EXIT=FALSE;TRACE_LEVEL_FILE=0";
     }
 
     /** @return horario de atención configurado */

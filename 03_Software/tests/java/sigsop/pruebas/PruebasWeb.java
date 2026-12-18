@@ -38,7 +38,7 @@ final class PruebasWeb {
         try {
             Path datos = Files.createTempDirectory("sigsop-web");
             Configuracion config = Configuracion.de(Map.of("servidor.puerto", "0", "servidor.host", "127.0.0.1",
-                    "datos.directorio", datos.toString(), "persistencia.tipo", "archivo", "datos.semilla", "true"));
+                    "datos.directorio", datos.toString(), "persistencia.tipo", "bd", "datos.semilla", "true"));
             servidor = Aplicacion.iniciar(config, reloj);
         } catch (Exception e) {
             v.grupo("Aplicación web (HTTP)", "Funcional");

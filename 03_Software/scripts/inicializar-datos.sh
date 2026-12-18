@@ -18,7 +18,7 @@ JAR="$RAIZ/sigsop-lab-$VERSION.jar"
 [ -f "$JAR" ] || JAR="$RAIZ/dist/sigsop-lab-$VERSION.jar"
 [ -f "$JAR" ] || { echo "No se encontró el JAR de la versión $VERSION." >&2; exit 1; }
 
-if [ -f "$DATOS/usuarios.tsv" ]; then
+if [ -f "$DATOS/sigsop.mv.db" ] || [ -f "$DATOS/usuarios.tsv" ]; then
   echo "$DATOS ya contiene datos; no se modifica. Use otro directorio o respalde y elimine el actual." >&2
   exit 1
 fi
@@ -34,9 +34,6 @@ if [ "${#CONTRASENA}" -lt 8 ] || [ "${#CONTRASENA}" -gt 64 ] || ! [[ "$CONTRASEN
   exit 1
 fi
 
-HASH="$(printf '%s\n' "$CONTRASENA" | java -jar "$JAR" --hash)"
+printf '%s\n' "$CONTRASENA" | SIGSOP_DATOS_DIRECTORIO="$DATOS" java -Dstdout.encoding=UTF-8 -jar "$JAR" "--inicializar=$CORREO"
 unset CONTRASENA CONFIRMACION
-mkdir -p "$DATOS"
-printf 'id\tusuario\tnombre\tcorreo\trol\thash_contrasena\tactivo\tintentos_fallidos\tbloqueado_hasta\n' > "$DATOS/usuarios.tsv"
-printf '1\tadmin\tAdministración SIGSOP\t%s\tADMINISTRADOR\t%s\t1\t0\t\n' "$CORREO" "$HASH" >> "$DATOS/usuarios.tsv"
-echo "Directorio $DATOS inicializado con la cuenta «admin». Como ya existe usuarios.tsv, no se cargará la semilla de demostración."
+echo "Como la base ya tiene una cuenta, no se cargarán los datos de demostración."
