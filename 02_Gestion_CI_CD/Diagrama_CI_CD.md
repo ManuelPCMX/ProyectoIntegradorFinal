@@ -21,7 +21,7 @@ indice: secciones
 | Etapa | Qué hace | Qué la detiene |
 |---|---|---|
 | Construcción | Compila con JDK 17 y 21 | Cualquier aviso de `javac` |
-| Pruebas | 47 casos automatizados y prueba de carga | Una prueba fallida o un p95 mayor a 3 s |
+| Pruebas | 53 casos automatizados y prueba de carga | Una prueba fallida o un p95 mayor a 3 s |
 | Calidad | Lint, documentación del código, búsqueda de secretos y dependencias | Cualquier incumplimiento |
 | CodeQL | Análisis estático de seguridad | Un error del análisis |
 | Empaquetado | JAR, ZIP y sumas SHA-256 | Que falle una etapa anterior |

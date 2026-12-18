@@ -5,9 +5,9 @@ const path = require('path');
 
 const RAIZ = path.join(__dirname, '..');
 const REPO = 'https://github.com/ManuelPCMX/ProyectoIntegradorFinal';
-const VERSION = '1.0.1';
-const COMMIT = '0820d0d';
-const RUN = { liberacion: 50124158939, rollback: 50124722529, bloqueo: 49821232713, correccion: 49821747220 };
+const VERSION = '1.1.0';
+const COMMIT = '656000f';
+const RUN = { liberacion: 50357328439, rollback: 50358144081, bloqueo: 49821232713, correccion: 49821747220 };
 
 const objeto = (claves) => (fila) => Object.fromEntries(claves.map((c, i) => [c, fila[i]]));
 
@@ -22,7 +22,7 @@ const requisitos = [
   ['RF-08', 'Funcional', 'Generar reportes', 'El coordinador consulta solicitudes por periodo, laboratorio, tipo de falla, técnico y estado, y las exporta a CSV o PDF.', 'N-06, S-08, CC-03', 'Media', 'El listado y los totales coinciden con las solicitudes registradas en el filtro elegido.', 'Implementado', 'Verificado', 'CC-03: el PDF se obtiene con la vista de impresión del navegador.'],
   ['RF-09', 'Funcional', 'Gestionar usuarios y catálogos', 'El administrador da de alta, de baja y modifica usuarios, roles, laboratorios, equipos y tipos de falla.', 'S-09', 'Media', 'Un usuario dado de baja no puede iniciar sesión y su historial se conserva.', 'Implementado', 'Verificado', ''],
   ['RF-10', 'Funcional', 'Iniciar y cerrar sesión', 'El usuario entra con su cuenta, accede a las funciones de su rol, cambia su contraseña y cierra la sesión.', 'S-09, CC-01', 'Alta', 'Con credenciales válidas entra a su panel; con inválidas recibe un mensaje genérico; al salir, la sesión deja de ser válida.', 'Implementado', 'Verificado', 'Agregado en la versión 1.0 del SRS (CC-01).'],
-  ['RNF-01', 'No funcional', 'Rendimiento', 'Las operaciones de registro y consulta responden en tiempos acotados.', 'S-10', 'Media', 'Con 50 usuarios concurrentes, el 95 % de las operaciones de registro y consulta responde en 3 s o menos.', 'Implementado', 'Verificado', 'p95 de 862 ms (Windows) y 186 ms (CI).'],
+  ['RNF-01', 'No funcional', 'Rendimiento', 'Las operaciones de registro y consulta responden en tiempos acotados.', 'S-10', 'Media', 'Con 50 usuarios concurrentes, el 95 % de las operaciones de registro y consulta responde en 3 s o menos.', 'Implementado', 'Verificado', '1.1.0: p95 de 1842 ms (Windows) y 444 ms (CI).'],
   ['RNF-02', 'No funcional', 'Usabilidad', 'Un usuario nuevo puede registrar una solicitud sin capacitación previa.', 'S-07, S-02', 'Alta', 'De 5 usuarios, al menos 4 registran una solicitud completa en menos de 2 minutos y sin ayuda.', 'Implementado', 'Verificado', 'Prueba con 5 personas el 17/12/2026: 4 de 5 cumplen.'],
   ['RNF-03', 'No funcional', 'Seguridad', 'El acceso requiere autenticación y los permisos dependen del rol.', 'S-09', 'Alta', 'Sin sesión no hay acceso; un solicitante recibe 403 en funciones de coordinación; contraseñas con PBKDF2 y sal; bloqueo de 15 min tras 5 fallos; sesión de 30 min de inactividad.', 'Implementado', 'Verificado', ''],
   ['RNF-04', 'No funcional', 'Disponibilidad', 'El sistema está disponible durante el horario de atención.', 'S-05', 'Media', 'Disponibilidad mínima del 95 % de lunes a sábado de 7:00 a 21:00, medida mensualmente.', 'Implementado', 'No verificado', 'Requiere un mes de operación. Existe /salud para medirla.'],
@@ -34,25 +34,25 @@ const requisitos = [
 ].map(objeto(['id', 'tipo', 'nombre', 'descripcion', 'origen', 'prioridad', 'criterio', 'implementacion', 'verificacion', 'observacion']));
 
 const trazabilidad = {
-  'RF-01': ['CU-01', 'SDD 3 y 5; diagramas 04 y 05', 'ServicioSolicitudes.registrar, ControladorSolicitudes', 'CP-01, CP-02, CP-03, CP-04, CP-35, CP-36', '#2, PR #26, PR #28'],
+  'RF-01': ['CU-01', 'SDD 3 y 5; diagramas 04 y 05', 'ServicioSolicitudes.registrar, ControladorSolicitudes', 'CP-01, CP-02, CP-03, CP-04, CP-27, CP-35, CP-36', '#2, #63, PR #26, PR #28, PR #65'],
   'RF-02': ['CU-01', 'SDD 3; diagrama 05', 'ServicioSolicitudes (duplicados y vinculación), Vinculacion', 'CP-05, CP-06', '#3, PR #26, PR #28'],
   'RF-03': ['CU-03', 'SDD 3; diagramas 06, 07 y 11', 'ServicioSolicitudes.asignar, EstadoDeSolicitud', 'CP-07, CP-08, CP-35, CP-43', '#4, PR #26, PR #32'],
   'RF-04': ['CU-04', 'SDD 3; diagramas 07 y 11', 'ServicioSolicitudes, EstadoDeSolicitud', 'CP-10, CP-11, CP-12, CP-43, CP-47', '#5, PR #26, PR #32'],
   'RF-05': ['CU-06', 'SDD 9; diagrama 03', 'PublicadorDeEventos, NotificadorEnAplicacion, NotificadorPorCorreo', 'CP-15, CP-35', '#6, #25, PR #26'],
-  'RF-06': ['CU-02', 'SDD 3 y 7', 'ServicioSolicitudes, Permisos, ControladorSolicitudes', 'CP-16, CP-35', '#7, PR #28'],
+  'RF-06': ['CU-02', 'SDD 3 y 7', 'ServicioSolicitudes, Permisos, ControladorSolicitudes', 'CP-16, CP-26, CP-35', '#7, PR #28'],
   'RF-07': ['CU-05', 'SDD 3; diagramas 07 y 11', 'ServicioSolicitudes.cerrar, EstadoDeSolicitud', 'CP-13, CP-14, CP-35, CP-43', '#8, PR #26, PR #32'],
   'RF-08': ['CU-07', 'SDD 3 y 7', 'ServicioReportes, ControladorReportes', 'CP-18, CP-19, CP-40, CP-61, CP-62', '#9, #42, PR #28, PR #52'],
   'RF-09': ['CU-08', 'SDD 3 y 7', 'ServicioUsuarios, ServicioCatalogos, ControladorAdministracion', 'CP-20, CP-21, CP-22', '#10, PR #28'],
   'RF-10': ['Todos', 'SDD 8', 'ServicioAutenticacion, GestorDeSesiones, ControladorSesion', 'CP-23, CP-34, CP-39, CP-46', '#11, #41, PR #28'],
-  'RNF-01': ['CU-01, CU-02', 'SDD 10', 'ServidorWeb, RepositorioSolicitudesEnArchivo', 'CP-41', '#14, PR #33'],
+  'RNF-01': ['CU-01, CU-02', 'SDD 10', 'ServidorWeb, BaseDeDatos, RepositorioSolicitudesEnBd', 'CP-41', '#14, #63, PR #33, PR #65'],
   'RNF-02': ['CU-01', 'SDD 7; prototipos', 'ControladorSolicitudes, app.js', 'CP-48', '#36, #57'],
   'RNF-03': ['Todos', 'SDD 8', 'Filtros, GestorDeSesiones, CifradorDeContrasenas, Html', 'CP-24, CP-25, CP-30, CP-31, CP-32, CP-33, CP-34, CP-39, CP-46, CP-60', '#11, #29, #31, PR #28, PR #51'],
   'RNF-04': ['Todos', 'SDD 10; diagrama 09', 'ControladorPanel (/salud), verificar-salud.sh', 'CP-37, CP-49', '#18'],
   'RNF-05': ['CU-01, CU-02', 'SDD 7', 'estilos.css, Plantilla', 'CP-42', '#14, #35, PR #33, PR #46'],
   'RN-01': ['CU-01', 'SDD 3', 'ServicioSolicitudes.registrar', 'CP-02, CP-36', '#2, PR #26'],
-  'RN-02': ['CU-03', 'SDD 3', 'ServicioSolicitudes.asignar', 'CP-09', '#4, PR #26'],
-  'RN-03': ['CU-03, CU-07', 'SDD 3', 'HorarioAtencion, ServicioReportes', 'CP-08, CP-17, CP-18, CP-61', '#4, #9, #50, PR #26, PR #52'],
-  'RN-04': ['CU-05', 'SDD 3; diagrama 07', 'EstadoDeSolicitud, ServicioSolicitudes.cerrar', 'CP-13, CP-14', '#8, PR #26'],
+  'RN-02': ['CU-03', 'SDD 3', 'ServicioSolicitudes.asignar, esquema.sql', 'CP-09, CP-66', '#4, PR #26, PR #65'],
+  'RN-03': ['CU-03, CU-07', 'SDD 3', 'HorarioAtencion, ServicioReportes, esquema.sql', 'CP-08, CP-17, CP-18, CP-61, CP-66', '#4, #9, #50, PR #26, PR #52, PR #65'],
+  'RN-04': ['CU-05', 'SDD 3; diagrama 07', 'EstadoDeSolicitud, ServicioSolicitudes.cerrar, esquema.sql', 'CP-13, CP-14, CP-66', '#8, PR #26, PR #65'],
 };
 
 const casosDeUso = [
@@ -94,8 +94,8 @@ const pruebas = {
   'CP-24': ['5 contraseñas incorrectas seguidas', 'Intentar después con la correcta', 'La cuenta sigue bloqueada 15 minutos'],
   'CP-25': ['Contraseñas iguales y contraseñas débiles', 'Cifrar, verificar y validar', 'Sal distinta en cada hash; las débiles se rechazan'],
   'CP-26': ['Texto con tabuladores, saltos de línea y tildes', 'Guardar, reiniciar y leer', 'Los datos se recuperan idénticos'],
-  'CP-27': ['Tabla existente', 'Reescribirla', 'Sin archivos temporales; tabla legible'],
-  'CP-28': ['Directorio vacío y directorio con datos', 'Cargar la semilla', 'Carga solo en el vacío'],
+  'CP-27': ['Solicitud válida y evento con un autor inexistente', 'Guardar los dos en una transacción', 'La base rechaza el evento y no queda la solicitud'],
+  'CP-28': ['Base vacía y base con datos', 'Iniciar la aplicación dos veces', 'Los datos ficticios se cargan solo en la vacía'],
   'CP-29': ['Entorno, archivo y valores inválidos', 'Leer la configuración', 'Gana el entorno; mensaje claro si un valor es inválido'],
   'CP-30': ['Sin sesión', 'Abrir páginas internas y enviar un formulario', 'Redirige al inicio de sesión; el envío se rechaza'],
   'CP-31': ['Sesión de un rol sin permiso', 'Abrir funciones de otro rol', '403 «Acceso denegado»'],
@@ -111,8 +111,8 @@ const pruebas = {
   'CP-41': ['50 usuarios, 10 ciclos de registro, lista y detalle', './scripts/prueba-carga.sh', 'p95 <= 3000 ms y 0 errores'],
   'CP-42': ['4 pantallas a 360 y 1366 px en Chrome, Edge y Firefox', 'npm run responsivo', 'Ancho del contenido <= ancho de la pantalla'],
   'CP-43': ['5 estados y 8 operaciones', 'Aplicar cada operación en cada estado', 'Resultado, historial y mensaje iguales a la matriz'],
-  'CP-44': ['Paquete publicado en la release 1.0.1', 'Trabajo de despliegue en GitHub Actions', 'SHA-256 correcto, /salud 1.0.1 y prueba de humo exitosa'],
-  'CP-45': ['1.0.1 en servicio y 1.0.0 instalada', 'Flujo de despliegue con revertir_a = v1.0.0', '/salud responde 1.0.0 y la prueba de humo pasa'],
+  'CP-44': ['Paquete publicado en la release 1.1.0', 'Trabajo de despliegue en GitHub Actions', 'SHA-256 correcto, /salud 1.1.0 y prueba de humo exitosa'],
+  'CP-45': ['1.1.0 en servicio y 1.0.1 instalada', 'Flujo de despliegue con revertir_a = v1.0.1', '/salud responde 1.0.1 y la prueba de humo pasa'],
   'CP-46': ['Destinos externos: //sitio, /\\sitio y URL absolutas', 'Iniciar sesión con cada destino', 'Redirige a / en todos'],
   'CP-47': ['Una solicitud en cada estado', 'Abrir el detalle con cada rol', 'Solo se ofrecen las acciones válidas'],
   'CP-48': ['5 personas que no conocen el sistema', 'Registrar una solicitud con cronómetro (GUION.md)', 'Al menos 4 terminan en menos de 2 min y sin ayuda'],
@@ -121,11 +121,17 @@ const pruebas = {
   'CP-61': ['Intervalos con segundos que cruzan la noche y un domingo', 'Calcular los minutos hábiles y generar el reporte', '31 minutos; la solicitud se marca vencida'],
   'CP-62': ['Los seis filtros del reporte a la vez', 'Cambiar un filtro cada vez', 'Solo aparece cuando coinciden los seis'],
   'CP-63': ['Petición que responde con una redirección', 'Revisar la cabecera Connection', 'Connection: close'],
+  'CP-64': ['Archivos TSV de la versión 1.0.1; después, los mismos con un dato dañado', 'Iniciar la 1.1.0 dos veces', 'Se copian una vez y no se modifican; con un dato dañado no se copia nada y se indica cuál'],
+  'CP-65': ['Base creada con los datos de la 1.0.1', 'Exportar a TSV', 'Los 8 archivos son idénticos a los originales'],
+  'CP-66': ['8 cambios que incumplen una regla o una referencia', 'Enviarlos directamente a la base', 'La base los rechaza y los datos siguen completos'],
+  'CP-67': ['Una solicitud con un estado inexistente en la base', 'Abrir la lista de solicitudes', '500 sin detalles internos, no 400'],
+  'CP-68': ['40 cambios al mismo usuario desde 8 hilos', 'Aplicarlos a la vez', 'Se conservan los 40'],
+  'CP-69': ['Carpeta vacía y carpeta con datos', 'Crear una base limpia', 'Solo queda la cuenta admin; con datos se rechaza'],
 };
 
-/** Resultados automáticos tomados del TSV que generó el pipeline de la versión 1.0.1. */
+/** Resultados automáticos tomados del TSV que generó el pipeline de la versión 1.1.0. */
 function resultadosDeCi() {
-  const archivo = path.join(RAIZ, '05_Pruebas_y_Calidad', 'Evidencias', 'resultados-pruebas-v1.0.1-ci.tsv');
+  const archivo = path.join(RAIZ, '05_Pruebas_y_Calidad', 'Evidencias', 'resultados-pruebas-v1.1.0-ci.tsv');
   return fs.readFileSync(archivo, 'utf8').trim().split(/\r?\n/).slice(1).map((linea) => {
     const [id, tipo, nombre, resultado, detalle, ms] = linea.split('\t');
     return { id, tipo, nombre, resultado, detalle, ms: Number(ms) };
@@ -134,10 +140,10 @@ function resultadosDeCi() {
 
 // Pruebas que no forman parte de la suite automatizada.
 const pruebasExternas = [
-  ['CP-41', 'Rendimiento', 'Prueba de carga del RNF-01', 'Aprobada', 'CI (1.0.1): p95 = 232 ms. Windows (1.0.0): p95 = 862 ms. 1500 operaciones y 0 errores en cada una.', 'Evidencias/prueba-carga-v1.0.1-ci.txt y Evidencias/prueba-carga-local.txt', 'Automática'],
+  ['CP-41', 'Rendimiento', 'Prueba de carga del RNF-01', 'Aprobada', 'CI (1.1.0): p95 = 444 ms. Windows (1.1.0): p95 = 1842 ms. 1500 operaciones y 0 errores en cada una.', 'Evidencias/prueba-carga-v1.1.0-ci.txt y Evidencias/prueba-carga-v1.1.0-local.txt; comparación: Evidencias/prueba-carga-v1.0.1-local.txt', 'Automática'],
   ['CP-42', 'Compatibilidad', 'Verificación responsiva del RNF-05', 'Aprobada', '24 de 24 comprobaciones cumplen en Chrome 159, Edge 159 y Firefox 162.', 'Evidencias/responsivo/resultado.txt y Evidencias/responsivo/firefox/resultado.txt', 'Automática (local y CI)'],
-  ['CP-44', 'Aceptación', 'Prueba de humo del paquete liberado', 'Aprobada', 'Despliegue de 1.0.1 EXITOSO en «pruebas».', `${REPO}/actions/runs/${RUN.liberacion}`, 'Automática'],
-  ['CP-45', 'Operación', 'Rollback de 1.0.1 a 1.0.0', 'Aprobada', '/salud informó 1.0.0 después de revertir; prueba de humo exitosa.', `${REPO}/actions/runs/${RUN.rollback}`, 'Automática'],
+  ['CP-44', 'Aceptación', 'Prueba de humo del paquete liberado', 'Aprobada', 'Despliegue de 1.1.0 EXITOSO en «pruebas».', `${REPO}/actions/runs/${RUN.liberacion}`, 'Automática'],
+  ['CP-45', 'Operación', 'Rollback de 1.1.0 a 1.0.1', 'Aprobada', '/salud informó 1.0.1 después de revertir; prueba de humo exitosa.', `${REPO}/actions/runs/${RUN.rollback}`, 'Automática'],
   ['CP-48', 'Aceptación', 'Prueba de usabilidad del RNF-02 con 5 personas', 'Aprobada', '4 de 5 cumplen: 1:52, 1:49, 1:04 y 1:18 sin ayuda; P5 tardó 2:34 y necesitó ayuda.', 'Evidencias/usabilidad/RESULTADOS.md', 'Manual'],
   ['CP-49', 'Operación', 'Disponibilidad mensual del RNF-04', 'No ejecutada', 'Requiere un mes de operación.', 'Sin evidencia: no se ha ejecutado', 'Manual'],
 ].map(objeto(['id', 'tipo', 'nombre', 'resultado', 'detalle', 'evidencia', 'modo']));
@@ -150,7 +156,7 @@ const defectos = [
   ['DEF-05', 29, 'Defecto', 'Redirección abierta después de iniciar sesión con destino «/\\sitio» (CWE-601)', 'Alta', 'Revisión del PR #28 y CP-46', 'Respuesta.esRutaLocal (f5b1b8b)', 'CP-46, ejecución 49821747220', 'Cerrado'],
   ['DEF-06', 50, 'Defecto', 'Los minutos hábiles pierden segundos al cruzar de día y una solicitud vencida puede no marcarse', 'Media', 'evelincabrera139-bit, al preparar pruebas para #37', 'Acumular la duración y convertirla al final (PR #52)', 'CP-61', 'Cerrado'],
   ['DEF-07', 54, 'Defecto', 'Un envío puede fallar si llega justo después de una redirección', 'Baja', 'CP-30, de forma intermitente en Windows', 'Enviar Connection: close en las respuestas sin contenido (PR #55)', 'CP-63; 15 ejecuciones seguidas sin fallos', 'Cerrado'],
-  ['MEJ-01', 30, 'Limitación conocida', 'Un dato dañado en los TSV se informa como error 400 del usuario', 'Media', 'Revisión del PR #28', 'Pendiente; abierta para compañeros', 'Pendiente', 'Abierto'],
+  ['MEJ-01', 30, 'Limitación conocida', 'Un dato dañado en los TSV se informa como error 400 del usuario', 'Media', 'Revisión del PR #28', 'Peticion.MalFormada y ErrorDePersistencia separan la entrada inválida del error interno (PR #65)', 'CP-38 y CP-67', 'Cerrado'],
   ['MEJ-02', 31, 'Limitación conocida', 'Cambiar la contraseña no cierra las demás sesiones del usuario', 'Media', 'Revisión del PR #28', 'GestorDeSesiones.cerrarDeUsuario, aportado por evelincabrera139-bit (PR #51)', 'CP-60', 'Cerrado'],
 ].map(objeto(['id', 'issue', 'tipo', 'descripcion', 'severidad', 'deteccion', 'solucion', 'verificacion', 'estado']));
 
@@ -158,17 +164,20 @@ const cambios = [
   ['SC-01', 'Registrar solicitudes por WhatsApp', 'Petición hipotética analizada en el SRS v0.1', 'Aumentaría alcance, costo y canales; contradice OE-1', 'Pospuesto', 'https://github.com/ManuelPCMX/Practica01_EquipoEM_SRS_v0.1'],
   ['CC-01', 'Convertir el inicio de sesión en RF-10', 'Era un caso auxiliar sin criterio propio ni trazabilidad', 'SRS v1.0, trazabilidad, historia HU-10 y pruebas de sesión', 'Implementado', `${REPO}/issues/41`],
   ['CC-02', 'RF-05: avisos en la aplicación y buzón de salida, sin SMTP', 'No hay servidor SMTP disponible ni confirmado', 'El envío real pasa a otra versión; el solicitante se entera por la aplicación', 'Implementado', `${REPO}/issues/25`],
-  ['CC-03', 'RF-08: PDF con la vista de impresión del navegador', 'Generarlo en el servidor exige una dependencia externa', 'Un paso más para el usuario; el producto conserva 0 dependencias', 'Implementado', `${REPO}/issues/42`],
+  ['CC-03', 'RF-08: PDF con la vista de impresión del navegador', 'Generarlo en el servidor exige una dependencia externa', 'Un paso más para el usuario; evita agregar una biblioteca', 'Implementado', `${REPO}/issues/42`],
   ['CC-04', 'Ciclo de vida con el patrón State', 'Las reglas de estado estaban repetidas en 6 switch', 'ServicioSolicitudes baja de 55 a 42 puntos de decisión; sin cambio de comportamiento (43/43)', 'Implementado', `${REPO}/pull/32`],
+  ['CC-05', 'Guardar la información en una base de datos relacional (H2 embebida)', 'Observación de la revisión del 18/12/2026; los TSV no tenían transacciones ni claves foráneas', 'Nuevos repositorios y esquema SQL, una biblioteca externa y migración automática desde la 1.0.x; las pantallas no cambian', 'Implementado', `${REPO}/issues/63`],
+  ['CC-06', 'Un diagrama por cada caso de uso', 'Observación de la revisión del 18/12/2026', 'Ocho diagramas en Casos de uso; el producto no cambia', 'Implementado', `${REPO}/issues/64`],
 ].map(objeto(['id', 'cambio', 'justificacion', 'impacto', 'estado', 'referencia']));
 
 const riesgos = [
-  ['R-01', 'Pérdida o corrupción de los datos TSV por un corte durante la escritura', 'Media', 'Alto', 'Escritura a un temporal y reemplazo atómico; respaldo antes de cada despliegue', 'CP-27; respaldo-y-restauracion-local.txt en las evidencias de CI/CD', 'Controlado'],
+  ['R-01', 'Pérdida o corrupción de los datos por un corte, una actualización o una reversión', 'Media', 'Alto', 'Transacciones escritas a disco al confirmar; respaldo antes de cada despliegue; migración que no modifica los originales', 'CP-27, CP-64 y CP-65; migracion-v1.1.0-local.txt en las evidencias de CI/CD', 'Controlado'],
   ['R-02', 'Acceso no autorizado o robo de sesión', 'Media', 'Alto', 'PBKDF2, bloqueo, sesión rotada, CSRF, CSP y permisos por rol', 'CP-23 a CP-25, CP-30 a CP-34 y CP-46', 'Controlado'],
   ['R-03', 'Liberar una versión defectuosa', 'Media', 'Alto', 'El pipeline bloquea ante cualquier fallo; reversión automática y manual', 'Ejecuciones 49821232713 (bloqueo) y 49827672476 (rollback); reversion-automatica-local.txt', 'Controlado'],
   ['R-04', 'Contraseñas sin cifrar en tránsito si se publica en la red sin HTTPS', 'Media', 'Alto', 'Escucha solo en el equipo local por omisión; en red se exige un proxy con TLS', 'Revisión de la configuración', 'Aceptado con guía'],
-  ['R-05', 'Accesos lentos si muchas personas entran al mismo tiempo', 'Baja', 'Medio', 'Documentado; el costo de PBKDF2 solo afecta al inicio de sesión', 'CP-41: hasta 15.8 s con 50 accesos simultáneos en Windows', 'Aceptado'],
+  ['R-05', 'Accesos lentos si muchas personas entran al mismo tiempo', 'Baja', 'Medio', 'Documentado; el costo de PBKDF2 solo afecta al inicio de sesión', 'CP-41: hasta 21.0 s con 50 accesos simultáneos en Windows', 'Aceptado'],
   ['R-06', 'Requisitos basados en supuestos sin confirmar con un cliente real', 'Alta', 'Medio', 'Supuestos S-01 a S-10 identificados; guía de entrevista y prueba de usabilidad preparadas', 'Usabilidad comprobada con 5 personas (CP-48); falta confirmar los supuestos con la coordinación', 'Abierto'],
+  ['R-07', 'Vulnerabilidad o abandono de la biblioteca H2', 'Baja', 'Medio', 'Versión fija verificada con SHA-256, sin consola web ni puerto de red; revisión trimestral; SQL común para cambiar de motor', 'verificar-calidad.sh, control 3', 'Controlado'],
 ].map(objeto(['id', 'riesgo', 'probabilidad', 'impacto', 'mitigacion', 'verificacion', 'estado']));
 
 // Criterios de aceptación: la columna de resultado se calcula en el XLSX con las pruebas citadas.
@@ -216,10 +225,12 @@ const tareas = [
   ['COL-03', 37, 'Agregar casos de prueba', 4, 'Terminada'],
   ['COL-02', 36, 'Prueba de usabilidad con 5 personas', 4, 'Terminada'],
   ['COL-01', 35, 'Verificar la interfaz en Firefox', 4, 'Terminada'],
+  ['MEJ-01', 30, 'Distinguir datos dañados de entradas inválidas', 4, 'Terminada'],
+  ['T-13', 63, 'Base de datos relacional y versión 1.1.0', 4, 'Terminada'],
+  ['T-14', 64, 'Un diagrama por cada caso de uso', 4, 'Terminada'],
 ].map(objeto(['id', 'issue', 'tarea', 'iteracion', 'estado']));
 
 const pendientes = [
-  ['MEJ-01', 30, 'Distinguir datos dañados de entradas inválidas', 'Media'],
   ['MEJ-03', 57, 'Hacer más fácil de encontrar el registro de fallas', 'Media'],
   ['COL-04', 38, 'Buscar solicitudes por folio o texto', 'Media'],
   ['COL-05', 39, 'Revisión de accesibilidad', 'Media'],

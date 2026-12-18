@@ -10,7 +10,6 @@ Este proyecto recibe aportaciones de compañeros de Ingeniería de Software. No 
 | [#38 · COL-04](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/38) | Agregar un buscador de solicitudes | JDK 17 |
 | [#39 · COL-05](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/39) | Revisar la accesibilidad | Navegador con Lighthouse |
 | [#40 · COL-06](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/40) | Revisar un componente a fondo | Leer Java |
-| [#30 · MEJ-01](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/30) | Distinguir datos dañados de entradas inválidas | JDK 17 |
 
 Comenta en el issue para apartarlo. También puedes proponer otra mejora con un issue nuevo.
 
@@ -63,7 +62,7 @@ La primera vez, GitHub puede pedir que el autor apruebe la ejecución del pipeli
 ## 5. Estilo
 
 - Código y documentos en español; nombres que expliquen la intención.
-- Solo el JDK en `03_Software/src`: no se aceptan bibliotecas externas sin acordarlo en un issue.
+- El código de `03_Software/src` solo importa paquetes del JDK. La única biblioteca externa es la base de datos H2; no se agregan otras sin acordarlo en un issue.
 - Commits cortos: `feat:`, `fix:`, `test:`, `docs:` o `refactor:`, con el número de issue.
 - Los PDF se generan desde el `.md` de la misma carpeta. Edita el `.md`; el autor regenera el PDF.
 - Si usaste inteligencia artificial, indícalo en el pull request y verifica el resultado.

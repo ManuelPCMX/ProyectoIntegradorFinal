@@ -49,7 +49,7 @@ Una tabla de transiciones habría resuelto los cambios de estado, pero no las di
 | Patrón | Ubicación | Qué aporta |
 |---|---|---|
 | Observer | [PublicadorDeEventos](../../03_Software/src/main/java/sigsop/notificaciones/PublicadorDeEventos.java) | El servicio publica un hecho sin conocer a quién avisa. Si un oyente falla, los demás continúan |
-| Repository | [RepositorioSolicitudes](../../03_Software/src/main/java/sigsop/persistencia/RepositorioSolicitudes.java) | Las reglas no conocen el formato TSV; las pruebas usan la versión en memoria |
+| Repository | [RepositorioSolicitudes](../../03_Software/src/main/java/sigsop/persistencia/RepositorioSolicitudes.java) | Las reglas no conocen el SQL; las pruebas usan la versión en memoria. En la 1.1.0 se cambiaron los archivos por una base de datos sin tocar el dominio |
 | Factory | [FabricaDeRepositorios](../../03_Software/src/main/java/sigsop/persistencia/FabricaDeRepositorios.java) | `persistencia.tipo` elige la familia de repositorios |
 | Decorator | [Filtros](../../03_Software/src/main/java/sigsop/web/Filtros.java) | Cada ruta se envuelve con autenticación, rol y CSRF |
 
@@ -170,13 +170,15 @@ CP-43 recorre los 5 estados con 8 operaciones (40 combinaciones) y compara resul
 |---|---|---|
 | Responsabilidad única | Estados, horario, cifrado y avisos tienen su propia clase | `ControladorSolicitudes` atiende rutas y genera HTML |
 | Abierto/cerrado | Un nuevo canal de aviso es un oyente más | Un nuevo estado también exige su valor en `EstadoSolicitud` |
-| Sustitución de Liskov | Los repositorios en memoria y en archivo son intercambiables en las pruebas | La versión en archivo hereda de la de memoria; la composición sería más clara |
+| Sustitución de Liskov | Los repositorios en memoria y en base de datos implementan la misma interfaz y son intercambiables | La versión en memoria no deshace los cambios si algo falla |
 | Segregación de interfaces | Un repositorio por tipo de dato | `Contenedor` expone todos los servicios a los controladores |
 | Inversión de dependencias | Los servicios reciben interfaces y el reloj | `HttpServer` se usa directamente en la capa web |
 
 ## 6. Análisis estático
 
-`javac` compila con todos los avisos tratados como error. CodeQL no reporta vulnerabilidades de seguridad. Quedan 6 avisos de calidad abiertos:
+`javac` compila con todos los avisos tratados como error. CodeQL no reporta vulnerabilidades de seguridad. Quedan 3 avisos de calidad abiertos:
 
 - **2 en `ServicioSolicitudes.registrar`** (posible valor nulo). Se revisaron y son falsos positivos: si falta un dato, el método termina antes con un error de validación. Extraer la validación también los eliminaría.
-- **4 sobre conversión de números** al leer los TSV. Son reales y corresponden a la limitación MEJ-01 ([#30](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/30)).
+- **1 sobre conversión de números** en `RepositorioSolicitudesEnMemoria`, que solo se usa en pruebas y demostraciones. El número sale de un folio generado por el propio sistema.
+
+Los otros 3 avisos de conversión que había en la 1.0.1 correspondían a la lectura de los TSV y se resolvieron en la 1.1.0, junto con MEJ-01 ([#30](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/30)).

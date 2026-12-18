@@ -12,14 +12,18 @@ titulo: Mantenimiento y operación
 
 ### Instalación rápida
 
-1. Descargue `sigsop-lab-1.0.1.zip` y `SHA256SUMS.txt` de [Releases](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/releases/tag/v1.0.1).
+1. Descargue `sigsop-lab-1.1.0.zip` y `SHA256SUMS.txt` de [Releases](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/releases/tag/v1.1.0).
 2. Verifique el paquete: `sha256sum -c SHA256SUMS.txt --ignore-missing`.
 3. Descomprima y ejecute `./scripts/ejecutar.sh` o, en PowerShell, `powershell -ExecutionPolicy Bypass -File scripts\ejecutar.ps1`.
 4. Abra `http://127.0.0.1:8080`.
 
+### Actualizar desde una versión 1.0.x
+
+No requiere pasos manuales. Copie su carpeta `datos` junto a la versión nueva e iníciela: los archivos TSV se copian a la base `datos/sigsop.mv.db` y quedan sin cambios.
+
 ### Uso real
 
-1. Cree una carpeta de datos limpia: `./scripts/inicializar-datos.sh datos`. El script pide la contraseña del administrador.
+1. Cree una base de datos limpia: `./scripts/inicializar-datos.sh datos`. El script pide la contraseña del administrador.
 2. Publique la aplicación detrás de un proxy con HTTPS y active `seguridad.cookieSegura=true`.
 3. Capture laboratorios, equipos, tipos de falla y usuarios.
 
@@ -29,7 +33,7 @@ El procedimiento con versiones está en el Plan de despliegue.
 
 ## 2. Reversión
 
-Requiere el repositorio, porque `revertir.sh` no viene en el ZIP. Desde `03_Software`, `./scripts/revertir.sh` vuelve a la última versión anterior que se desplegó con éxito; `./scripts/revertir.sh 0.9.0` elige una. Los datos se conservan porque el formato es el mismo. Se probó el 16/12/2026 ([ejecución 49827672476](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49827672476)). El Plan de rollback tiene los detalles.
+Requiere el repositorio, porque `revertir.sh` no viene en el ZIP. Desde `03_Software`, `./scripts/revertir.sh` vuelve a la última versión anterior que se desplegó con éxito; `./scripts/revertir.sh 0.9.0` elige una. Los datos se conservan: si la versión elegida es 1.0.x, el script copia la base a archivos TSV. Se probó el 18/12/2026 de la 1.1.0 a la 1.0.1 ([ejecución 50358144081](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50358144081)). El Plan de rollback tiene los detalles.
 
 ## 3. Respaldo y recuperación
 
@@ -38,9 +42,10 @@ Requiere el repositorio, porque `revertir.sh` no viene en el ZIP. Desde `03_Soft
 | Respaldar | `./scripts/respaldar.sh datos respaldos` | `scripts\respaldar.ps1` |
 | Restaurar | `./scripts/restaurar.sh respaldos/ARCHIVO.tar.gz datos` | `scripts\restaurar.ps1 -Archivo respaldos\ARCHIVO.tar.gz` |
 
-- Se probó el 17/12/2026: se dañaron los datos a propósito y la restauración los dejó idénticos ([registro](../../02_Gestion_CI_CD/Evidencias_de_Ejecucion/respaldo-y-restauracion-local.txt)).
+- **Detenga la aplicación antes de respaldar o restaurar.** Los scripts se niegan si está en ejecución, porque la base está en uso.
+- Se aceptan respaldos de la 1.1.0 y de las 1.0.x; los de las 1.0.x se copian a la base al iniciar.
+- Se probó el 17/12/2026 con la 1.0.1 ([registro](../../02_Gestion_CI_CD/Evidencias_de_Ejecucion/respaldo-y-restauracion-local.txt)) y el 18/12/2026 con la base de datos ([registro](../../02_Gestion_CI_CD/Evidencias_de_Ejecucion/migracion-v1.1.0-local.txt)).
 - El respaldo se verifica al crearse y se registra su SHA-256. Se conservan los 10 más recientes.
-- Antes de restaurar hay que detener la aplicación; el script se niega si está en ejecución.
 - Los datos actuales no se borran: quedan en `datos.antes-de-restaurar-<fecha>`.
 
 **Frecuencia sugerida:** diaria al cierre y antes de cada actualización, con una copia fuera del servidor. Conviene ensayar una restauración cada mes.
@@ -55,11 +60,11 @@ Es una aceptación técnica hecha por el autor con pruebas automatizadas. **No h
 
 | Dato | Valor |
 |---|---|
-| Versión | 1.0.1, etiqueta `v1.0.1`, commit `0820d0d` |
-| Publicación | 17/12/2026, 18:19 UTC |
-| Pipeline | [Ejecución 50124158939](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50124158939), 8 trabajos correctos |
-| Pruebas | 47 de 47 automatizadas |
-| Versión anterior | 1.0.0 |
+| Versión | 1.1.0, etiqueta `v1.1.0`, commit `656000f` |
+| Publicación | 18/12/2026, 18:12 UTC |
+| Pipeline | [Ejecución 50357328439](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50357328439), 8 trabajos correctos |
+| Pruebas | 53 de 53 automatizadas |
+| Versión anterior | 1.0.1 |
 
 El registro completo, con las sumas SHA-256, está en `02_Gestion_CI_CD/Registro_de_Liberacion.pdf`.
 
@@ -67,12 +72,11 @@ El registro completo, con las sumas SHA-256, está en `02_Gestion_CI_CD/Registro
 
 | ID | Limitación | Efecto | Alternativa |
 |---|---|---|---|
-| MEJ-01 ([#30](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/30)) | Un dato dañado en los TSV se muestra como error 400 | Confunde el diagnóstico | No editar los TSV a mano; restaurar un respaldo |
 | L-01 | No se envían correos | El aviso solo se ve en la aplicación | Revisar `correos-salientes.txt` |
-| L-02 | Una sola instancia | No hay alta disponibilidad | Respaldos y reversión |
+| L-02 | Una sola instancia; la base H2 admite un programa a la vez | No hay alta disponibilidad y hay que detener el sistema para respaldar | Respaldar fuera de horario; a futuro, un servidor de base de datos |
 | L-03 | Sin HTTPS propio | Riesgo si se expone directamente | Proxy con TLS |
-| L-04 | Accesos simultáneos lentos | Hasta 15.8 s con 50 entradas a la vez | Solo afecta al inicio de sesión |
-| L-05 | No hay transacción entre tablas | Un corte de energía puede dejar una operación a medias | Restaurar el respaldo |
+| L-04 | Accesos simultáneos lentos | Hasta 21.0 s con 50 entradas a la vez | Solo afecta al inicio de sesión |
+| L-05 | Otro motor de base de datos sin probar | Cambiar de H2 puede exigir ajustes en `esquema.sql` | Correr las pruebas con el motor nuevo antes de usarlo |
 | L-06 | Disponibilidad y versiones anteriores de los navegadores sin verificar | RNF-04 y RNF-05 incompletos | Medir `/salud` durante un mes |
 
 ### Defectos corregidos
@@ -86,7 +90,7 @@ El registro completo, con las sumas SHA-256, está en `02_Gestion_CI_CD/Registro
 | Correctivo | Registrar el defecto como issue, reproducirlo con una prueba, corregir y liberar un parche | Cuando ocurra | Mantenedor |
 | Preventivo | Revisar `sigsop.log`, espacio en disco y respaldos | Semanal | Responsable de TI |
 | Preventivo | Ensayar una restauración | Mensual | Responsable de TI |
-| Adaptativo | Actualizar Java y las acciones del pipeline | Trimestral | Mantenedor |
+| Adaptativo | Actualizar Java, H2 y las acciones del pipeline | Trimestral | Mantenedor |
 | Perfectivo | Priorizar mejoras del backlog | Por versión | Mantenedor y coordinación |
 
 ### Atención sugerida por severidad
@@ -106,16 +110,16 @@ Son metas propuestas; aún no hay un servicio en operación que las haya medido.
 |---|---|
 | La página no abre | `./scripts/verificar-salud.sh` y que el puerto esté libre |
 | «Código de incidente» en pantalla | Buscar ese código en el registro de la aplicación |
-| No inicia después de editar datos | Restaurar el último respaldo |
+| «No se pudo abrir la base de datos» | Que no haya otra copia de SIGSOP-Lab o una consulta abierta con los mismos datos |
+| «No se pudo migrar la fila…» | Corregir el dato en el archivo TSV que indica el mensaje; no se copió nada |
 | Una cuenta está bloqueada | Esperar 15 minutos o restablecer la contraseña |
 
 ## 8. Evolución futura
 
 | Versión | Propuesta | Motivo |
 |---|---|---|
-| 1.0.2 | MEJ-01 | Limitación conocida |
-| 1.1 | Buscar solicitudes, accesibilidad y versiones anteriores de los navegadores | Uso diario y RNF-05 |
-| 1.2 | Envío por SMTP con reintentos | Completar RF-05 |
-| 2.0 | Base de datos relacional y cuentas institucionales | Más datos, transacciones y varias instancias |
+| 1.2 | Buscar solicitudes, accesibilidad y versiones anteriores de los navegadores | Uso diario y RNF-05 |
+| 1.3 | Envío por SMTP con reintentos | Completar RF-05 |
+| 2.0 | Servidor de base de datos, por ejemplo PostgreSQL, y cuentas institucionales | Más datos y varias instancias |
 
 {{pendientes}}

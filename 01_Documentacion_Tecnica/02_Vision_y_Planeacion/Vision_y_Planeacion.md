@@ -22,13 +22,13 @@ SIGSOP-Lab es una aplicación web que concentra el proceso en un solo lugar: reg
 | Sin criterio de asignación | Asignación por la coordinación, con prioridad Alta cuando hay impacto |
 | Sin historial de atenciones | Historial por solicitud, reportes y exportación |
 
-Se eligió desarrollar un sistema propio porque el supuesto S-10 excluye gastar en licencias y pide funcionar en un servidor de recursos limitados. SIGSOP-Lab solo necesita Java 17 y no usa base de datos ni bibliotecas externas.
+Se eligió desarrollar un sistema propio porque el supuesto S-10 excluye gastar en licencias y pide funcionar en un servidor de recursos limitados. SIGSOP-Lab solo necesita Java 17: la base de datos H2 es gratuita y va incluida en la aplicación.
 
 ## 3. Objetivos
 
 **Objetivo general.** Desarrollar y entregar una aplicación web que permita registrar, asignar, dar seguimiento y cerrar las solicitudes de soporte técnico de los laboratorios, conservando el historial completo de cada una.
 
-| ID | Objetivo específico | Cómo se comprueba | Situación en la 1.0.1 |
+| ID | Objetivo específico | Cómo se comprueba | Situación en la 1.1.0 |
 |---|---|---|---|
 | OE-1 | Ofrecer un único canal de registro | RF-01 con CP-01, CP-02 y CP-35 | Cumplido en el sistema |
 | OE-2 | Evitar solicitudes duplicadas | RF-02 con CP-05 y CP-06 | Cumplido |
@@ -65,7 +65,7 @@ Se eligió desarrollar un sistema propio porque el supuesto S-10 excluye gastar 
 
 | Dimensión | Análisis | Conclusión |
 |---|---|---|
-| Técnica | El JDK incluye servidor HTTP, criptografía y manejo de archivos. La prueba de carga con 50 usuarios dio un percentil 95 de 862 ms en un equipo de 4 procesadores. | Factible, comprobado |
+| Técnica | El JDK incluye servidor HTTP, criptografía y acceso a bases de datos. La prueba de carga con 50 usuarios dio un percentil 95 de 1842 ms en un equipo de 4 procesadores. | Factible, comprobado |
 | Operativa | Cuatro roles con pantallas propias y uso desde celular. En la prueba con 5 personas, 4 registraron una falla en menos de 2 minutos sin ayuda. | Factible |
 | Económica | Java, GitHub y las herramientas usadas no tienen costo para este proyecto. | Factible |
 | Legal y de datos | Solo se guardan nombre, correo institucional y rol. El repositorio usa datos ficticios. | Factible; para uso real se requiere un aviso de privacidad |
@@ -83,7 +83,7 @@ Se usó un proceso **iterativo e incremental con prácticas ágiles**: backlog p
 | Iteraciones | [5 milestones](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/milestones?state=all) |
 | Cambios pequeños y revisables | [Pull requests](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/pulls?q=is%3Apr+is%3Amerged) |
 | Integración continua | [Ejecuciones de GitHub Actions](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions) |
-| Entregas incrementales | [Releases 0.9.0, 1.0.0 y 1.0.1](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/releases) |
+| Entregas incrementales | [Releases 0.9.0, 1.0.0, 1.0.1 y 1.1.0](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/releases) |
 
 ## 8. Plan de trabajo y cronograma
 
@@ -98,6 +98,7 @@ Las fechas son las que registra el repositorio. La construcción se concentró e
 | 3 · Refactorización y calidad | State, carga y responsividad | 16/12/2026 | PR #32 y PR #33 |
 | 4 · Liberación y operación | Versión 1.0.0, rollback y documentos | 16/12/2026 | PR #34 y versión 1.0.0 |
 | Mantenimiento | Aportaciones recibidas y correcciones | 17/12/2026 | PR #51, #52 y #55, y versión 1.0.1 |
+| Revisión | Base de datos relacional y un diagrama por caso de uso | 18/12/2026 | PR #65 y versión 1.1.0 |
 
 Siguen abiertas las tareas reservadas para quienes quieran aportar a este proyecto.
 
@@ -111,9 +112,9 @@ El seguimiento se hizo con issues agrupados por milestone. Las etiquetas indican
 
 | Tecnología | Uso | Por qué se eligió | Alternativa descartada |
 |---|---|---|---|
-| Java 17 (solo JDK) | Aplicación completa | Versión con soporte extendido; sin dependencias que actualizar | Spring Boot: más funciones, pero más memoria y complejidad de la necesaria |
+| Java 17 | Aplicación completa | Versión con soporte extendido; el código solo usa el JDK | Spring Boot: más funciones, pero más memoria y complejidad de la necesaria |
 | `com.sun.net.httpserver` | Servidor HTTP | Incluido en el JDK | Tomcat o Jetty |
-| Archivos TSV | Persistencia | Legibles, fáciles de respaldar y suficientes para una instancia | PostgreSQL: conviene si crecen los datos o las instancias |
+| H2 2.5 embebida, por JDBC | Base de datos relacional | Gratuita, sin servidor que instalar y con SQL común, lo que facilita pasar a otro motor | PostgreSQL: exige administrar un servidor; conviene si crecen los datos o las instancias. Archivos TSV, usados hasta la 1.0.1: sin transacciones ni claves foráneas |
 | HTML, CSS y poco JavaScript | Interfaz | Funciona en equipos modestos y celulares | React: exige construir y mantener otra aplicación |
 | GitHub Actions y CodeQL | CI/CD y análisis | Integrado al repositorio | Jenkins: requiere un servidor |
 | PlantUML | Diagramas | Se versionan como texto | Editores gráficos |

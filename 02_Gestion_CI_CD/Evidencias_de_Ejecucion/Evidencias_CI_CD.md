@@ -13,6 +13,8 @@ indice: secciones
 | Rollback de 1.0.0 a 0.9.0 | [49827672476](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49827672476) | Correcta |
 | Liberación y despliegue de 1.0.1 | [50124158939](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50124158939) | Correcta, 8 trabajos |
 | Rollback de 1.0.1 a 1.0.0 | [50124722529](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50124722529) | Correcta |
+| Liberación y despliegue de 1.1.0 | [50357328439](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50357328439) | Correcta, 8 trabajos |
+| Rollback de 1.1.0 a 1.0.1 | [50358144081](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50358144081) | Correcta |
 
 La lista hasta la versión 1.0.0 está en [ejecuciones.tsv](ejecuciones.tsv): incluye también los tres primeros intentos, que fallaron por DEF-01 y DEF-02.
 
@@ -76,7 +78,25 @@ La etiqueta `v1.0.1` pasó los 8 trabajos y se desplegó en «pruebas». Despué
 
 ![Ejecución del rollback de 1.0.1 a 1.0.0](09-rollback-v1.0.1.png)
 
-## 7. Revisión técnica
+## 7. Versión 1.1.0
+
+La etiqueta `v1.1.0` pasó los 8 trabajos y se desplegó en «pruebas». Es la primera versión con base de datos, así que el rollback también comprueba el paso de la base a los archivos TSV de la 1.0.1.
+
+![Ejecución de la etiqueta v1.1.0](10-liberacion-v1.1.0.png)
+
+![Release 1.1.0 con sus artefactos](11-release-v1.1.0.png)
+
+| Hora (UTC) | Acción | Versión | Desde | Resultado |
+|---|---|---|---|---|
+| 18:14:36 | Despliegue | 1.0.1 | Ninguna | Exitoso |
+| 18:14:39 | Despliegue | 1.1.0 | 1.0.1 | Exitoso |
+| 18:14:41 | Reversión | 1.0.1 | 1.1.0 | Exitoso |
+
+![Ejecución del rollback de 1.1.0 a 1.0.1](12-rollback-v1.1.0.png)
+
+En un equipo local se instaló la 1.0.1 y se hicieron tres cambios de versión seguidos, con una solicitud nueva en cada paso, y se conservaron todas: [migracion-v1.1.0-local.txt](migracion-v1.1.0-local.txt).
+
+## 8. Revisión técnica
 
 El PR #28 incluye una revisión con tres hallazgos: DEF-05, MEJ-01 y MEJ-02. Es una autorrevisión con apoyo de IA y no sustituye la de un compañero.
 

@@ -93,7 +93,7 @@ const f = (formula, result) => ({ formula, result });
 
 const resultados = d.resultadosDeCi();
 const todas = [
-  ...resultados.map((r) => ({ ...r, evidencia: 'Evidencias/resultados-pruebas-v1.0.1-ci.txt', detalle: `Cumple lo esperado (${r.ms} ms)`, modo: 'Automática' })),
+  ...resultados.map((r) => ({ ...r, evidencia: 'Evidencias/resultados-pruebas-v1.1.0-ci.txt', detalle: `Cumple lo esperado (${r.ms} ms)`, modo: 'Automática' })),
   ...d.pruebasExternas,
 ].sort((a, b) => a.id.localeCompare(b.id));
 const estadoDe = Object.fromEntries(todas.map((p) => [p.id, p.resultado]));
@@ -101,7 +101,7 @@ const requisitosDe = (cp) => Object.entries(d.trazabilidad).filter(([, t]) => t[
 
 function registro() {
   const wb = libro('Registro de calidad de SIGSOP-Lab');
-  const V = `SIGSOP-Lab ${d.VERSION} (commit ${d.COMMIT}), 17/12/2026.`;
+  const V = `SIGSOP-Lab ${d.VERSION} (commit ${d.COMMIT}), 18/12/2026.`;
 
   hoja(wb, '1 Requisitos', 'Requisitos', `${V} Estado de implementación y de verificación de cada requisito. «Verificado» exige una prueba aprobada que cubra todo el criterio.`,
     [['ID', 9], ['Tipo', 13], ['Nombre', 20], ['Descripción', 42], ['Origen', 15], ['Prioridad', 10], ['Criterio de aceptación', 46], ['Implementación', 15], ['Verificación', 14], ['Observaciones', 34]],
@@ -136,7 +136,7 @@ function registro() {
     ['Calidad', 'Lint, doclint, búsqueda de secretos, dependencias y métricas', 'scripts/verificar-calidad.sh', 'Cada push a main, PR y etiqueta', run(d.RUN.liberacion), 'Aprobada'],
     ['CodeQL', 'Análisis estático de seguridad y calidad', '.github/workflows/ci-cd.yml', 'Cada push a main, PR y etiqueta', run(d.RUN.liberacion), 'Aprobada'],
     ['Despliegue', 'CP-44: paquete liberado, salud y prueba de humo', 'scripts/desplegar.sh --humo', 'Cada etiqueta vX.Y.Z', run(d.RUN.liberacion), 'Aprobada'],
-    ['Rollback', 'CP-45: 1.0.1 a 1.0.0', 'scripts/revertir.sh', 'A petición (desplegar.yml)', run(d.RUN.rollback), 'Aprobada'],
+    ['Rollback', 'CP-45: 1.1.0 a 1.0.1', 'scripts/revertir.sh', 'A petición (desplegar.yml)', run(d.RUN.rollback), 'Aprobada'],
     ['Bloqueo controlado', 'La etiqueta v0.9.0-rc.1 contenía DEF-05: CP-46 falló y no se empaquetó ni se liberó', 'scripts/probar.sh', 'Evidencia de fallo', run(d.RUN.bloqueo), 'Fallida'],
     ['Corrección', 'La misma suite después de corregir DEF-05', 'scripts/probar.sh', 'Evidencia de corrección', run(d.RUN.correccion), 'Aprobada'],
   ];

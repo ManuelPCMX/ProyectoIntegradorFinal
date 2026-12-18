@@ -28,11 +28,18 @@ La decisión la toma el responsable de TI y la informa a la coordinación.
 4. Entre al sistema y abra una solicitud reciente.
 5. Registre el defecto como issue, con la versión y el fragmento del registro.
 
-El script respalda los datos, detiene la versión actual, inicia la elegida y comprueba su salud.
+El script detiene la versión actual, respalda los datos, los adapta si hace falta, inicia la elegida y comprueba su salud.
 
 ## 3. Datos
 
-Las versiones 0.9.0, 1.0.0 y 1.0.1 usan el mismo formato, así que la reversión **conserva** lo capturado. Si una versión dañara los datos, se puede restaurar un respaldo en el mismo paso:
+La reversión **conserva** lo capturado.
+
+| Cambio | Qué hace el script con los datos |
+|---|---|
+| De 1.1.0 a 1.0.x | Copia la base a archivos TSV y guarda la base en `compartido/respaldos` |
+| De 1.0.x a 1.1.0 | Nada; la aplicación copia los TSV a la base al iniciar |
+| Entre versiones 1.0.x | Nada; usan el mismo formato |
+Si una versión dañara los datos, se puede restaurar un respaldo en el mismo paso:
 
 ```bash
 ./scripts/revertir.sh 0.9.0 --destino /opt/sigsop \
@@ -55,7 +62,19 @@ Se hizo el 16/12/2026 con las versiones publicadas ([ejecución 49827672476](htt
 
 ![Ejecución del simulacro de rollback](Evidencias_de_Ejecucion/04-rollback.png)
 
-El 17/12/2026 se repitió con la versión actual: de 1.0.1 a 1.0.0, también correcto ([ejecución 50124722529](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50124722529)).
+El 17/12/2026 se repitió de 1.0.1 a 1.0.0, también correcto ([ejecución 50124722529](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50124722529)).
+
+### De base de datos a archivos TSV
+
+El 18/12/2026 se ensayó el regreso de la 1.1.0 a la 1.0.1 con los paquetes publicados ([ejecución 50358144081](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50358144081)).
+
+| Hora (UTC) | Acción | Versión | Resultado |
+|---|---|---|---|
+| 18:14:36 | Despliegue | 1.0.1 | Exitoso |
+| 18:14:39 | Despliegue | 1.1.0 | Exitoso |
+| 18:14:41 | Reversión | 1.0.1 | Exitoso |
+
+Antes se probó en un equipo local con datos nuevos: se registró una solicitud en cada versión al pasar de 1.0.1 a 1.1.0, volver a 1.0.1 y subir otra vez. Las cuatro se conservaron, con folios consecutivos ([registro](Evidencias_de_Ejecucion/migracion-v1.1.0-local.txt)).
 
 ### Reversión automática
 

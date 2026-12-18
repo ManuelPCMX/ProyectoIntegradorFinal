@@ -45,7 +45,7 @@ const TABLAS = {
 /** Ruta, desde Casos_de_Uso.md, del diagrama propio de un caso de uso; falla si no existe. */
 function diagramaDe(id) {
   const carpeta = '04_Diseno_de_Software/Diagramas_UML/casos_de_uso';
-  const archivo = fs.readdirSync(path.join(d.REPO, '01_Documentacion_Tecnica', carpeta)).find((f) => f.startsWith(id.toLowerCase() + '_') && f.endsWith('.png'));
+  const archivo = fs.readdirSync(path.join(d.RAIZ, '01_Documentacion_Tecnica', carpeta)).find((f) => f.startsWith(id.toLowerCase() + '_') && f.endsWith('.png'));
   if (!archivo) throw new Error(`Falta el diagrama de ${id}`);
   return `../${carpeta}/${archivo}`;
 }
@@ -133,7 +133,7 @@ function aHtml(archivo) {
   const indice = meta.indice === 'no' ? '' : `<nav class="indice"><h2>Contenido</h2><ol${entradas.length > 34 ? ' class="larga"' : ''}>${entradas.map(([n, t, id]) => `<li class="n${n}"><a href="#${id}">${t}</a></li>`).join('')}</ol></nav>`;
   const portada = `<section class="portada"><div class="institucion">Centro Universitario Hidalguense · Ingeniería de Software<br>Proyecto Integrador Final</div>
 <h1>${meta.titulo}</h1><div class="sub">${meta.subtitulo || 'SIGSOP-Lab · Gestión de solicitudes de soporte técnico de laboratorios'}</div>
-<dl><dt>Autor</dt><dd>José Manuel Carpio Peña</dd><dt>Docente</dt><dd>Erick Renato Vega Ceron</dd><dt>Versión</dt><dd>SIGSOP-Lab ${d.VERSION}</dd><dt>Fecha</dt><dd>17 de diciembre de 2026</dd><dt>Repositorio</dt><dd>${d.REPO.replace('https://', '')}</dd></dl></section>`;
+<dl><dt>Autor</dt><dd>José Manuel Carpio Peña</dd><dt>Docente</dt><dd>Erick Renato Vega Ceron</dd><dt>Versión</dt><dd>SIGSOP-Lab ${d.VERSION}</dd><dt>Fecha</dt><dd>18 de diciembre de 2026</dd><dt>Repositorio</dt><dd>${d.REPO.replace('https://', '')}</dd></dl></section>`;
   return { meta, html: `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${meta.titulo}</title><style>${ESTILO}</style></head><body>${portada}${indice}<main>${cuerpo}</main></body></html>` };
 }
 
