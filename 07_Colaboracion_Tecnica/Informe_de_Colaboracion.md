@@ -105,7 +105,6 @@ Siguen abiertas estas tareas para los compañeros:
 
 | Issue | Tarea |
 |---|---|
-| [#36](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/36) | Participar en la prueba de usabilidad |
 | [#38](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/38) | Buscar solicitudes por folio o texto |
 | [#39](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/39) | Revisar la accesibilidad |
 | [#40](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/40) | Revisar un componente |

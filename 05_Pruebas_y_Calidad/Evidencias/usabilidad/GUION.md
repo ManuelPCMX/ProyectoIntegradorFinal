@@ -2,7 +2,7 @@
 
 **Criterio:** de 5 personas, al menos 4 registran una solicitud completa en menos de 2 minutos y sin ayuda.
 
-**Situación:** no se ha realizado. Faltan 5 participantes.
+**Situación:** se realizó el 17/12/2026 y cumplió con 4 de 5. Ver [RESULTADOS.md](RESULTADOS.md).
 
 ## Preparación
 

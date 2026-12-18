@@ -66,7 +66,7 @@ Se eligió desarrollar un sistema propio porque el supuesto S-10 excluye gastar 
 | Dimensión | Análisis | Conclusión |
 |---|---|---|
 | Técnica | El JDK incluye servidor HTTP, criptografía y manejo de archivos. La prueba de carga con 50 usuarios dio un percentil 95 de 862 ms en un equipo de 4 procesadores. | Factible, comprobado |
-| Operativa | Cuatro roles con pantallas propias y uso desde celular. Falta probarlo con usuarios reales. | Factible, con validación pendiente |
+| Operativa | Cuatro roles con pantallas propias y uso desde celular. En la prueba con 5 personas, 4 registraron una falla en menos de 2 minutos sin ayuda. | Factible |
 | Económica | Java, GitHub y las herramientas usadas no tienen costo para este proyecto. | Factible |
 | Legal y de datos | Solo se guardan nombre, correo institucional y rol. El repositorio usa datos ficticios. | Factible; para uso real se requiere un aviso de privacidad |
 | Tiempo | El alcance se dividió en iteraciones con prioridad para los requisitos Alta. | Factible |

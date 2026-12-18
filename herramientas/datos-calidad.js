@@ -23,7 +23,7 @@ const requisitos = [
   ['RF-09', 'Funcional', 'Gestionar usuarios y catálogos', 'El administrador da de alta, de baja y modifica usuarios, roles, laboratorios, equipos y tipos de falla.', 'S-09', 'Media', 'Un usuario dado de baja no puede iniciar sesión y su historial se conserva.', 'Implementado', 'Verificado', ''],
   ['RF-10', 'Funcional', 'Iniciar y cerrar sesión', 'El usuario entra con su cuenta, accede a las funciones de su rol, cambia su contraseña y cierra la sesión.', 'S-09, CC-01', 'Alta', 'Con credenciales válidas entra a su panel; con inválidas recibe un mensaje genérico; al salir, la sesión deja de ser válida.', 'Implementado', 'Verificado', 'Agregado en la versión 1.0 del SRS (CC-01).'],
   ['RNF-01', 'No funcional', 'Rendimiento', 'Las operaciones de registro y consulta responden en tiempos acotados.', 'S-10', 'Media', 'Con 50 usuarios concurrentes, el 95 % de las operaciones de registro y consulta responde en 3 s o menos.', 'Implementado', 'Verificado', 'p95 de 862 ms (Windows) y 186 ms (CI).'],
-  ['RNF-02', 'No funcional', 'Usabilidad', 'Un usuario nuevo puede registrar una solicitud sin capacitación previa.', 'S-07, S-02', 'Alta', 'De 5 usuarios, al menos 4 registran una solicitud completa en menos de 2 minutos y sin ayuda.', 'Implementado', 'No verificado', 'Falta la sesión con 5 personas (issue #36).'],
+  ['RNF-02', 'No funcional', 'Usabilidad', 'Un usuario nuevo puede registrar una solicitud sin capacitación previa.', 'S-07, S-02', 'Alta', 'De 5 usuarios, al menos 4 registran una solicitud completa en menos de 2 minutos y sin ayuda.', 'Implementado', 'Verificado', 'Prueba con 5 personas el 17/12/2026: 4 de 5 cumplen.'],
   ['RNF-03', 'No funcional', 'Seguridad', 'El acceso requiere autenticación y los permisos dependen del rol.', 'S-09', 'Alta', 'Sin sesión no hay acceso; un solicitante recibe 403 en funciones de coordinación; contraseñas con PBKDF2 y sal; bloqueo de 15 min tras 5 fallos; sesión de 30 min de inactividad.', 'Implementado', 'Verificado', ''],
   ['RNF-04', 'No funcional', 'Disponibilidad', 'El sistema está disponible durante el horario de atención.', 'S-05', 'Media', 'Disponibilidad mínima del 95 % de lunes a sábado de 7:00 a 21:00, medida mensualmente.', 'Implementado', 'No verificado', 'Requiere un mes de operación. Existe /salud para medirla.'],
   ['RNF-05', 'No funcional', 'Compatibilidad', 'La interfaz se adapta a distintos tamaños de pantalla.', 'S-07', 'Media', 'RF-01 y RF-06 se usan sin desplazamiento horizontal a 360 y 1366 px en las dos versiones más recientes de Chrome, Firefox y Edge.', 'Implementado', 'Parcial', 'Cumple en Chrome 159, Edge 159 y Firefox 162. Faltan las versiones anteriores.'],
@@ -45,7 +45,7 @@ const trazabilidad = {
   'RF-09': ['CU-08', 'SDD 3 y 7', 'ServicioUsuarios, ServicioCatalogos, ControladorAdministracion', 'CP-20, CP-21, CP-22', '#10, PR #28'],
   'RF-10': ['Todos', 'SDD 8', 'ServicioAutenticacion, GestorDeSesiones, ControladorSesion', 'CP-23, CP-34, CP-39, CP-46', '#11, #41, PR #28'],
   'RNF-01': ['CU-01, CU-02', 'SDD 10', 'ServidorWeb, RepositorioSolicitudesEnArchivo', 'CP-41', '#14, PR #33'],
-  'RNF-02': ['CU-01', 'SDD 7; prototipos', 'ControladorSolicitudes, app.js', 'CP-48', '#36'],
+  'RNF-02': ['CU-01', 'SDD 7; prototipos', 'ControladorSolicitudes, app.js', 'CP-48', '#36, #57'],
   'RNF-03': ['Todos', 'SDD 8', 'Filtros, GestorDeSesiones, CifradorDeContrasenas, Html', 'CP-24, CP-25, CP-30, CP-31, CP-32, CP-33, CP-34, CP-39, CP-46, CP-60', '#11, #29, #31, PR #28, PR #51'],
   'RNF-04': ['Todos', 'SDD 10; diagrama 09', 'ControladorPanel (/salud), verificar-salud.sh', 'CP-37, CP-49', '#18'],
   'RNF-05': ['CU-01, CU-02', 'SDD 7', 'estilos.css, Plantilla', 'CP-42', '#14, #35, PR #33, PR #46'],
@@ -138,7 +138,7 @@ const pruebasExternas = [
   ['CP-42', 'Compatibilidad', 'Verificación responsiva del RNF-05', 'Aprobada', '24 de 24 comprobaciones cumplen en Chrome 159, Edge 159 y Firefox 162.', 'Evidencias/responsivo/resultado.txt y Evidencias/responsivo/firefox/resultado.txt', 'Automática (local y CI)'],
   ['CP-44', 'Aceptación', 'Prueba de humo del paquete liberado', 'Aprobada', 'Despliegue de 1.0.1 EXITOSO en «pruebas».', `${REPO}/actions/runs/${RUN.liberacion}`, 'Automática'],
   ['CP-45', 'Operación', 'Rollback de 1.0.1 a 1.0.0', 'Aprobada', '/salud informó 1.0.0 después de revertir; prueba de humo exitosa.', `${REPO}/actions/runs/${RUN.rollback}`, 'Automática'],
-  ['CP-48', 'Aceptación', 'Prueba de usabilidad del RNF-02 con 5 personas', 'No ejecutada', 'Pendiente de participantes (issue #36).', `${REPO}/issues/36`, 'Manual'],
+  ['CP-48', 'Aceptación', 'Prueba de usabilidad del RNF-02 con 5 personas', 'Aprobada', '4 de 5 cumplen: 1:52, 1:49, 1:04 y 1:18 sin ayuda; P5 tardó 2:34 y necesitó ayuda.', 'Evidencias/usabilidad/RESULTADOS.md', 'Manual'],
   ['CP-49', 'Operación', 'Disponibilidad mensual del RNF-04', 'No ejecutada', 'Requiere un mes de operación.', 'Sin evidencia: no se ha ejecutado', 'Manual'],
 ].map(objeto(['id', 'tipo', 'nombre', 'resultado', 'detalle', 'evidencia', 'modo']));
 
@@ -168,7 +168,7 @@ const riesgos = [
   ['R-03', 'Liberar una versión defectuosa', 'Media', 'Alto', 'El pipeline bloquea ante cualquier fallo; reversión automática y manual', 'Ejecuciones 49821232713 (bloqueo) y 49827672476 (rollback); reversion-automatica-local.txt', 'Controlado'],
   ['R-04', 'Contraseñas sin cifrar en tránsito si se publica en la red sin HTTPS', 'Media', 'Alto', 'Escucha solo en el equipo local por omisión; en red se exige un proxy con TLS', 'Revisión de la configuración', 'Aceptado con guía'],
   ['R-05', 'Accesos lentos si muchas personas entran al mismo tiempo', 'Baja', 'Medio', 'Documentado; el costo de PBKDF2 solo afecta al inicio de sesión', 'CP-41: hasta 15.8 s con 50 accesos simultáneos en Windows', 'Aceptado'],
-  ['R-06', 'Requisitos basados en supuestos sin confirmar con un cliente real', 'Alta', 'Medio', 'Supuestos S-01 a S-10 identificados; guía de entrevista y prueba de usabilidad preparadas', 'Pendiente: issue #36', 'Abierto'],
+  ['R-06', 'Requisitos basados en supuestos sin confirmar con un cliente real', 'Alta', 'Medio', 'Supuestos S-01 a S-10 identificados; guía de entrevista y prueba de usabilidad preparadas', 'Usabilidad comprobada con 5 personas (CP-48); falta confirmar los supuestos con la coordinación', 'Abierto'],
 ].map(objeto(['id', 'riesgo', 'probabilidad', 'impacto', 'mitigacion', 'verificacion', 'estado']));
 
 // Criterios de aceptación: la columna de resultado se calcula en el XLSX con las pruebas citadas.
@@ -214,12 +214,13 @@ const tareas = [
   ['T-12', 55, 'Versión 1.0.1 con las aportaciones recibidas', 4, 'Terminada'],
   ['MEJ-02', 31, 'Cerrar las demás sesiones al cambiar la contraseña', 4, 'Terminada'],
   ['COL-03', 37, 'Agregar casos de prueba', 4, 'Terminada'],
+  ['COL-02', 36, 'Prueba de usabilidad con 5 personas', 4, 'Terminada'],
   ['COL-01', 35, 'Verificar la interfaz en Firefox', 4, 'Terminada'],
 ].map(objeto(['id', 'issue', 'tarea', 'iteracion', 'estado']));
 
 const pendientes = [
   ['MEJ-01', 30, 'Distinguir datos dañados de entradas inválidas', 'Media'],
-  ['COL-02', 36, 'Prueba de usabilidad con 5 personas', 'Alta'],
+  ['MEJ-03', 57, 'Hacer más fácil de encontrar el registro de fallas', 'Media'],
   ['COL-04', 38, 'Buscar solicitudes por folio o texto', 'Media'],
   ['COL-05', 39, 'Revisión de accesibilidad', 'Media'],
   ['COL-06', 40, 'Revisión técnica de un componente', 'Media'],

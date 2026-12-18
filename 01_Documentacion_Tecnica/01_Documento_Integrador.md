@@ -11,12 +11,12 @@ SIGSOP-Lab es una aplicación web para registrar, asignar, atender, cerrar y rep
 |---|---|---|
 | Implementación funcional | 10 de 10 (100 %) | 100 % |
 | Cobertura de trazabilidad | 19 de 19 (100 %) | 100 % |
-| Ejecución de pruebas | 51 de 53 (96.2 %) | 95 % |
-| Aprobación de pruebas | 51 de 51 (100 %) | 95 % |
-| Verificación no funcional | 2 de 5 (40 %) | 80 % |
+| Ejecución de pruebas | 52 de 53 (98.1 %) | 95 % |
+| Aprobación de pruebas | 52 de 52 (100 %) | 95 % |
+| Verificación no funcional | 3 de 5 (60 %) | 80 % |
 | Defectos críticos pendientes | 0 | 0 |
 
-**Lo que falta.** La verificación no funcional no alcanza la meta: no se ha probado la usabilidad con personas, no hay un mes de operación para medir la disponibilidad y la compatibilidad solo se comprobó en la versión actual de cada navegador, no en la anterior. También está pendiente el video demostrativo.
+**Lo que falta.** La verificación no funcional no alcanza la meta: no hay un mes de operación para medir la disponibilidad y la compatibilidad solo se comprobó en la versión actual de cada navegador, no en la anterior. También está pendiente el video demostrativo.
 
 ## 2. Problema y propuesta
 
@@ -97,7 +97,7 @@ La refactorización dejó una lección parecida. El código creció 65 líneas, 
 
 También quedó claro que un pipeline no reemplaza la revisión. Las pruebas pasaban cuando existía la redirección abierta; se descubrió al leer el código. Después, la prueba agregada evitó que esa versión se publicara.
 
-Lo más débil es la validación con personas. El sistema responde rápido y cumple sus reglas, pero aún no se sabe si alguien que no lo conoce puede usarlo sin ayuda. Ese es el siguiente paso antes de pensar en nuevas funciones.
+La prueba con personas cambió lo que se esperaba. Cuatro de cinco registraron una falla en menos de 2 minutos, pero a una le costó encontrar dónde reportar y buscaba «internet» en lugar de «red». Ninguna prueba automática habría encontrado eso.
 
 ### Reflexión personal
 
@@ -121,9 +121,10 @@ Se usó Claude Code (Anthropic) como apoyo para programar, escribir pruebas, rev
 | Revisión del código | Los hallazgos se reprodujeron antes de corregirlos |
 | Documentos | Los datos se tomaron de ejecuciones, archivos y commits del repositorio |
 | Entrevista, revisión por papeles y ensayo de usabilidad | Son simulados y así se indica; se tratan como supuestos |
+| Prueba de usabilidad | Con 5 personas el 17/12/2026; los tiempos salen de los archivos de datos |
 | Capturas y mediciones | Se obtuvieron de la aplicación en ejecución |
 
-No hubo entrevistas con clientes reales ni pruebas con usuarios, y nada de eso se reporta como realizado. El autor es responsable de comprender y defender el contenido.
+No hubo entrevistas con clientes reales, y no se reportan como realizadas. El autor es responsable de comprender y defender el contenido.
 
 ## 12. Referencias
 

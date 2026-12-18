@@ -73,7 +73,7 @@ El registro completo, con las sumas SHA-256, está en `02_Gestion_CI_CD/Registro
 | L-03 | Sin HTTPS propio | Riesgo si se expone directamente | Proxy con TLS |
 | L-04 | Accesos simultáneos lentos | Hasta 15.8 s con 50 entradas a la vez | Solo afecta al inicio de sesión |
 | L-05 | No hay transacción entre tablas | Un corte de energía puede dejar una operación a medias | Restaurar el respaldo |
-| L-06 | Usabilidad, disponibilidad y versiones anteriores de los navegadores sin verificar | RNF-02, RNF-04 y RNF-05 incompletos | Issue #36 |
+| L-06 | Disponibilidad y versiones anteriores de los navegadores sin verificar | RNF-04 y RNF-05 incompletos | Medir `/salud` durante un mes |
 
 ### Defectos corregidos
 
