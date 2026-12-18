@@ -34,7 +34,7 @@ SIGSOP-Lab registra, asigna, da seguimiento, cierra y reporta las solicitudes de
 
 ### Perspectiva del producto
 
-Es una aplicación web independiente. Se ejecuta en un equipo con Java 17 y se usa desde el navegador. Guarda sus datos en archivos dentro de una carpeta configurable.
+Es una aplicación web independiente. Se ejecuta en un equipo con Java 17 y se usa desde el navegador. Guarda sus datos en una base de datos relacional H2, incluida en la aplicación, dentro de una carpeta configurable.
 
 ### Roles
 
