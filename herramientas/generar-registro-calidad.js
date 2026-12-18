@@ -157,7 +157,7 @@ function registro() {
     d.riesgos.map((r) => [r.id, r.riesgo, r.probabilidad, r.impacto, r.mitigacion, r.verificacion, r.estado]));
 
   const aceptar = { Aprobada: 'Aceptado', 'No ejecutada': 'Pendiente', Parcial: 'Pendiente', Fallida: 'No aceptado' };
-  hoja(wb, '10 Aceptación', 'Aceptación', 'El resultado se calcula con el estado de la prueba citada en «5 Resultados». Es una aceptación técnica del autor; falta la de usuarios reales (CP-48).',
+  hoja(wb, '10 Aceptación', 'Aceptación', 'El resultado se calcula con el estado de la prueba citada en «5 Resultados». Es una aceptación técnica del autor, más la prueba de usabilidad con 5 personas (CP-48).',
     [['ID', 8], ['Requisitos', 16], ['Escenario', 46], ['Resultado esperado', 44], ['Prueba', 10], ['Estado de la prueba', 14], ['Aceptación', 14]],
     d.aceptacion.map((a, i) => {
       const n = 5 + i;
@@ -179,9 +179,9 @@ function registro() {
   const indicadores = [
     ['Implementación funcional', 'RF implementados ÷ RF totales', f(`COUNTIFS(${REQ('B')},"Funcional",${REQ('H')},"Implementado")`, cuenta(rf, (r) => r.implementacion === 'Implementado')), f(`COUNTIF(${REQ('B')},"Funcional")`, rf.length), 1, 'Los 10 requisitos funcionales están en la versión 1.0.1. RF-05 y RF-08 se entregan con el alcance definido en CC-02 y CC-03.'],
     ['Cobertura de trazabilidad', 'Requisitos y reglas trazados ÷ totales', f(`COUNTIF('2 Trazabilidad'!$H$5:$H$${finReq},"Sí")`, d.requisitos.length), f(`COUNTA('2 Trazabilidad'!$A$5:$A$${finReq})`, d.requisitos.length), 1, 'Cada requisito tiene diseño, componente, implementación y caso de prueba. Que un caso exista no significa que se haya ejecutado.'],
-    ['Ejecución de pruebas', 'Pruebas ejecutadas ÷ planeadas', f(`COUNTA(${RES})-COUNTIF(${RES},"No ejecutada")`, ejecutadas), f(`COUNTA(${RES})`, todas.length), 0.95, 'Faltan CP-48 (usabilidad con 5 personas) y CP-49 (un mes de disponibilidad).'],
-    ['Aprobación de pruebas', 'Pruebas aprobadas ÷ ejecutadas', f(`COUNTIF(${RES},"Aprobada")`, aprobadas), f('C7', ejecutadas), 0.95, 'Ninguna falló. Las 2 no ejecutadas no se cuentan.'],
-    ['Verificación no funcional', 'RNF verificados ÷ RNF totales', f(`COUNTIFS(${REQ('B')},"No funcional",${REQ('I')},"Verificado")`, cuenta(rnf, (r) => r.verificacion === 'Verificado')), f(`COUNTIF(${REQ('B')},"No funcional")`, rnf.length), 0.8, 'Verificados: rendimiento y seguridad. Compatibilidad es parcial; usabilidad y disponibilidad no se han medido. Es el punto más débil del proyecto.'],
+    ['Ejecución de pruebas', 'Pruebas ejecutadas ÷ planeadas', f(`COUNTA(${RES})-COUNTIF(${RES},"No ejecutada")`, ejecutadas), f(`COUNTA(${RES})`, todas.length), 0.95, 'Falta CP-49 (un mes de disponibilidad).'],
+    ['Aprobación de pruebas', 'Pruebas aprobadas ÷ ejecutadas', f(`COUNTIF(${RES},"Aprobada")`, aprobadas), f('C7', ejecutadas), 0.95, 'Ninguna falló. La no ejecutada no se cuenta.'],
+    ['Verificación no funcional', 'RNF verificados ÷ RNF totales', f(`COUNTIFS(${REQ('B')},"No funcional",${REQ('I')},"Verificado")`, cuenta(rnf, (r) => r.verificacion === 'Verificado')), f(`COUNTIF(${REQ('B')},"No funcional")`, rnf.length), 0.8, 'Verificados: rendimiento, seguridad y usabilidad. Compatibilidad es parcial y disponibilidad no se ha medido.'],
   ];
   const ws = hoja(wb, '11 Indicadores', 'Indicadores de calidad', 'Todas las cifras son fórmulas sobre las hojas anteriores. Si el denominador es 0, el resultado es «No aplica». Las metas (azul) son decisión del autor y se pueden editar.',
     [['Indicador', 28], ['Fórmula', 34], ['Numerador', 12], ['Denominador', 13], ['Resultado', 12], ['Meta', 10], ['Cumple', 11], ['Interpretación', 70]],

@@ -6,7 +6,7 @@ Este proyecto recibe aportaciones de compañeros de Ingeniería de Software. No 
 
 | Tarea | Qué harás | Necesitas |
 |---|---|---|
-| [#36 · COL-02](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/36) | Participar en la prueba de usabilidad | Un cronómetro y Java 17 |
+| [#57 · MEJ-03](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/57) | Hacer más fácil de encontrar el registro de fallas | JDK 17 |
 | [#38 · COL-04](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/38) | Agregar un buscador de solicitudes | JDK 17 |
 | [#39 · COL-05](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/39) | Revisar la accesibilidad | Navegador con Lighthouse |
 | [#40 · COL-06](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/40) | Revisar un componente a fondo | Leer Java |

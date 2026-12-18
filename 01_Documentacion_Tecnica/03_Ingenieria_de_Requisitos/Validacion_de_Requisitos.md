@@ -5,7 +5,7 @@ indice: secciones
 
 ## 1. Alcance de esta validación
 
-El autor revisó los requisitos con una lista de control y los contrastó con el producto construido y sus pruebas. **No participó un cliente ni hubo usuarios reales**, así que la validación está incompleta.
+El autor revisó los requisitos con una lista de control y los contrastó con el producto construido y sus pruebas. **No participó un cliente.** Cinco personas que no conocían el sistema hicieron la prueba de usabilidad; falta la aprobación de un cliente real.
 
 | Actividad | Quién | Situación |
 |---|---|---|
@@ -14,7 +14,7 @@ El autor revisó los requisitos con una lista de control y los contrastó con el
 | Revisión simulada por papeles | Autor, con apoyo de IA | Hecha (sección 4) |
 | Ensayo simulado de usabilidad | Autor | Hecho (sección 4) |
 | Pruebas de aceptación automatizadas | Pipeline de CI/CD | Hechas |
-| Prueba de usabilidad con 5 personas | Compañeros | Pendiente ([#36](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/36)) |
+| Prueba de usabilidad con 5 personas | Autor, con 5 participantes | Hecha el 17/12/2026: 4 de 5 cumplen (sección 4) |
 | Aprobación de un cliente real | Coordinación de laboratorios | Pendiente |
 
 ## 2. Lista de control
@@ -25,7 +25,7 @@ El autor revisó los requisitos con una lista de control y los contrastó con el
 | No ambiguo | ¿Tiene una sola interpretación? | Se corrigieron 3 (sección 3) |
 | Completo | ¿Cubre N-01 a N-06? | Sí; además se agregó RF-10 |
 | Consistente | ¿Se contradice con otro? | Se resolvieron 4 conflictos (C-01 a C-04) |
-| Verificable | ¿Su criterio se puede medir? | Sí; 2 aún no se han medido |
+| Verificable | ¿Su criterio se puede medir? | Sí; 1 aún no se ha medido |
 | Factible | ¿Se puede construir con las restricciones? | Sí, después de CC-02 y CC-03 |
 | Trazable | ¿Llega a diseño, código y prueba? | Sí: 19 de 19 |
 
@@ -69,9 +69,25 @@ Muestra cómo se registrará y evaluará la prueba del RNF-02. El criterio es qu
 | 4 | Computadora | 1:51 | No | Ninguna | Sí |
 | 5 | Computadora | 3:00 | Sí | Le costó orientarse y no encontró rápido el folio | No |
 
-_Datos simulados por el autor. No cuentan como prueba ejecutada: CP-48 sigue pendiente._
+_Datos simulados por el autor. No cuentan como prueba ejecutada; la prueba real está más abajo._
 
 Con estos valores cumplirían 4 de 5. En la prueba real se observará sobre todo si la persona encuentra el folio después de registrar.
+
+### Prueba real de usabilidad
+
+Se hizo el 17/12/2026 con la versión 1.0.1 y cinco personas que no habían usado el sistema. Cada una registró una falla distinta.
+
+| Participante | Tiempo | Ayuda | ¿Cumple? |
+|---|---|---|---|
+| P1 | 1:52 | No | Sí |
+| P2 | 1:49 | No | Sí |
+| P3 | 1:04 | No | Sí |
+| P4 | 1:18 | No | Sí |
+| P5 | 2:34 | Sí | No |
+
+Cumplen 4 de 5, así que el RNF-02 queda verificado. Los tiempos salen de los archivos de datos de cada participante: van desde que se inició la aplicación hasta que se guardó la solicitud.
+
+Ninguna persona buscó el folio, al contrario de lo que suponía el ensayo. La dificultad estuvo en encontrar dónde reportar y en el nombre «Sin conexión a red» [#57](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/57). El detalle está en [RESULTADOS.md](../../05_Pruebas_y_Calidad/Evidencias/usabilidad/RESULTADOS.md).
 
 ## 5. Criterios de aceptación comprobados
 
@@ -79,4 +95,4 @@ Con estos valores cumplirían 4 de 5. En la prueba real se observará sobre todo
 
 ## 6. Conclusión
 
-Los requisitos funcionales y las reglas de negocio están implementados y verificados con pruebas. De los cinco no funcionales, dos están verificados, uno es parcial y dos siguen sin medirse. Antes de usar el sistema en una institución hay que confirmar los supuestos con la coordinación y hacer la prueba de usabilidad.
+Los requisitos funcionales y las reglas de negocio están implementados y verificados con pruebas. De los cinco no funcionales, tres están verificados, uno es parcial y uno sigue sin medirse. Antes de usar el sistema en una institución hay que confirmar los supuestos con la coordinación.

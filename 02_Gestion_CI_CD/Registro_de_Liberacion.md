@@ -28,7 +28,7 @@ indice: secciones
 | Defectos críticos abiertos | 0 |
 | Despliegue en «pruebas» | Salud y prueba de humo correctas |
 | Rollback a la 1.0.0 | Probado ([ejecución 50124722529](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50124722529)) |
-| Usabilidad con 5 personas | **Pendiente** |
+| Usabilidad con 5 personas | Hecha después de liberar: 4 de 5 cumplen |
 
 ## 2. Versión 1.0.0
 

@@ -59,14 +59,13 @@ Configuración, respaldos y operación: [03_Software/README.md](03_Software/READ
 |---|---|
 | Requisitos funcionales implementados | 10 de 10 |
 | Requisitos con trazabilidad completa | 19 de 19 |
-| Pruebas ejecutadas / aprobadas | 51 de 53 / 51 de 51 |
-| Requisitos no funcionales verificados | 2 de 5 |
+| Pruebas ejecutadas / aprobadas | 52 de 53 / 52 de 52 |
+| Requisitos no funcionales verificados | 3 de 5 |
 | Defectos críticos abiertos | 0 |
 
 **Pendiente:**
 
 - Video demostrativo ([#19](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/19)).
-- Prueba de usabilidad con 5 personas ([#36](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/36)).
 - Compatibilidad con la versión anterior de Chrome, Edge y Firefox; la actual ya se comprobó.
 - Un mes de operación para medir la disponibilidad.
 
