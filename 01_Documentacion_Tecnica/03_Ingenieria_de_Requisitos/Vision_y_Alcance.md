@@ -41,7 +41,7 @@ Para la coordinación, los técnicos y las personas que usan los laboratorios de
 
 ## 5. Límites y restricciones
 
-- Se ejecuta en una sola instancia y guarda los datos en archivos.
+- Se ejecuta en una sola instancia y guarda los datos en una base de datos incluida en la aplicación.
 - No se dispone de presupuesto para licencias y el servidor es limitado (S-10).
 - Debe publicarse dentro de la red institucional y detrás de HTTPS.
 
@@ -55,5 +55,5 @@ Los supuestos S-01 a S-10 se describen en Elicitación y análisis. Si uno resul
 |---|---|---|
 | Las funciones acordadas están disponibles | 10 de 10 requisitos funcionales | Cumplido |
 | Responde bien con 50 usuarios | Percentil 95 de 3 s o menos | Cumplido en la 1.1.0: 1842 ms en Windows y 444 ms en CI |
-| Se aprende sin capacitación | 4 de 5 personas registran en menos de 2 minutos | Sin medir |
+| Se aprende sin capacitación | 4 de 5 personas registran en menos de 2 minutos | Cumplido: 4 de 5 el 17/12/2026 |
 | Está disponible en horario hábil | 95 % mensual | Sin medir |

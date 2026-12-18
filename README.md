@@ -59,7 +59,7 @@ Configuración, respaldos y operación: [03_Software/README.md](03_Software/READ
 |---|---|
 | Requisitos funcionales implementados | 10 de 10 |
 | Requisitos con trazabilidad completa | 19 de 19 |
-| Pruebas ejecutadas / aprobadas | 52 de 53 / 52 de 52 |
+| Pruebas ejecutadas / aprobadas | 58 de 59 / 58 de 58 |
 | Requisitos no funcionales verificados | 3 de 5 |
 | Defectos críticos abiertos | 0 |
 
