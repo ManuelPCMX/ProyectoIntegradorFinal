@@ -109,7 +109,7 @@ También aprendí que un programa que funciona no siempre está bien hecho. Uno 
 
 Usé Claude Code como apoyo en el código, las pruebas, los diagramas y los documentos. Me ayudó a avanzar, pero también me obligó a revisar y entender lo que entregaba, porque soy yo quien tiene que explicarlo.
 
-Reconozco que el proyecto tiene límites: la entrevista fue simulada y falta probarlo con personas reales. Si lo volviera a hacer, hablaría con usuarios desde el principio. Me quedo con que la ingeniería de software también es entender a la gente, decidir y poder justificar por qué.
+Reconozco que el proyecto tiene límites: por el poco tiempo de entrega, la entrevista fue simulada, pero sí lo probé con cinco personas reales. Si lo volviera a hacer, hablaría con usuarios desde el principio. Me quedo con que la ingeniería de software también es entender a la gente, decidir y poder justificar por qué.
 
 ## 11. Uso de inteligencia artificial
 
