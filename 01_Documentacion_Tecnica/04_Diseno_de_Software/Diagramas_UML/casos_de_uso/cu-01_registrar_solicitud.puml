@@ -1,0 +1,25 @@
+@startuml cu-01_registrar_solicitud
+!include ../../estilo.iuml
+title CU-01 · Registrar solicitud
+left to right direction
+actor Solicitante as S
+rectangle "SIGSOP-Lab" {
+  usecase "**CU-01**\nRegistrar solicitud" as CU #D6E8F2
+  usecase "Validar datos\nmínimos (RN-01)" as DAT
+  usecase "Buscar solicitudes\nde la misma falla (RF-02)" as DUP
+  usecase "CU-06 Notificar cambios" as NOT
+  usecase "Vincularse a la\nsolicitud existente" as VIN #FFF8E1
+  usecase "Confirmar que\nes distinta" as DIS #FFF8E1
+  usecase "Corregir campos\nfaltantes" as COR #FFF8E1
+}
+S --> CU
+CU ..> DAT : <<include>>
+CU ..> DUP : <<include>>
+CU ..> NOT : <<include>>
+DUP <.. VIN : <<extend>>\n[A2: es la misma falla]
+DUP <.. DIS : <<extend>>\n[A2: es distinta]
+DAT <.. COR : <<extend>>\n[A1: faltan datos]
+legend bottom
+  RF-01, RF-02 y RN-01. Cualquier usuario con sesión puede registrar.
+endlegend
+@enduml

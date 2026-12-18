@@ -1,6 +1,6 @@
 @startuml 01_casos_de_uso
 !include ../estilo.iuml
-title Casos de uso de SIGSOP-Lab 1.0
+title Casos de uso de SIGSOP-Lab
 left to right direction
 actor Solicitante as S
 actor Técnico as T

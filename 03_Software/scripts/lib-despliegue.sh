@@ -6,7 +6,7 @@
 #  Estructura del destino (SIGSOP_DESTINO, por omisión ./despliegue):
 #    versiones/<v>/          paquete descomprimido de cada versión instalada
 #    compartido/config/      sigsop.properties (se conserva entre versiones)
-#    compartido/datos/       datos TSV (se conservan entre versiones)
+#    compartido/datos/       base de datos (se conserva entre versiones)
 #    compartido/respaldos/   respaldo automático antes de cada cambio
 #    compartido/registros/   salida del servidor (sigsop.log)
 #    VERSION_ACTUAL          versión en servicio
@@ -56,10 +56,31 @@ asegurar_puerto_libre() {
 }
 
 respaldar_datos() {
-  if [ -f "$DESTINO/compartido/datos/usuarios.tsv" ]; then
+  if [ -f "$DESTINO/compartido/datos/sigsop.mv.db" ] || [ -f "$DESTINO/compartido/datos/usuarios.tsv" ]; then
     echo "Respaldando los datos antes del cambio..."
-    (cd "$DESTINO/compartido" && "$SCRIPTS/respaldar.sh" datos respaldos | tail -n 2)
+    (cd "$DESTINO/compartido" && "$SCRIPTS/respaldar.sh" datos respaldos --forzar | tail -n 2)
   fi
+}
+
+# Las versiones 1.0.x guardan los datos en archivos TSV; desde la 1.1.0, en una base de datos.
+usa_tsv() { [ "$(printf '%s\n1.1.0\n' "${1%%-*}" | sort -V | head -n 1)" != "1.1.0" ]; }
+
+# Antes de iniciar una versión 1.0.x copia la base a TSV con el JAR de la versión que la
+# creó. La base se aparta: si después se vuelve a la 1.1.0, los TSV se copian de nuevo.
+#   $1 versión que se va a iniciar · $2 versión en servicio · $3 «sin-exportar» si la
+#   versión en servicio no llegó a funcionar (los TSV originales siguen intactos)
+adaptar_datos() {
+  local datos="$DESTINO/compartido/datos"
+  if ! usa_tsv "$1" || [ ! -f "$datos/sigsop.mv.db" ]; then return 0; fi
+  if [ "${3:-}" != "sin-exportar" ]; then
+    echo "Copiando la base de datos a archivos TSV para la versión $1..."
+    (cd "$DESTINO/compartido" && java -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 \
+        -jar "$DESTINO/versiones/$2/sigsop-lab-$2.jar" --config=config/sigsop.properties --exportar-tsv=datos) || return 1
+  fi
+  local apartada
+  apartada="respaldos/sigsop-$(date +%Y%m%d-%H%M%S).mv.db"
+  mv "$datos/sigsop.mv.db" "$DESTINO/compartido/$apartada"
+  echo "La base de datos se conserva en compartido/$apartada"
 }
 
 iniciar() {
@@ -74,6 +95,8 @@ iniciar() {
   fi
   (
     cd "$DESTINO/compartido"
+    # Las versiones 1.0.x llaman «archivo» a la persistencia en disco.
+    if usa_tsv "$version" && ! grep -q '^persistencia.tipo=memoria' "$config"; then export SIGSOP_PERSISTENCIA_TIPO=archivo; fi
     echo "---- $(date '+%Y-%m-%d %H:%M:%S') inicio de la versión $version ----" >> registros/sigsop.log
     SIGSOP_SERVIDOR_PUERTO="$PUERTO" nohup java -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -jar "$jar" --config=config/sigsop.properties >> registros/sigsop.log 2>&1 &
     echo $! > "$DESTINO/sigsop.pid"

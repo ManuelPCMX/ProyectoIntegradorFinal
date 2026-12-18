@@ -23,7 +23,7 @@ if (Test-Path $sumas) {
         Write-Host "${hoja}: OK"
     }
 }
-if (-not (& tar.exe -tzf $archivoAbs | Where-Object { $_ -like '*usuarios.tsv' })) { Write-Error 'El respaldo no contiene usuarios.tsv' }
+if (-not (& tar.exe -tzf $archivoAbs | Where-Object { $_ -like '*sigsop.mv.db' -or $_ -like '*usuarios.tsv' })) { Write-Error 'El respaldo no contiene datos de SIGSOP-Lab' }
 if (-not $Forzar) {
     try {
         Invoke-RestMethod -Uri "$Url/salud" -TimeoutSec 2 | Out-Null
@@ -38,4 +38,4 @@ if (Test-Path $Datos) {
 New-Item -ItemType Directory -Force $Datos | Out-Null
 & tar.exe -xzf $archivoAbs -C (Resolve-Path $Datos).Path
 if ($LASTEXITCODE -ne 0) { Write-Error 'No se pudo extraer el respaldo.' }
-Write-Host "Restaurado $hoja en $Datos ($((Get-ChildItem $Datos -Filter *.tsv).Count) tablas)."
+Write-Host "Restaurado $hoja en $Datos."

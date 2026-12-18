@@ -4,7 +4,6 @@ import static sigsop.web.Html.e;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.file.Files;
 import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.Comparator;
@@ -150,11 +149,10 @@ public final class ControladorPanel {
      * GET /salud: estado del servicio para el monitoreo y el pipeline (JSON).
      *
      * @param p petición
-     * @return 200 si el directorio de datos es escribible, 503 si no
+     * @return 200 si la base de datos responde y su directorio es escribible, 503 si no
      */
     public Respuesta salud(Peticion p) {
-        boolean datosOk = !"archivo".equalsIgnoreCase(c.configuracion().texto("persistencia.tipo"))
-                || Files.isWritable(c.configuracion().directorioDeDatos());
+        boolean datosOk = c.almacenamientoDisponible();
         String json = "{\"estado\":\"" + (datosOk ? "OK" : "DEGRADADO") + "\",\"version\":\"" + InformacionDeVersion.version()
                 + "\",\"inicio\":\"" + inicio + "\",\"ahora\":\"" + LocalDateTime.now(reloj) + "\"}";
         return Respuesta.contenido(datosOk ? 200 : 503, "application/json; charset=utf-8", ServidorWeb.utf8(json));

@@ -1,0 +1,23 @@
+@startuml cu-05_cerrar_solicitud
+!include ../../estilo.iuml
+title CU-05 · Cerrar solicitud
+left to right direction
+actor "Técnico asignado" as T
+actor Coordinador as C
+rectangle "SIGSOP-Lab" {
+  usecase "**CU-05**\nCerrar solicitud" as CU #D6E8F2
+  usecase "Describir la solución\n(RN-04)" as SOL
+  usecase "Guardar responsable,\nfecha y hora" as RES
+  usecase "CU-06 Notificar cambios" as NOT
+  usecase "Completar la solución" as COR #FFF8E1
+}
+T --> CU
+C --> CU
+CU ..> SOL : <<include>>
+CU ..> RES : <<include>>
+CU ..> NOT : <<include>>
+SOL <.. COR : <<extend>>\n[A1: menos de 10 caracteres]
+legend bottom
+  RF-07 y RN-04. Sin asignar no se ofrece el cierre (A2); cerrada no admite cambios.
+endlegend
+@enduml

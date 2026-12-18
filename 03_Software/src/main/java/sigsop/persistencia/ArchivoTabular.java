@@ -7,14 +7,12 @@ import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
-import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 /**
- * Archivo de texto tabular (valores separados por tabulador, UTF-8) que actúa como
- * tabla del modelo físico de datos. La primera línea contiene los nombres de las
+ * Archivo de texto tabular (valores separados por tabulador, UTF-8) con
+ * una tabla de las versiones 1.0.x. La primera línea contiene los nombres de las
  * columnas. Los tabuladores, saltos de línea y barras invertidas de los valores se
  * escapan; el valor vacío representa {@code null}.
  *
@@ -90,33 +88,6 @@ public final class ArchivoTabular {
         } catch (IOException e) {
             throw new UncheckedIOException("No se pudo escribir " + ruta, e);
         }
-    }
-
-    /**
-     * Agrega una fila al final sin reescribir la tabla (para tablas de solo inserción como el historial).
-     *
-     * @param fila fila a agregar
-     */
-    public void agregar(String[] fila) {
-        try {
-            crearDirectorio();
-            if (!Files.exists(ruta)) {
-                Files.writeString(ruta, String.join("\t", columnas) + "\n", StandardCharsets.UTF_8);
-            }
-            Files.writeString(ruta, linea(fila) + "\n", StandardCharsets.UTF_8, StandardOpenOption.APPEND);
-        } catch (IOException e) {
-            throw new UncheckedIOException("No se pudo agregar a " + ruta, e);
-        }
-    }
-
-    /** @return ruta del archivo */
-    public Path getRuta() {
-        return ruta;
-    }
-
-    /** @return copia de los nombres de columna */
-    public String[] getColumnas() {
-        return Arrays.copyOf(columnas, columnas.length);
     }
 
     private void crearDirectorio() throws IOException {

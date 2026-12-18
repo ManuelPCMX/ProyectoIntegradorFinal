@@ -73,9 +73,10 @@ public final class ServicioAutenticacion {
             throw new OperacionNoPermitida("La cuenta está dada de baja. Contacte al administrador.");
         }
         if (usuario.getIntentosFallidos() > 0 || usuario.getBloqueadoHasta() != null) {
-            usuario.setIntentosFallidos(0);
-            usuario.setBloqueadoHasta(null);
-            usuarios.guardar(usuario);
+            return usuarios.modificar(usuario.getId(), u -> {
+                u.setIntentosFallidos(0);
+                u.setBloqueadoHasta(null);
+            }).orElse(usuario);
         }
         return usuario;
     }
@@ -96,8 +97,8 @@ public final class ServicioAutenticacion {
         if (!nueva.equals(confirma)) {
             throw ErrorDeValidacion.de("confirmacion", "La confirmación no coincide con la contraseña nueva.");
         }
-        usuario.setHashContrasena(cifrador.cifrar(nueva));
-        usuarios.guardar(usuario);
+        String hash = cifrador.cifrar(nueva);
+        usuarios.modificar(usuario.getId(), u -> u.setHashContrasena(hash));
     }
 
     /**
@@ -113,12 +114,13 @@ public final class ServicioAutenticacion {
     }
 
     private void registrarFallo(Usuario usuario, LocalDateTime ahora) {
-        int intentos = usuario.getIntentosFallidos() + 1;
-        usuario.setIntentosFallidos(intentos);
-        if (intentos >= intentosMaximos) {
-            usuario.setBloqueadoHasta(ahora.plusMinutes(minutosDeBloqueo));
-            usuario.setIntentosFallidos(0);
-        }
-        usuarios.guardar(usuario);
+        usuarios.modificar(usuario.getId(), u -> {
+            int intentos = u.getIntentosFallidos() + 1;
+            u.setIntentosFallidos(intentos);
+            if (intentos >= intentosMaximos) {
+                u.setBloqueadoHasta(ahora.plusMinutes(minutosDeBloqueo));
+                u.setIntentosFallidos(0);
+            }
+        });
     }
 }

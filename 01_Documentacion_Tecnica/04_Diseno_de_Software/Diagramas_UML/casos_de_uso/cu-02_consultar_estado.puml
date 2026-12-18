@@ -1,0 +1,27 @@
+@startuml cu-02_consultar_estado
+!include ../../estilo.iuml
+title CU-02 · Consultar estado e historial
+left to right direction
+actor Solicitante as S
+actor Técnico as T
+actor Coordinador as C
+rectangle "SIGSOP-Lab" {
+  usecase "**CU-02**\nConsultar estado\ne historial" as CU #D6E8F2
+  usecase "Listar las solicitudes\nque puede ver" as LIS
+  usecase "Comprobar permiso\nsobre el folio" as PER
+  usecase "Mostrar datos\ne historial" as HIS
+  usecase "Filtrar por estado" as FIL #FFF8E1
+  usecase "Informar «Acceso denegado»\no «No encontrado»" as DEN #FFF8E1
+}
+S --> CU
+T --> CU
+C --> CU
+CU ..> LIS : <<include>>
+CU ..> PER : <<include>>
+CU ..> HIS : <<include>>
+LIS <.. FIL : <<extend>>\n[el usuario elige un estado]
+PER <.. DEN : <<extend>>\n[A1, A2: ajeno o inexistente]
+legend bottom
+  RF-06. El solicitante ve las suyas y las vinculadas; el técnico, además, las asignadas; el coordinador, todas.
+endlegend
+@enduml

@@ -14,11 +14,17 @@ servidor.puerto=8080
 servidor.hilos=32
 
 # --- Datos ---
-# archivo = tablas TSV en datos.directorio · memoria = sin persistencia (demostraciones)
-persistencia.tipo=archivo
+# bd = base de datos relacional · memoria = sin persistencia (demostraciones)
+# («archivo», de las versiones 1.0.x, equivale a «bd»: los TSV se copian a la base al iniciar)
+persistencia.tipo=bd
 datos.directorio=datos
-# Cargar los datos ficticios de demostración si el directorio está vacío
+# Cargar los datos ficticios de demostración si la base está vacía
 datos.semilla=true
+# Vacío = base H2 en datos.directorio/sigsop.mv.db. También acepta otra URL de JDBC.
+bd.url=
+bd.usuario=sigsop
+# Se aplica al crear la base. No la escriba aquí: use la variable SIGSOP_BD_CONTRASENA.
+bd.contrasena=
 
 # --- Seguridad (RNF-03) ---
 sesion.minutosInactividad=30

@@ -73,8 +73,7 @@ public final class Plantilla {
                     .append(enlace("/solicitudes", "Mis solicitudes"));
             default -> m.append(enlace("/solicitudes/nueva", "Nueva solicitud")).append(enlace("/solicitudes", "Mis solicitudes"));
         }
-        long noLeidas = contenedor.repositorios().notificaciones().deUsuario(u.getId()).stream()
-                .filter(n -> !n.isLeida()).count();
+        long noLeidas = contenedor.repositorios().notificaciones().contarSinLeer(u.getId());
         m.append("<li><a href=\"/notificaciones\">Notificaciones")
          .append(noLeidas > 0 ? " <span class=\"contador\" aria-label=\"" + noLeidas + " sin leer\">" + noLeidas + "</span>" : "")
          .append("</a></li>");

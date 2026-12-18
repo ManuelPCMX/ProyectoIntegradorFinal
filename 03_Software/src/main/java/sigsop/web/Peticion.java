@@ -87,9 +87,13 @@ public final class Peticion {
                 continue;
             }
             int igual = par.indexOf('=');
-            String nombre = URLDecoder.decode(igual < 0 ? par : par.substring(0, igual), StandardCharsets.UTF_8);
-            String valor = igual < 0 ? "" : URLDecoder.decode(par.substring(igual + 1), StandardCharsets.UTF_8);
-            valores.putIfAbsent(nombre, valor);
+            try {
+                String nombre = URLDecoder.decode(igual < 0 ? par : par.substring(0, igual), StandardCharsets.UTF_8);
+                String valor = igual < 0 ? "" : URLDecoder.decode(par.substring(igual + 1), StandardCharsets.UTF_8);
+                valores.putIfAbsent(nombre, valor);
+            } catch (IllegalArgumentException e) {
+                throw new MalFormada(e);
+            }
         }
         return valores;
     }
@@ -173,6 +177,15 @@ public final class Peticion {
 
     /** @return cookies a enviar */
     List<String> cookiesNuevas() { return cookiesNuevas; }
+
+    /** La dirección o el formulario no se pueden decodificar (por ejemplo, {@code %zz}). */
+    static final class MalFormada extends RuntimeException {
+        private static final long serialVersionUID = 1L;
+
+        MalFormada(Throwable causa) {
+            super("La dirección o el formulario contienen datos mal formados.", causa);
+        }
+    }
 
     /** El cuerpo supera el tamaño permitido (HTTP 413). */
     static final class CuerpoDemasiadoGrande extends RuntimeException {

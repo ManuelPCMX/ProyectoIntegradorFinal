@@ -25,7 +25,7 @@ REPORTE="build/reportes/resultados-pruebas.txt"
 
 set +e
 java -Dstdout.encoding=UTF-8 -Dsigsop.reporte=build/reportes/resultados-pruebas.tsv \
-     -cp "build/clases${SEP}build/pruebas" sigsop.pruebas.EjecutorDePruebas | tee "$REPORTE"
+     -cp "build/clases${SEP}build/pruebas${SEP}$(echo lib/h2-*.jar)" sigsop.pruebas.EjecutorDePruebas | tee "$REPORTE"
 ESTADO=${PIPESTATUS[0]}
 set -e
 

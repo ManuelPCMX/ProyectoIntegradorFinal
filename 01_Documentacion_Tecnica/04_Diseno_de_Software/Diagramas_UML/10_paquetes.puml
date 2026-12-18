@@ -16,11 +16,11 @@ package "sigsop.dominio\n(sin dependencias)" as dominio {
 web ..> config : 10
 web ..> servicios : 4
 web ..> dominio : 45
-config ..> servicios : 6
+config ..> servicios : 8
 config ..> notificaciones : 3
-config ..> persistencia : 1
-config ..> dominio : 1
-servicios ..> persistencia : 7
+config ..> persistencia : 5
+config ..> dominio : 3
+servicios ..> persistencia : 8
 servicios ..> notificaciones : 2
 servicios ..> dominio : 43
 notificaciones ..> persistencia : 5

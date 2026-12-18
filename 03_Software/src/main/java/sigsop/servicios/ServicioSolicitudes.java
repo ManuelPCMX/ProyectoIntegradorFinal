@@ -28,6 +28,7 @@ import sigsop.notificaciones.PublicadorDeEventos;
 import sigsop.persistencia.RepositorioCatalogos;
 import sigsop.persistencia.RepositorioSolicitudes;
 import sigsop.persistencia.RepositorioUsuarios;
+import sigsop.persistencia.Transacciones;
 
 /**
  * Casos de uso del ciclo de vida de una solicitud: registrar (CU-01), consultar
@@ -40,23 +41,27 @@ public final class ServicioSolicitudes {
     private final RepositorioSolicitudes solicitudes;
     private final RepositorioCatalogos catalogos;
     private final RepositorioUsuarios usuarios;
+    private final Transacciones transacciones;
     private final PublicadorDeEventos publicador;
     private final Clock reloj;
 
     /**
      * Crea el servicio.
      *
-     * @param solicitudes repositorio de solicitudes
-     * @param catalogos   repositorio de catálogos
-     * @param usuarios    repositorio de usuarios
-     * @param publicador  publicador de hechos (Observer)
-     * @param reloj       reloj del sistema
+     * @param solicitudes   repositorio de solicitudes
+     * @param catalogos     repositorio de catálogos
+     * @param usuarios      repositorio de usuarios
+     * @param transacciones guarda juntos la solicitud y su historial
+     * @param publicador    publicador de hechos (Observer)
+     * @param reloj         reloj del sistema
      */
     public ServicioSolicitudes(RepositorioSolicitudes solicitudes, RepositorioCatalogos catalogos,
-                               RepositorioUsuarios usuarios, PublicadorDeEventos publicador, Clock reloj) {
+                               RepositorioUsuarios usuarios, Transacciones transacciones,
+                               PublicadorDeEventos publicador, Clock reloj) {
         this.solicitudes = solicitudes;
         this.catalogos = catalogos;
         this.usuarios = usuarios;
+        this.transacciones = transacciones;
         this.publicador = publicador;
         this.reloj = reloj;
     }
@@ -122,13 +127,12 @@ public final class ServicioSolicitudes {
         LocalDateTime ahora = LocalDateTime.now(reloj);
         Solicitud nueva = new Solicitud(solicitudes.siguienteFolio(ahora.getYear()), actor.getId(), laboratorioId,
                 equipoId, tipoId, descripcion, impacto.equals("si"), ahora);
-        solicitudes.guardar(nueva);
         String detalle = "Solicitud registrada" + (nueva.isAfectaServicio() ? " con impacto: prioridad Alta (RN-03)." : ".");
         if (!duplicados.isEmpty()) {
             detalle += " El usuario indicó que es distinta de: "
                     + duplicados.stream().map(Solicitud::getFolio).collect(Collectors.joining(", ")) + ".";
         }
-        registrarEvento(nueva, actor, TipoEvento.REGISTRO, null, EstadoSolicitud.REGISTRADA, detalle);
+        guardarConEvento(nueva, actor, TipoEvento.REGISTRO, null, detalle);
         publicador.publicar(new EventoDeSolicitud(EventoDeSolicitud.Tipo.REGISTRADA, nueva, ahora));
         return new ResultadoRegistro(nueva, List.of());
     }
@@ -142,8 +146,7 @@ public final class ServicioSolicitudes {
      * @return posibles duplicados
      */
     public List<Solicitud> buscarPosiblesDuplicados(long laboratorioId, Long equipoId, long tipoFallaId) {
-        return solicitudes.listar().stream()
-                .filter(s -> s.getEstado().estaAbierta())
+        return solicitudes.abiertas(laboratorioId, tipoFallaId).stream()
                 .filter(s -> s.esMismaFalla(laboratorioId, equipoId, tipoFallaId))
                 .toList();
     }
@@ -167,9 +170,11 @@ public final class ServicioSolicitudes {
             return;
         }
         LocalDateTime ahora = LocalDateTime.now(reloj);
-        solicitudes.agregarVinculacion(new Vinculacion(s.getFolio(), actor.getId(), ahora));
-        registrarEvento(s, actor, TipoEvento.VINCULACION, null, null,
-                actor.getNombreCompleto() + " reportó la misma falla y se vinculó a esta solicitud.");
+        transacciones.realizar(() -> {
+            solicitudes.agregarVinculacion(new Vinculacion(s.getFolio(), actor.getId(), ahora));
+            registrarEvento(s, actor, TipoEvento.VINCULACION, null, null,
+                    actor.getNombreCompleto() + " reportó la misma falla y se vinculó a esta solicitud.");
+        });
     }
 
     // ------------------------------------------------------------------ CU-03 asignar
@@ -203,9 +208,8 @@ public final class ServicioSolicitudes {
         String tecnicoAnterior = nombre(s.getTecnicoId());
         LocalDateTime ahora = LocalDateTime.now(reloj);
         TipoEvento evento = s.asignar(tecnico.getId(), definitiva, ahora);
-        solicitudes.guardar(s);
         String movimiento = evento == TipoEvento.REASIGNACION ? "Reasignada de " + tecnicoAnterior + " a " : "Asignada a ";
-        registrarEvento(s, actor, evento, anterior, s.getEstado(),
+        guardarConEvento(s, actor, evento, anterior,
                 movimiento + tecnico.getNombreCompleto() + " con prioridad " + definitiva.etiqueta() + ".");
         publicador.publicar(new EventoDeSolicitud(EventoDeSolicitud.Tipo.ASIGNADA, s, ahora));
     }
@@ -226,9 +230,8 @@ public final class ServicioSolicitudes {
         exigirTecnicoAsignado(actor, s);
         EstadoSolicitud anterior = s.getEstado();
         s.cambiarEstado(nuevo);
-        solicitudes.guardar(s);
         String texto = Textos.limpiar(comentario);
-        registrarEvento(s, actor, TipoEvento.CAMBIO_ESTADO, anterior, nuevo, texto.isEmpty() ? null : texto);
+        guardarConEvento(s, actor, TipoEvento.CAMBIO_ESTADO, anterior, texto.isEmpty() ? null : texto);
     }
 
     /**
@@ -275,8 +278,7 @@ public final class ServicioSolicitudes {
         EstadoSolicitud anterior = s.getEstado();
         LocalDateTime ahora = LocalDateTime.now(reloj);
         s.cerrar(texto, actor.getId(), ahora);
-        solicitudes.guardar(s);
-        registrarEvento(s, actor, TipoEvento.CIERRE, anterior, s.getEstado(), texto);
+        guardarConEvento(s, actor, TipoEvento.CIERRE, anterior, texto);
         publicador.publicar(new EventoDeSolicitud(EventoDeSolicitud.Tipo.CERRADA, s, ahora));
     }
 
@@ -319,7 +321,8 @@ public final class ServicioSolicitudes {
      */
     public List<Solicitud> listarVisibles(Usuario actor) {
         Permisos.exigirSesion(actor);
-        return solicitudes.listar().stream().filter(s -> puedeVer(actor, s))
+        Set<String> vinculadas = foliosVinculados(actor);
+        return solicitudes.listar().stream().filter(s -> esPropia(actor, s) || vinculadas.contains(s.getFolio()))
                 .sorted(Comparator.comparing(Solicitud::getFechaRegistro).thenComparing(Solicitud::getFolio).reversed())
                 .toList();
     }
@@ -332,15 +335,17 @@ public final class ServicioSolicitudes {
      * @return {@code true} si puede verla
      */
     public boolean puedeVer(Usuario actor, Solicitud s) {
-        if (actor.getRol() == Rol.COORDINADOR || s.getSolicitanteId() == actor.getId()) {
-            return true;
-        }
-        if (actor.getRol() == Rol.TECNICO && s.getTecnicoId() != null && s.getTecnicoId() == actor.getId()) {
-            return true;
-        }
-        Set<String> vinculadas = solicitudes.vinculacionesDeUsuario(actor.getId()).stream()
-                .map(Vinculacion::folio).collect(Collectors.toSet());
-        return vinculadas.contains(s.getFolio());
+        return esPropia(actor, s) || foliosVinculados(actor).contains(s.getFolio());
+    }
+
+    /** Visible por el rol: todas para el coordinador; las registradas y las asignadas para los demás. */
+    private static boolean esPropia(Usuario actor, Solicitud s) {
+        return actor.getRol() == Rol.COORDINADOR || s.getSolicitanteId() == actor.getId()
+                || actor.getRol() == Rol.TECNICO && s.getTecnicoId() != null && s.getTecnicoId() == actor.getId();
+    }
+
+    private Set<String> foliosVinculados(Usuario actor) {
+        return solicitudes.vinculacionesDeUsuario(actor.getId()).stream().map(Vinculacion::folio).collect(Collectors.toSet());
     }
 
     // ------------------------------------------------------------------ apoyo
@@ -358,6 +363,14 @@ public final class ServicioSolicitudes {
     private String nombre(Long usuarioId) {
         return usuarioId == null ? "(sin técnico)"
                 : usuarios.buscarPorId(usuarioId).map(Usuario::getNombreCompleto).orElse("usuario " + usuarioId);
+    }
+
+    /** Guarda la solicitud y su evento en una transacción: se guardan los dos o ninguno. */
+    private void guardarConEvento(Solicitud s, Usuario actor, TipoEvento tipo, EstadoSolicitud anterior, String detalle) {
+        transacciones.realizar(() -> {
+            solicitudes.guardar(s);
+            registrarEvento(s, actor, tipo, anterior, s.getEstado(), detalle);
+        });
     }
 
     private void registrarEvento(Solicitud s, Usuario actor, TipoEvento tipo, EstadoSolicitud anterior,

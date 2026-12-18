@@ -1,0 +1,25 @@
+@startuml cu-03_asignar_solicitud
+!include ../../estilo.iuml
+title CU-03 · Asignar o reasignar solicitud
+left to right direction
+actor Coordinador as C
+rectangle "SIGSOP-Lab" {
+  usecase "**CU-03**\nAsignar o reasignar\nsolicitud" as CU #D6E8F2
+  usecase "Elegir técnico\nactivo (RN-02)" as TEC
+  usecase "Definir prioridad" as PRI
+  usecase "CU-06 Notificar cambios" as NOT
+  usecase "Fijar prioridad Alta\n(RN-03)" as ALT #FFF8E1
+  usecase "Registrar la reasignación\nen el historial" as REA #FFF8E1
+  usecase "Pedir el técnico" as ERR #FFF8E1
+}
+C --> CU
+CU ..> TEC : <<include>>
+CU ..> PRI : <<include>>
+CU ..> NOT : <<include>>
+PRI <.. ALT : <<extend>>\n[la falla tiene impacto]
+CU <.. REA : <<extend>>\n[A1: ya tenía técnico]
+TEC <.. ERR : <<extend>>\n[A2: no eligió técnico]
+legend bottom
+  RF-03, RN-02 y RN-03. La solicitud no debe estar cerrada.
+endlegend
+@enduml

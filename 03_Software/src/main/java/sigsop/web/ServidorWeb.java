@@ -78,8 +78,17 @@ public final class ServidorWeb {
     /** Detiene el servidor esperando hasta 1 segundo a las peticiones en curso. */
     public void detener() {
         servidor.stop(1);
-        hilos.shutdownNow();
         mantenimiento.shutdownNow();
+        // Se espera a las peticiones en curso: interrumpir una escritura cerraría el archivo de la base.
+        hilos.shutdown();
+        try {
+            if (!hilos.awaitTermination(10, TimeUnit.SECONDS)) {
+                hilos.shutdownNow();
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+        contenedor.close();
     }
 
     /** @return puerto en el que escucha */
@@ -96,8 +105,8 @@ public final class ServidorWeb {
             respuesta = despachar(peticion);
         } catch (Peticion.CuerpoDemasiadoGrande e) {
             respuesta = error(peticion, 413, "Contenido demasiado grande", e.getMessage());
-        } catch (IllegalArgumentException e) {
-            respuesta = error(peticion, 400, "Petición no válida", "La dirección o el formulario contienen datos mal formados.");
+        } catch (Peticion.MalFormada e) {
+            respuesta = error(peticion, 400, "Petición no válida", e.getMessage());
         } catch (RuntimeException e) {
             respuesta = errorInterno(peticion, e);
         }

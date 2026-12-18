@@ -24,14 +24,23 @@ class ServicioReportes {
 class ServicioUsuarios
 class ServicioCatalogos
 interface FabricaDeRepositorios <<Factory>> {
-  {static} +crear(tipo, directorio)
+  {static} +crear(tipo, apertura)
+  +transacciones(): Transacciones
 }
 interface RepositorioSolicitudes <<Repository>>
 interface RepositorioUsuarios <<Repository>>
 interface RepositorioCatalogos <<Repository>>
 interface RepositorioNotificaciones <<Repository>>
 class RepositorioSolicitudesEnMemoria
-class RepositorioSolicitudesEnArchivo
+class RepositorioSolicitudesEnBd
+class BaseDeDatos {
+  +consultar(sql, mapeo, parametros)
+  +insertar(sql, parametros): long
+  +ejecutar(trabajo)
+}
+interface Transacciones {
+  +ejecutar(trabajo)
+}
 class PublicadorDeEventos <<Subject>> {
   +suscribir(oyente)
   +publicar(evento)
@@ -55,7 +64,10 @@ ServicioReportes --> RepositorioSolicitudes
 ServicioReportes --> ServicioCatalogos
 ServicioReportes --> ServicioUsuarios
 RepositorioSolicitudes <|.. RepositorioSolicitudesEnMemoria
-RepositorioSolicitudesEnMemoria <|-- RepositorioSolicitudesEnArchivo
+RepositorioSolicitudes <|.. RepositorioSolicitudesEnBd
+RepositorioSolicitudesEnBd --> BaseDeDatos
+Transacciones <|.. BaseDeDatos
+ServicioSolicitudes --> Transacciones
 PublicadorDeEventos o--> "*" OyenteDeSolicitudes
 OyenteDeSolicitudes <|.. NotificadorEnAplicacion
 OyenteDeSolicitudes <|.. NotificadorPorCorreo

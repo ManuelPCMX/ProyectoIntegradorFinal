@@ -1,8 +1,9 @@
 # SIGSOP-Lab · Software
 
 Aplicación web para registrar, asignar, atender, cerrar y reportar solicitudes de soporte técnico
-de los laboratorios de informática. Está escrita en Java 17 usando **solo el JDK**, sin dependencias
-externas, frameworks ni base de datos. Los datos se guardan en archivos TSV.
+de los laboratorios de informática. Está escrita en Java 17, sin frameworks. Los datos se guardan en
+una base de datos relacional **H2** incluida en la aplicación, la única biblioteca externa
+([licencia y origen](lib/LEEME.md)). No hay que instalar ningún servidor de base de datos.
 
 ## Requisitos
 
@@ -20,7 +21,7 @@ externas, frameworks ni base de datos. Los datos se guardan en archivos TSV.
    - Linux o Git Bash: `./scripts/ejecutar.sh`
    - Windows PowerShell: `powershell -ExecutionPolicy Bypass -File scripts\ejecutar.ps1`
 3. Abra <http://127.0.0.1:8080>. La primera vez se cargan **datos de demostración ficticios**
-   (véase [database/semilla/LEEME.md](database/semilla/LEEME.md)).
+   (véase [database/README.md](database/README.md)).
 
 | Usuario | Contraseña | Rol |
 |---|---|---|
@@ -60,9 +61,11 @@ Por ejemplo, `servidor.puerto` se convierte en `SIGSOP_SERVIDOR_PUERTO=9090`.
 | Clave | Omisión | Descripción |
 |---|---|---|
 | `servidor.host` / `servidor.puerto` | `127.0.0.1` / `8080` | Interfaz y puerto de escucha. Para la red local use `0.0.0.0` detrás de un proxy con HTTPS. |
-| `persistencia.tipo` | `archivo` | `archivo` (TSV) o `memoria` (sin persistencia, para pruebas) |
-| `datos.directorio` | `datos` | Carpeta de los archivos TSV |
-| `datos.semilla` | `true` | Carga los datos ficticios si la carpeta no tiene `usuarios.tsv` |
+| `persistencia.tipo` | `bd` | `bd` (base de datos) o `memoria` (sin persistencia, para pruebas). `archivo`, de las versiones 1.0.x, equivale a `bd` |
+| `datos.directorio` | `datos` | Carpeta de la base de datos (`sigsop.mv.db`) |
+| `datos.semilla` | `true` | Carga los datos ficticios si la base está vacía |
+| `bd.url` | vacío | URL de JDBC; vacío usa la base H2 de `datos.directorio` |
+| `bd.usuario` / `bd.contrasena` | `sigsop` / vacío | Cuenta de la base. Indique la contraseña en la variable `SIGSOP_BD_CONTRASENA`, no en el archivo |
 | `sesion.minutosInactividad` | `30` | Expiración de la sesión |
 | `seguridad.intentosMaximos` / `seguridad.minutosBloqueo` | `5` / `15` | Bloqueo por intentos fallidos |
 | `seguridad.cookieSegura` | `false` | Ponga `true` cuando se sirva por HTTPS |
@@ -76,10 +79,11 @@ Por ejemplo, `servidor.puerto` se convierte en `SIGSOP_SERVIDOR_PUERTO=9090`.
 |---|---|
 | `verificar-salud.sh [URL] [VERSION] [SEG]` / `.ps1` | Comprueba que `/salud` responda `OK`, con la versión esperada si se indica |
 | `prueba-humo.sh [URL]` | Recorre el flujo crítico por HTTP: salud, inicio de sesión con CSRF, panel, solicitudes, reportes y cierre de sesión |
-| `respaldar.sh [datos] [respaldos]` / `.ps1` | Crea un respaldo `tar.gz` verificado, registra su SHA-256 y conserva los 10 más recientes |
+| `inicializar-datos.sh [datos] [correo]` | Crea una base limpia, solo con la cuenta `admin` |
+| `respaldar.sh [datos] [respaldos]` / `.ps1` | Con la aplicación detenida, crea un respaldo `tar.gz` verificado, registra su SHA-256 y conserva los 10 más recientes |
 | `restaurar.sh ARCHIVO [datos]` / `.ps1` | Restaura un respaldo y guarda los datos actuales como `datos.antes-de-restaurar-<fecha>` |
 | `desplegar.sh PAQUETE.zip [--humo]` | Verifica el SHA-256 e instala la versión, respalda los datos, arranca la versión y comprueba su salud; si la comprobación falla, **revierte automáticamente** |
-| `revertir.sh [VERSION]` | Rollback a la versión anterior desplegada con éxito, o a la versión indicada |
+| `revertir.sh [VERSION]` | Rollback a la versión anterior desplegada con éxito, o a la indicada. Si es una 1.0.x, copia la base a los archivos TSV que esa versión entiende |
 | `detener.sh` | Detiene la instancia administrada por `desplegar.sh` |
 
 `desplegar.sh`, `revertir.sh` y `detener.sh` se usan desde el repositorio; el ZIP de la release no los
@@ -88,22 +92,30 @@ incluye.
 Los procedimientos completos están en el plan de despliegue y el plan de rollback, ambos en
 `02_Gestion_CI_CD/`.
 
+## Base de datos
+
+Las tablas, las cuentas de demostración, cómo consultar la base y cómo migrarla están en
+[database/README.md](database/README.md). Los datos TSV de una versión 1.0.x se copian solos a la base
+en el primer inicio; los archivos originales no se modifican.
+
 ## Estructura
 
 ```text
 03_Software/
 ├── src/main/java/sigsop/
-│   ├── Aplicacion.java      punto de entrada (--version, --hash, --config=)
-│   ├── config/              configuración, versión, semilla y raíz de composición (Contenedor)
+│   ├── Aplicacion.java      punto de entrada (--version, --hash, --config=, --inicializar=, --exportar-tsv=)
+│   ├── config/              configuración, versión, preparación de la base y raíz de composición (Contenedor)
 │   ├── dominio/             entidades, enumeraciones, horario hábil y excepciones de negocio
-│   ├── persistencia/        repositorios en memoria y en TSV (Repository + Factory)
+│   ├── persistencia/        repositorios JDBC y en memoria (Repository + Factory), transacciones y migración
 │   ├── notificaciones/      eventos de solicitud y notificadores (Observer)
 │   ├── servicios/           casos de uso, autenticación y reportes
 │   └── web/                 servidor HTTP, sesiones, filtros (Decorator), controladores y vistas
 ├── src/main/resources/web/  estilos.css y app.js
 ├── tests/java/sigsop/pruebas/  ejecutor de pruebas propio y casos de prueba CP-NN
+├── tests/recursos/          datos de la versión 1.0.1 para probar la migración
+├── lib/                     motor H2, su licencia y su SHA-256
 ├── config/                  sigsop.properties.ejemplo
-├── database/                semilla ficticia (TSV) y descripción del modelo físico
+├── database/                esquema SQL, datos ficticios y guía de migración
 └── scripts/                 construcción, pruebas, calidad, empaquetado y operación
 ```
 

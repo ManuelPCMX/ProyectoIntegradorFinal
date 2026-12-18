@@ -31,8 +31,8 @@ public class RepositorioNotificacionesEnMemoria implements RepositorioNotificaci
                 .toList();
     }
 
-    /** @return todas las notificaciones (para persistirlas) */
-    protected List<Notificacion> todas() {
-        return notificaciones.values().stream().sorted(Comparator.comparingLong(Notificacion::getId)).toList();
+    @Override
+    public long contarSinLeer(long usuarioId) {
+        return notificaciones.values().stream().filter(n -> n.getUsuarioId() == usuarioId && !n.isLeida()).count();
     }
 }

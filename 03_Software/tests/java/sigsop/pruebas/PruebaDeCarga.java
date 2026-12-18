@@ -52,7 +52,7 @@ public final class PruebaDeCarga {
 
         Path datos = Files.createTempDirectory("sigsop-carga");
         ServidorWeb servidor = Aplicacion.iniciar(Configuracion.de(Map.of("servidor.puerto", "0",
-                "datos.directorio", datos.toString(), "persistencia.tipo", "archivo", "datos.semilla", "true")),
+                "datos.directorio", datos.toString(), "persistencia.tipo", "bd", "datos.semilla", "true")),
                 Clock.systemDefaultZone());
         List<Medida> medidas = new ArrayList<>();
         long duracionMs;

@@ -21,7 +21,7 @@ rectangle "Infraestructura · sigsop.persistencia y sigsop.config" as I {
   rectangle "Persistencia\n(Repository, Factory)" as PE
   rectangle "Configuración\ny armado" as CF
 }
-database "Datos TSV" as TSV
+database "Base de datos H2" as BD
 file "Buzón de salida" as BU
 NAV -down-> SW : HTTP
 SW -right-> FI
@@ -34,6 +34,6 @@ S1 -down-> DO
 S1 -down-> PE
 S1 -right-> NO
 NO -down-> PE
-PE -down-> TSV
+PE -down-> BD : JDBC
 NO -down-> BU
 @enduml

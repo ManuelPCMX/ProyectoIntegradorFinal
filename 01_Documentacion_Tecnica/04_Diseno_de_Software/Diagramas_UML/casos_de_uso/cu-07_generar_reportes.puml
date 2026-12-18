@@ -1,0 +1,25 @@
+@startuml cu-07_generar_reportes
+!include ../../estilo.iuml
+title CU-07 · Generar reportes
+left to right direction
+actor Coordinador as C
+rectangle "SIGSOP-Lab" {
+  usecase "**CU-07**\nGenerar reportes" as CU #D6E8F2
+  usecase "Elegir periodo\ny filtros" as FIL
+  usecase "Calcular totales\ny agrupaciones" as TOT
+  usecase "Marcar vencidas\n(RN-03)" as VEN
+  usecase "Exportar a CSV" as CSV #FFF8E1
+  usecase "Imprimir a PDF" as PDF #FFF8E1
+  usecase "Corregir las fechas" as ERR #FFF8E1
+}
+C --> CU
+CU ..> FIL : <<include>>
+CU ..> TOT : <<include>>
+CU ..> VEN : <<include>>
+CU <.. CSV : <<extend>>\n[pide el archivo]
+CU <.. PDF : <<extend>>\n[pide imprimir]
+FIL <.. ERR : <<extend>>\n[A1: fin anterior al inicio]
+legend bottom
+  RF-08 y RN-03. Sin coincidencias, los totales aparecen en cero (A2).
+endlegend
+@enduml

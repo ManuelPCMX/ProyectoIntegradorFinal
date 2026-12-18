@@ -19,4 +19,10 @@ public interface RepositorioNotificaciones {
      * @return notificaciones del usuario, de la más reciente a la más antigua
      */
     List<Notificacion> deUsuario(long usuarioId);
+
+    /**
+     * @param usuarioId destinatario
+     * @return cuántas notificaciones no ha leído
+     */
+    long contarSinLeer(long usuarioId);
 }

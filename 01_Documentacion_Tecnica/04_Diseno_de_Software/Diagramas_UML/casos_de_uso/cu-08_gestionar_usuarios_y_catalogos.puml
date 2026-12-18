@@ -1,0 +1,25 @@
+@startuml cu-08_gestionar_usuarios_y_catalogos
+!include ../../estilo.iuml
+title CU-08 · Gestionar usuarios y catálogos
+left to right direction
+actor Administrador as A
+rectangle "SIGSOP-Lab" {
+  usecase "**CU-08**\nGestionar usuarios\ny catálogos" as CU #D6E8F2
+  usecase "Gestionar usuarios" as USU
+  usecase "Gestionar catálogos" as CAT
+  usecase "Validar los datos" as VAL
+  usecase "Corregir los errores" as COR #FFF8E1
+  usecase "Dar de baja\nsin borrar historial" as BAJ #FFF8E1
+  usecase "Restablecer contraseña" as CON #FFF8E1
+}
+A --> CU
+USU --|> CU
+CAT --|> CU
+CU ..> VAL : <<include>>
+VAL <.. COR : <<extend>>\n[A2: inválido o repetido]
+CU <.. BAJ : <<extend>>\n[A1: ya no se usa]
+USU <.. CON : <<extend>>\n[el usuario la olvidó]
+legend bottom
+  RF-09. Catálogos: laboratorios, equipos y tipos de falla.
+endlegend
+@enduml

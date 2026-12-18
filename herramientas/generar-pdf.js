@@ -27,7 +27,7 @@ const TABLAS = {
   'reglas-de-negocio': () => deTipo('Regla de negocio'),
   'requisitos-resumen': () => tabla(['ID', 'Nombre', 'Prioridad', 'Implementación', 'Verificación'], d.requisitos.map((r) => [r.id, r.nombre, r.prioridad, r.implementacion, r.verificacion])),
   trazabilidad: () => tabla(['Requisito', 'Caso de uso', 'Diseño', 'Componentes', 'Pruebas'], d.requisitos.map((r) => { const t = d.trazabilidad[r.id]; return [r.id, t[0], t[1], t[2], t[3]]; })),
-  'casos-de-uso': () => d.casosDeUso.map((c) => `### ${c.id} · ${c.nombre}\n\n${tabla(['Elemento', 'Contenido'], [
+  'casos-de-uso': () => d.casosDeUso.map((c) => `### ${c.id} · ${c.nombre}\n\n![${c.id} · ${c.nombre}](${diagramaDe(c.id)})\n\n${tabla(['Elemento', 'Contenido'], [
     ['Actores', c.actores], ['Requisitos', c.requisitos], ['Precondiciones', c.pre], ['Flujo principal', c.flujo.map((p, i) => `${i + 1}. ${p}`).join('\n')],
     ['Flujos alternos', c.alternos.join('\n')], ['Postcondiciones', c.post]])}`).join('\n\n'),
   historias: () => tabla(['ID', 'Issue', 'Historia', 'Requisito', 'Puntos', 'Iteración'], d.historias.map((h) => [h.id, issue(h.issue), h.historia, h.requisito, h.puntos, h.iteracion])),
@@ -41,6 +41,14 @@ const TABLAS = {
   resultados: () => tabla(['ID', 'Tipo', 'Caso', 'Estado'], todas().map((p) => [p.id, p.tipo, p.nombre, p.resultado])),
   pendientes: () => tabla(['ID', 'Issue', 'Tarea', 'Prioridad'], d.pendientes.map((p) => [p.id, issue(p.issue), p.tarea, p.prioridad])),
 };
+
+/** Ruta, desde Casos_de_Uso.md, del diagrama propio de un caso de uso; falla si no existe. */
+function diagramaDe(id) {
+  const carpeta = '04_Diseno_de_Software/Diagramas_UML/casos_de_uso';
+  const archivo = fs.readdirSync(path.join(d.REPO, '01_Documentacion_Tecnica', carpeta)).find((f) => f.startsWith(id.toLowerCase() + '_') && f.endsWith('.png'));
+  if (!archivo) throw new Error(`Falta el diagrama de ${id}`);
+  return `../${carpeta}/${archivo}`;
+}
 
 const ESTILO = `
 @page { size: Letter; margin: 22mm 19mm 20mm; }
