@@ -1,0 +1,6 @@
+CP-70 con la versión 1.1.0 · Windows 11 · resultado: FALLIDA (#68)
+2026-12-18 23:01:29  Inicia la medición de SIGSOP-Lab 1.1.0: 3 min, una consulta cada 1 s.
+2026-12-18 23:02:32  Se registra SOL-2026-0006.
+2026-12-18 23:02:34  Falla provocada: kill -9 al proceso.
+2026-12-18 23:02:39  Servicio recuperado en 6 s.
+2026-12-18 23:02:41  ERROR: falta la solicitud SOL-2026-0006.

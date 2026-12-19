@@ -1,6 +1,8 @@
-# CP-42 · RNF-05: revisa en Firefox las pantallas de RF-01 y RF-06 a 360 y 1366 px.
-# Usa el Firefox que ya trae el servidor de GitHub Actions.
-name: Compatibilidad con Firefox
+# CP-42 · RNF-05: revisa las pantallas de RF-01 y RF-06 a 360 y 1366 px, y registra una
+# solicitud, en las dos versiones más recientes de Chrome, Edge y Firefox. Los navegadores
+# se descargan de los sitios oficiales de Google, Microsoft y Mozilla. Al salir una versión
+# nueva se actualizan los números de la matriz.
+name: Compatibilidad de navegadores
 
 on:
   pull_request:
@@ -16,10 +18,23 @@ permissions:
   contents: read
 
 jobs:
-  firefox:
-    name: Verificación responsiva en Firefox (CP-42)
+  navegador:
+    name: ${{ matrix.navegador }} ${{ matrix.version }} (CP-42)
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { navegador: Chrome, version: "159" }
+          - { navegador: Chrome, version: "158" }
+          - { navegador: Edge, version: "159" }
+          - { navegador: Edge, version: "158" }
+          - { navegador: Firefox, version: "162" }
+          - { navegador: Firefox, version: "161" }
+    env:
+      NAVEGADOR: ${{ matrix.navegador }}
+      VERSION: ${{ matrix.version }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
@@ -35,13 +50,36 @@ jobs:
       - name: Instalar las herramientas
         working-directory: herramientas
         run: npm ci --ignore-scripts
+      - name: Descargar el navegador
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/navegador"; mkdir -p "$D"; cd "$D"
+          case "$NAVEGADOR" in
+            Chrome)
+              N="$(curl -fsS "https://googlechromelabs.github.io/chrome-for-testing/LATEST_RELEASE_$VERSION")"
+              curl -fsSo n.zip "https://storage.googleapis.com/chrome-for-testing-public/$N/linux64/chrome-linux64.zip"
+              unzip -q n.zip; RUTA="$D/chrome-linux64/chrome" ;;
+            Edge)
+              B="https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/"
+              curl -fsS "$B" -o lista.html
+              N="$(grep -oE "microsoft-edge-stable_${VERSION}[0-9.]+-1_amd64\.deb" lista.html | sort -uV | tail -n 1)"
+              curl -fsSo n.deb "$B$N"; dpkg -x n.deb edge; RUTA="$D/edge/opt/microsoft/msedge/msedge" ;;
+            Firefox)
+              curl -fsSo n.tar.xz "https://ftp.mozilla.org/pub/firefox/releases/$VERSION.0/linux-x86_64/es-MX/firefox-$VERSION.0.tar.xz"
+              tar xf n.tar.xz; RUTA="$D/firefox/firefox" ;;
+          esac
+          "$RUTA" --version | tee version.txt
+          grep -q " $VERSION\." version.txt
+          echo "SIGSOP_${NAVEGADOR^^}=$RUTA" >> "$GITHUB_ENV"
+          # Ubuntu 24.04 impide el aislamiento de procesos a navegadores que no son del sistema.
+          sudo sysctl -qw kernel.apparmor_restrict_unprivileged_userns=0 || true
       - name: Revisar las pantallas
         working-directory: herramientas
-        run: node verificar-responsivo.js "$RUNNER_TEMP/firefox" Firefox
+        run: node verificar-responsivo.js "$RUNNER_TEMP/resultado" "$NAVEGADOR"
       - name: Publicar resultados y capturas
         if: always()
         uses: actions/upload-artifact@v5
         with:
-          name: responsivo-firefox-${{ github.sha }}
-          path: ${{ runner.temp }}/firefox/
-          retention-days: 30
+          name: responsivo-${{ matrix.navegador }}-${{ matrix.version }}
+          path: ${{ runner.temp }}/resultado/
+          retention-days: 90

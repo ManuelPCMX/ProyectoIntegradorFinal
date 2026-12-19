@@ -3,6 +3,14 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). La numeración sigue [Versionado Semántico](https://semver.org/lang/es/).
 Cada versión enlaza sus issues y pull requests en GitHub.
 
+## [1.1.1] · 2026-12-18
+### Corregido
+- DEF-08 (#68): si el proceso terminaba de golpe se perdían solicitudes ya confirmadas. Era un error de H2 2.5.252; ahora se usa H2 2.4.240, que abre las bases de la 1.1.0 sin conversión.
+### Agregado
+- CP-70: ensayo de continuidad con una falla provocada y un mantenimiento. El pipeline lo ejecuta antes de liberar.
+- `medir-disponibilidad.sh`, para la medición mensual del RNF-04.
+- CP-42 revisa las dos versiones más recientes de Chrome, Edge y Firefox, y registra una solicitud en cada una.
+
 ## [1.1.0] · 2026-12-18
 ### Cambiado
 - CC-05 (#63): la información se guarda en una base de datos relacional H2 incluida en la aplicación, en lugar de archivos TSV.

@@ -1,0 +1,17 @@
+CP-70 con la versión 1.1.1 antes de publicarla · Windows 11 · resultado: APROBADA
+2026-12-18 22:58:12  Inicia la medición de SIGSOP-Lab 1.1.1: 3 min, una consulta cada 1 s.
+2026-12-18 22:59:14  Se registra SOL-2026-0006.
+2026-12-18 22:59:15  Falla provocada: kill -9 al proceso.
+2026-12-18 22:59:19  Servicio recuperado en 4 s.
+2026-12-18 22:59:22  La solicitud SOL-2026-0006 se conserva.
+2026-12-18 23:00:25  Se registra SOL-2026-0007.
+2026-12-18 23:00:25  Mantenimiento: detener, respaldar e iniciar.
+2026-12-18 23:00:34  Servicio recuperado en 9 s.
+2026-12-18 23:00:37  La solicitud SOL-2026-0007 se conserva.
+2026-12-18 23:01:12  Termina la medición.
+CP-70 · Ensayo de continuidad · SIGSOP-Lab 1.1.1
+Periodo: 2026-12-18 22:58:13 a 2026-12-18 23:01:11
+Muestras: 160, una cada 1 s · correctas: 156 · fallidas: 4
+Cortes: 2 · el más largo, unas 3 s
+Disponibilidad: 97.50 %
+Es un ensayo: no sustituye la medición mensual del RNF-04.
