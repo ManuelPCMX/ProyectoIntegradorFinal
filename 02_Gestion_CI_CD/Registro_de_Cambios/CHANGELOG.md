@@ -6,7 +6,7 @@ Cada versión enlaza sus issues y pull requests en GitHub.
 ## Sin publicar (no cambia el programa)
 ### Agregado
 - CP-49: `simular-mes.sh` simula un mes de operación con incidentes supuestos, para verificar el RNF-04. Se ejecuta con el flujo `disponibilidad.yml`.
-- El video demostrativo termina con la versión 1.1.1.
+- El video demostrativo muestra la versión 1.1.1 de principio a fin.
 
 ## [1.1.1] · 2026-12-18
 ### Corregido
