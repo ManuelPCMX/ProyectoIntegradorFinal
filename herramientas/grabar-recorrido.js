@@ -1,5 +1,5 @@
 // Graba un recorrido real de SIGSOP-Lab manejado con Puppeteer, con rótulos y sin voz.
-// No sustituye la demostración narrada por el estudiante (Demostracion.mp4).
+// La demostración con la voz del estudiante la arma grabar-demostracion.js.
 // Uso: node grabar-recorrido.js <sigsop-lab-X.Y.Z.jar> <salida.mp4> <url-ejecución-CI> <url-ejecución-navegadores>
 const { execFileSync, spawn } = require('child_process');
 const fs = require('fs');
@@ -140,7 +140,9 @@ async function componer(destino) {
   await b.close();
 }
 
-(async () => {
+module.exports = { iniciar, escena, senalar, clic, enviar, elegir, bajar, espera, escenas, trabajo, URL_BASE, ANCHO, ALTO, terminar: () => proceso && proceso.kill() };
+
+if (require.main === module) (async () => {
   const { version } = await iniciar();
   const navegador = await abrirNavegador('Chrome');
   const nueva = async (ruta) => {

@@ -135,7 +135,7 @@ Se usó Claude Code (Anthropic) como apoyo para programar, escribir pruebas, rev
 | Mes de operación del RNF-04 | Es una simulación y así se indica: el calendario y los incidentes son supuestos; la aplicación, las consultas y los paros son reales |
 | Prueba de usabilidad | Con 5 personas el 17/12/2026; los tiempos salen de los archivos de datos |
 | Capturas y mediciones | Se obtuvieron de la aplicación en ejecución |
-| Edición del video | La demostración narrada es del estudiante; se recortó y se le agregó un recorrido automático de la 1.1.1 |
+| Edición del video | La voz es del estudiante. Su recorrido, grabado con la 1.0.1, se repitió en la 1.1.1 con un programa; se indica en pantalla |
 
 No hubo entrevistas con clientes reales, y no se reportan como realizadas. El autor es responsable de comprender y defender el contenido.
 

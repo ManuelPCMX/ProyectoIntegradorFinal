@@ -115,7 +115,7 @@ El mes del RNF-04 es simulado porque no hay un servidor institucional; sus incid
 | [Manual de usuario](04_Manual_de_Usuario/Manual_de_Usuario.pdf) | Uso por rol, con capturas |
 | [Registro de calidad](05_Pruebas_y_Calidad/Registro_de_Calidad.xlsx) | 11 hojas con trazabilidad, pruebas, defectos e indicadores |
 | [Evidencias de pruebas](05_Pruebas_y_Calidad/Evidencias/) | Resultados de CI, carga, navegadores y continuidad |
-| [Video demostrativo](06_Video_Demostrativo/Demostracion.mp4) | Demostración narrada de 3 minutos. Termina con la versión entregada, la 1.1.1 |
+| [Video demostrativo](06_Video_Demostrativo/Demostracion.mp4) | Demostración narrada de 3 minutos de la versión entregada, la 1.1.1 |
 | [Recorrido de la versión 1.1.1](06_Video_Demostrativo/Recorrido_v1.1.1.mp4) | La versión entregada en uso, con la base de datos y un corte; 1 min 10 s, sin voz |
 | [Colaboración técnica](07_Colaboracion_Tecnica/) | [Informe](07_Colaboracion_Tecnica/Informe_de_Colaboracion.pdf) y espacio para compañeros |
 

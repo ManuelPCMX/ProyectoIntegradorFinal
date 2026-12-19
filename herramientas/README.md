@@ -11,7 +11,7 @@ npm run capturas     # capturas del manual
 ./generar-diagramas.sh   # .puml → SVG y PNG
 ```
 
-`grabar-recorrido.js` graba el recorrido de `06_Video_Demostrativo`; las instrucciones están al inicio del archivo.
+`grabar-recorrido.js` y `grabar-demostracion.js` graban los videos de `06_Video_Demostrativo`; las instrucciones están al inicio del archivo.
 
 `datos-calidad.js` es la fuente única de requisitos, casos de uso, pruebas, defectos y riesgos. Si cambia, regenere los PDF y los libros.
 
