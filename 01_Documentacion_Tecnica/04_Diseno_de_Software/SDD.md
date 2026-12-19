@@ -68,7 +68,7 @@ SIGSOP-Lab es un **monolito en capas**: una sola aplicación, un solo proceso y 
 
 ![Paquetes y sus dependencias](Diagramas_UML/10_paquetes.png)
 
-El dominio no depende de ningún otro paquete y no hay ciclos. La tabla cuenta las importaciones internas en la versión 1.1.0.
+El dominio no depende de ningún otro paquete y no hay ciclos. La tabla cuenta las importaciones internas en la versión 1.1.1.
 
 | Desde | Hacia | Importaciones |
 |---|---|---|
@@ -78,7 +78,7 @@ El dominio no depende de ningún otro paquete y no hay ciclos. La tabla cuenta l
 | notificaciones | persistencia, dominio | 5, 5 |
 | persistencia | dominio | 28 |
 
-El código solo importa paquetes del JDK: `jdk.httpserver`, `java.base`, `java.logging` y `java.sql`. La única biblioteca externa es H2 2.5.252, que implementa JDBC y va dentro del JAR. Ninguna clase la menciona por su nombre; solo aparece en la URL de conexión.
+El código solo importa paquetes del JDK: `jdk.httpserver`, `java.base`, `java.logging` y `java.sql`. La única biblioteca externa es H2 2.4.240, que implementa JDBC y va dentro del JAR. Ninguna clase la menciona por su nombre; solo aparece en la URL de conexión.
 
 ## 5. Comportamiento
 
@@ -123,7 +123,7 @@ La base está en un solo archivo, `datos/sigsop.mv.db`. El esquema, `03_Software
 | Aspecto | Cómo se resuelve | Prueba |
 |---|---|---|
 | Integridad | Claves foráneas y restricciones para listas de valores y para RN-02, RN-03 y RN-04 | CP-66 |
-| Transacciones | La solicitud y su evento se confirman juntos y se escriben a disco al confirmar | CP-27 |
+| Transacciones | La solicitud y su evento se confirman juntos y se escriben a disco al confirmar; se comprueba terminando el proceso de golpe | CP-27 y CP-70 |
 | Inyección de SQL | Los datos del usuario viajan como parámetros, nunca dentro del texto de la consulta | CP-26 |
 | Migración desde la 1.0.x | En el primer inicio, los TSV se copian a la base en una transacción, sin modificarlos | CP-64 |
 | Regreso a la 1.0.1 | La base se exporta a los mismos archivos TSV | CP-65 |
@@ -182,13 +182,17 @@ El documento Patrones y calidad interna muestra el código y la refactorización
 | Elemento | Valor |
 |---|---|
 | Requisito | Java 17 o superior; probado en CI con 17 y 21 |
-| Paquete | `sigsop-lab-1.1.0.zip` con JAR (incluye H2), scripts, configuración de ejemplo y SQL |
+| Paquete | `sigsop-lab-1.1.1.zip` con JAR (incluye H2), scripts, configuración de ejemplo y SQL |
 | Puerto | 8080, configurable |
 | Scripts de despliegue | `desplegar.sh`, `revertir.sh` y `detener.sh` se usan desde `03_Software` del repositorio; no vienen en el ZIP |
 | Versiones | Una carpeta por versión y los datos en una carpeta compartida |
 | Salud | `GET /salud` devuelve estado y versión |
 
-**Rendimiento medido (CP-41).** Con 50 usuarios simultáneos, el percentil 95 de registro y consulta de la versión 1.1.0 fue de 1842 ms en Windows con 4 procesadores y de 444 ms en GitHub Actions, sin errores. El mismo día y en el mismo equipo Windows, la 1.0.1, con los datos en memoria, dio 1241 ms. El inicio de sesión es más lento a propósito: si 50 personas entran en el mismo instante puede tardar hasta 21.0 s.
+**Rendimiento medido (CP-41).** Con 50 usuarios simultáneos, el percentil 95 de registro y consulta de la versión 1.1.1 fue de 1886 ms en Windows con 4 procesadores y de 447 ms en GitHub Actions, sin errores. El mismo día y en el mismo equipo Windows, la 1.0.1, con los datos en memoria, dio 1241 ms. El inicio de sesión es más lento a propósito: si 50 personas entran en el mismo instante puede tardar hasta 21.0 s.
+
+**Continuidad (CP-70).** Durante 60 minutos se consultó `/salud` cada segundo. Se mató el proceso una vez y se hizo un mantenimiento con respaldo. El servicio volvió en 1 y 2 s, la disponibilidad fue de 99.94 % y no se perdió ninguna solicitud.
+
+**Mes simulado (CP-49).** Con un calendario de 30 días y cuatro incidentes supuestos, que suman 6.5 horas sin servicio, la disponibilidad fue de 98.21 %.
 
 El entorno «pruebas» es temporal: existe mientras corre el trabajo de GitHub Actions. No hay un servidor permanente.
 
@@ -196,5 +200,5 @@ El entorno «pruebas» es temporal: existe mientras corre el trabajo de GitHub A
 
 - Gamma, E., Helm, R., Johnson, R., y Vlissides, J. (1994). *Design patterns: Elements of reusable object-oriented software*. Addison-Wesley.
 - Fowler, M. (2002). *Patterns of enterprise application architecture*. Addison-Wesley.
-- H2 Group. (2026). *H2 Database Engine* (versión 2.5.252) [Software]. https://h2database.com
+- H2 Group. (2026). *H2 Database Engine* (versión 2.4.240) [Software]. https://h2database.com
 - Oracle. (2021). *Java Platform, Standard Edition 17 API specification*. https://docs.oracle.com/en/java/javase/17/docs/api/

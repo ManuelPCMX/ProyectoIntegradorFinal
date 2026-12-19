@@ -27,7 +27,8 @@ if (¿Todo correcto?) then (no)
 else (sí)
 endif
 |GitHub Actions · ci-cd.yml|
-:Empaquetar JAR, ZIP y SHA-256;
+:Empaquetar JAR, ZIP y SHA-256
+y ensayar la continuidad;
 if (¿Etiqueta vX.Y.Z?) then (no)
   |Desarrollo|
   :Revisión y fusión a main;

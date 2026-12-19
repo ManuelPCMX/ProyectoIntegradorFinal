@@ -1,6 +1,6 @@
 ---
 titulo: Manual de usuario
-subtitulo: SIGSOP-Lab 1.1.0
+subtitulo: SIGSOP-Lab 1.1.1
 ---
 
 ## 1. Para qué sirve
@@ -14,13 +14,13 @@ SIGSOP-Lab reúne los reportes de fallas de los laboratorios de informática. Co
 | Coordinador | Asignar, supervisar y generar reportes | Sección 6 |
 | Administrador | Mantener usuarios y catálogos | Sección 7 |
 
-Las capturas son de la versión 1.0.0 con datos ficticios; en la 1.1.0 las pantallas son iguales.
+Las capturas son de la versión 1.0.0 con datos ficticios; en la 1.1.1 las pantallas son iguales.
 
 ## 2. Requisitos y acceso
 
 ### Qué necesita
 
-- Un navegador actualizado. Se comprobó en Chrome 159, Edge 159 y Firefox 162.
+- Un navegador actualizado. Se comprobó en Chrome y Edge 158 y 159, y en Firefox 161 y 162.
 - Computadora o celular, desde 360 px de ancho.
 - La dirección del sistema y una cuenta. En una instalación local la dirección es `http://127.0.0.1:8080`.
 

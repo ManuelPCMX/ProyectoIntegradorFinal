@@ -39,7 +39,7 @@ Detenga SIGSOP-Lab (la base solo admite un programa a la vez) y, desde la carpet
 `datos/`, ejecute el intérprete de SQL que trae H2. El ejemplo usa el JAR construido en `dist/`:
 
 ```bash
-java -cp dist/sigsop-lab-1.1.0.jar org.h2.tools.Shell -url "jdbc:h2:./datos/sigsop;IFEXISTS=TRUE" -user sigsop -sql "SELECT folio, estado, prioridad FROM solicitudes"
+java -cp dist/sigsop-lab-1.1.1.jar org.h2.tools.Shell -url "jdbc:h2:./datos/sigsop;IFEXISTS=TRUE" -user sigsop -sql "SELECT folio, estado, prioridad FROM solicitudes"
 ```
 
 ## Migrar
@@ -47,8 +47,8 @@ java -cp dist/sigsop-lab-1.1.0.jar org.h2.tools.Shell -url "jdbc:h2:./datos/sigs
 | Para | Qué hacer |
 |---|---|
 | Pasar la información a otro equipo | Detener la aplicación y usar `scripts/respaldar.sh` y `scripts/restaurar.sh` |
-| Subir de la versión 1.0.x a la 1.1.0 | Nada: los TSV se copian solos en el primer inicio |
-| Volver a la versión 1.0.1 | `scripts/revertir.sh` copia la base a TSV. A mano: `java -jar sigsop-lab-1.1.0.jar --exportar-tsv=datos` |
+| Subir de la versión 1.0.x a la 1.1.1 | Nada: los TSV se copian solos en el primer inicio |
+| Volver a la versión 1.0.1 | `scripts/revertir.sh` copia la base a TSV. A mano: `java -jar sigsop-lab-1.1.1.jar --exportar-tsv=datos` |
 | Cambiar a otro motor | Ver la lista de abajo |
 
 El código solo usa la interfaz estándar `java.sql` y SQL común. Para usar otro motor (por ejemplo,

@@ -16,12 +16,20 @@ const PAGINAS = [
   ['10-liberacion-v1.1.0', '/actions/runs/50357328439'],
   ['11-release-v1.1.0', '/releases/tag/v1.1.0'],
   ['12-rollback-v1.1.0', '/actions/runs/50358144081'],
+  ['13-liberacion-v1.1.1', '/actions/runs/50447279868'],
+  ['14-release-v1.1.1', '/releases/tag/v1.1.1'],
+  ['15-rollback-v1.1.1', '/actions/runs/50447936507'],
+  ['16-navegadores-v1.1.1', '/actions/runs/50446663431'],
+  ['17-continuidad-v1.1.1', '/actions/runs/50447933097'],
+  ['18-mes-simulado-v1.1.1', '/actions/runs/50452043825'],
 ];
+// Uso: node capturar-ci.js [texto]. Si se indica, solo captura las páginas cuyo nombre lo contiene.
+const filtro = process.argv[2] || '';
 (async () => {
   const navegador = await abrirNavegador('Chrome');
   const pagina = await navegador.newPage();
   await pagina.setViewport({ width: 1300, height: 1000 });
-  for (const [nombre, ruta] of PAGINAS) {
+  for (const [nombre, ruta] of PAGINAS.filter(([n]) => n.includes(filtro))) {
     const r = await pagina.goto(REPO + ruta, { waitUntil: 'networkidle2', timeout: 60000 });
     await new Promise((ok) => setTimeout(ok, 2500));
     if (ruta.includes('/pull/')) await pagina.evaluate(() => [...document.querySelectorAll('h2')].find((h) => h.textContent.includes('Revisión técnica'))?.scrollIntoView());

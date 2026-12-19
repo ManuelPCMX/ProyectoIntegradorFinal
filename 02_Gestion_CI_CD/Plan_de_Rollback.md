@@ -36,9 +36,12 @@ La reversión **conserva** lo capturado.
 
 | Cambio | Qué hace el script con los datos |
 |---|---|
-| De 1.1.0 a 1.0.x | Copia la base a archivos TSV y guarda la base en `compartido/respaldos` |
-| De 1.0.x a 1.1.0 | Nada; la aplicación copia los TSV a la base al iniciar |
-| Entre versiones 1.0.x | Nada; usan el mismo formato |
+| De 1.1.x a 1.0.x | Copia la base a archivos TSV y guarda la base en `compartido/respaldos` |
+| De 1.0.x a 1.1.x | Nada; la aplicación copia los TSV a la base al iniciar |
+| Entre versiones 1.0.x, o entre versiones 1.1.x | Nada; usan el mismo formato |
+
+> No regrese a la 1.1.0: puede perder datos si el proceso termina de golpe (DEF-08). Desde la 1.1.1, revierta a la 1.0.1.
+
 Si una versión dañara los datos, se puede restaurar un respaldo en el mismo paso:
 
 ```bash
@@ -75,6 +78,14 @@ El 18/12/2026 se ensayó el regreso de la 1.1.0 a la 1.0.1 con los paquetes publ
 | 18:14:41 | Reversión | 1.0.1 | Exitoso |
 
 Antes se probó en un equipo local con datos nuevos: se registró una solicitud en cada versión al pasar de 1.0.1 a 1.1.0, volver a 1.0.1 y subir otra vez. Las cuatro se conservaron, con folios consecutivos ([registro](Evidencias_de_Ejecucion/migracion-v1.1.0-local.txt)).
+
+Con la 1.1.1 se repitió el regreso a la 1.0.1 ([ejecución 50447936507](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50447936507)):
+
+| Hora (UTC) | Acción | Versión | Resultado |
+|---|---|---|---|
+| 05:17:08 | Despliegue | 1.0.1 | Exitoso |
+| 05:17:10 | Despliegue | 1.1.1 | Exitoso |
+| 05:17:13 | Reversión | 1.0.1 | Exitoso |
 
 ### Reversión automática
 

@@ -12,10 +12,14 @@ titulo: Mantenimiento y operación
 
 ### Instalación rápida
 
-1. Descargue `sigsop-lab-1.1.0.zip` y `SHA256SUMS.txt` de [Releases](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/releases/tag/v1.1.0).
+1. Descargue `sigsop-lab-1.1.1.zip` y `SHA256SUMS.txt` de [Releases](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/releases/tag/v1.1.1).
 2. Verifique el paquete: `sha256sum -c SHA256SUMS.txt --ignore-missing`.
 3. Descomprima y ejecute `./scripts/ejecutar.sh` o, en PowerShell, `powershell -ExecutionPolicy Bypass -File scripts\ejecutar.ps1`.
 4. Abra `http://127.0.0.1:8080`.
+
+### Actualizar desde la 1.1.0
+
+Hágalo cuanto antes: la 1.1.0 puede perder datos si el proceso termina de golpe (DEF-08). Detenga la aplicación y use la misma carpeta `datos`; la base se abre sin conversión.
 
 ### Actualizar desde una versión 1.0.x
 
@@ -60,11 +64,11 @@ Es una aceptación técnica hecha por el autor con pruebas automatizadas. **No h
 
 | Dato | Valor |
 |---|---|
-| Versión | 1.1.0, etiqueta `v1.1.0`, commit `656000f` |
-| Publicación | 18/12/2026, 18:12 UTC |
-| Pipeline | [Ejecución 50357328439](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50357328439), 8 trabajos correctos |
+| Versión | 1.1.1, etiqueta `v1.1.1`, commit `77359f5` |
+| Publicación | 18/12/2026, 23:15 hora del centro de México |
+| Pipeline | [Ejecución 50447279868](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50447279868), 8 trabajos correctos |
 | Pruebas | 53 de 53 automatizadas |
-| Versión anterior | 1.0.1 |
+| Versión anterior | 1.1.0; para revertir use la 1.0.1 |
 
 El registro completo, con las sumas SHA-256, está en `02_Gestion_CI_CD/Registro_de_Liberacion.pdf`.
 
@@ -77,7 +81,7 @@ El registro completo, con las sumas SHA-256, está en `02_Gestion_CI_CD/Registro
 | L-03 | Sin HTTPS propio | Riesgo si se expone directamente | Proxy con TLS |
 | L-04 | Accesos simultáneos lentos | Hasta 21.0 s con 50 entradas a la vez | Solo afecta al inicio de sesión |
 | L-05 | Otro motor de base de datos sin probar | Cambiar de H2 puede exigir ajustes en `esquema.sql` | Correr las pruebas con el motor nuevo antes de usarlo |
-| L-06 | Disponibilidad y versiones anteriores de los navegadores sin verificar | RNF-04 y RNF-05 incompletos | Medir `/salud` durante un mes |
+| L-06 | La disponibilidad mensual se comprobó con una simulación | El valor real depende de la red, la electricidad y el equipo de la institución | Ejecutar `medir-disponibilidad.sh` en el servidor desde el primer día |
 
 ### Defectos corregidos
 
@@ -90,7 +94,8 @@ El registro completo, con las sumas SHA-256, está en `02_Gestion_CI_CD/Registro
 | Correctivo | Registrar el defecto como issue, reproducirlo con una prueba, corregir y liberar un parche | Cuando ocurra | Mantenedor |
 | Preventivo | Revisar `sigsop.log`, espacio en disco y respaldos | Semanal | Responsable de TI |
 | Preventivo | Ensayar una restauración | Mensual | Responsable de TI |
-| Adaptativo | Actualizar Java, H2 y las acciones del pipeline | Trimestral | Mantenedor |
+| Preventivo | Calcular la disponibilidad del mes con `medir-disponibilidad.sh` | Mensual | Responsable de TI |
+| Adaptativo | Actualizar Java, H2 (solo si pasa CP-70), navegadores de CP-42 y acciones del pipeline | Trimestral | Mantenedor |
 | Perfectivo | Priorizar mejoras del backlog | Por versión | Mantenedor y coordinación |
 
 ### Atención sugerida por severidad
@@ -118,7 +123,7 @@ Son metas propuestas; aún no hay un servicio en operación que las haya medido.
 
 | Versión | Propuesta | Motivo |
 |---|---|---|
-| 1.2 | Buscar solicitudes, accesibilidad y versiones anteriores de los navegadores | Uso diario y RNF-05 |
+| 1.2 | Buscar solicitudes y mejorar la accesibilidad | Uso diario |
 | 1.3 | Envío por SMTP con reintentos | Completar RF-05 |
 | 2.0 | Servidor de base de datos, por ejemplo PostgreSQL, y cuentas institucionales | Más datos y varias instancias |
 

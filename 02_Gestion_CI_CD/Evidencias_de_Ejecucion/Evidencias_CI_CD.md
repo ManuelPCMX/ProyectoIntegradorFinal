@@ -96,7 +96,35 @@ La etiqueta `v1.1.0` pasó los 8 trabajos y se desplegó en «pruebas». Es la p
 
 En un equipo local se instaló la 1.0.1 y se hicieron tres cambios de versión seguidos, con una solicitud nueva en cada paso, y se conservaron todas: [migracion-v1.1.0-local.txt](migracion-v1.1.0-local.txt).
 
-## 8. Revisión técnica
+## 8. Versión 1.1.1
+
+El ensayo de continuidad (CP-70) mostró que la 1.1.0 perdía solicitudes si el proceso terminaba de golpe: [registro del fallo](../../05_Pruebas_y_Calidad/Evidencias/continuidad/v1.1.0-local-fallida.txt). La 1.1.1 lo corrige y ahora el pipeline ejecuta ese ensayo antes de liberar.
+
+![Ejecución de la etiqueta v1.1.1](13-liberacion-v1.1.1.png)
+
+![Release 1.1.1 con sus artefactos](14-release-v1.1.1.png)
+
+| Hora (UTC) | Acción | Versión | Desde | Resultado |
+|---|---|---|---|---|
+| 05:17:08 | Despliegue | 1.0.1 | Ninguna | Exitoso |
+| 05:17:10 | Despliegue | 1.1.1 | 1.0.1 | Exitoso |
+| 05:17:13 | Reversión | 1.0.1 | 1.1.1 | Exitoso |
+
+![Ejecución del rollback de 1.1.1 a 1.0.1](15-rollback-v1.1.1.png)
+
+La interfaz se comprobó en seis versiones de navegador:
+
+![Ejecución en Chrome, Edge y Firefox](16-navegadores-v1.1.1.png)
+
+El ensayo de 60 minutos terminó con 99.94 % de disponibilidad:
+
+![Ensayo de continuidad de 60 minutos](17-continuidad-v1.1.1.png)
+
+La simulación de un mes, con incidentes supuestos, dio 98.21 %:
+
+![Simulación de un mes de operación](18-mes-simulado-v1.1.1.png)
+
+## 9. Revisión técnica
 
 El PR #28 incluye una revisión con tres hallazgos: DEF-05, MEJ-01 y MEJ-02. Es una autorrevisión con apoyo de IA y no sustituye la de un compañero.
 

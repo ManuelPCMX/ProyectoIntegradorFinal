@@ -3,6 +3,11 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). La numeración sigue [Versionado Semántico](https://semver.org/lang/es/).
 Cada versión enlaza sus issues y pull requests en GitHub.
 
+## Sin publicar (no cambia el programa)
+### Agregado
+- CP-49: `simular-mes.sh` simula un mes de operación con incidentes supuestos, para verificar el RNF-04. Se ejecuta con el flujo `disponibilidad.yml`.
+- El video demostrativo termina con la versión 1.1.1.
+
 ## [1.1.1] · 2026-12-18
 ### Corregido
 - DEF-08 (#68): si el proceso terminaba de golpe se perdían solicitudes ya confirmadas. Era un error de H2 2.5.252; ahora se usa H2 2.4.240, que abre las bases de la 1.1.0 sin conversión.

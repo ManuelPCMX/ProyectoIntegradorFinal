@@ -52,7 +52,7 @@ Los requisitos se basan en los supuestos S-01 a S-10. Su origen y su situación 
 
 ### Cómo leer el estado
 
-**Implementado** significa que la función está en la versión 1.1.0. **Verificado** exige además una prueba aprobada que cubra todo el criterio. **Parcial** y **No verificado** indican lo que falta.
+**Implementado** significa que la función está en la versión 1.1.1. **Verificado** exige además una prueba aprobada que cubra todo el criterio. **Parcial** y **No verificado** indican lo que falta.
 
 ## 3. Requisitos funcionales
 

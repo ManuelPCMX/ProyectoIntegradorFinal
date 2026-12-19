@@ -80,6 +80,7 @@ Este registro explica los cambios que más afectaron al producto. El historial p
 | Riesgo | Perder datos al actualizar o revertir; se cubrió con CP-64, CP-65 y un ensayo local de tres cambios de versión |
 | Costo | Una dependencia externa y respuestas más lentas: medidas el mismo día en el mismo equipo, la 1.0.1 dio un p95 de 1241 ms y la 1.1.0 de 1842 ms (límite: 3000 ms) |
 | Referencia | [#63](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/63), PR #65, versión 1.1.0 |
+| Corrección posterior | La 1.1.1 cambia H2 2.5.252 por 2.4.240, porque la primera perdía datos tras un corte ([#68](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/68)) |
 
 ## 9. CC-06 · Un diagrama por caso de uso
 
