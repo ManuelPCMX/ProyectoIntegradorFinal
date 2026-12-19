@@ -10,19 +10,20 @@ const g = require('./grabar-recorrido');
 
 const [, narracion, recorrido, salida] = process.argv.slice(2);
 const FIN_VOZ = 145.6; // segundo en que termina la narración
+const FIN_ESCENAS = 162.6; // dos escenas sin voz después de la narración
 const COLA = [43.6, 69.5]; // del recorrido: corte, base de datos, reinicio y GitHub
 
 /** Graba una página entre dos instantes de la narración; «a(t)» espera hasta el segundo t. */
-async function tramo(pagina, desde, hasta, accion) {
+async function tramo(pagina, desde, hasta, accion, rotulo = '') {
   await pagina.bringToFront();
-  await g.escena(pagina, `${desde} a ${hasta} s`, async () => {
+  await g.escena(pagina, rotulo || `${desde} a ${hasta} s`, async () => {
     const inicio = Date.now();
     const a = (t) => g.espera(Math.max(0, (t - desde) * 1000 - (Date.now() - inicio)));
-    await accion(async (s) => { await a(s); const r = (Date.now() - inicio) / 1000 + desde - s; if (r > 0.4) console.log(`  retraso de ${r.toFixed(1)} s en ${s}`); });
+    await accion(async (s) => { await a(s); const r = (Date.now() - inicio) / 1000 + desde - s; if (r > 0.4) console.log(`  retraso de ${r.toFixed(1)} s en ${s}`); if (r > 1.6) throw new Error('La toma se desfasó de la voz; repítala'); });
     if (Date.now() - inicio > (hasta - desde) * 1000 + 300) console.log(`  AVISO: se pasó de ${hasta} s`);
     await a(hasta);
   }, 0);
-  g.escenas[g.escenas.length - 1].desde = desde;
+  Object.assign(g.escenas[g.escenas.length - 1], { desde, texto: rotulo });
 }
 const escribir = async (p, s, texto, ritmo = 90) => { await g.clic(p, s); await p.type(s, texto, { delay: ritmo }); };
 
@@ -37,7 +38,7 @@ async function componer(rotulo, destino) {
   fs.writeFileSync(vacia, '<!DOCTYPE html><html lang="es"><body></body></html>');
   const url = (f) => encodeURI('file:///' + path.resolve(f).replace(/\\/g, '/'));
   await p.goto(url(vacia));
-  const cuadros = g.escenas.flatMap((e) => e.cuadros.map((c, i) => ({ t: e.desde + (i ? Math.max(0, c.t / 1000) : 0), src: url(c.archivo) })));
+  const cuadros = g.escenas.flatMap((e) => e.cuadros.map((c, i) => ({ t: e.desde + (i ? Math.max(0, c.t / 1000) : 0), src: url(c.archivo), texto: e.texto })));
   await p.evaluate(async (d) => {
     const c = document.createElement('canvas'); c.width = 1280; c.height = 720;
     const x = c.getContext('2d');
@@ -54,13 +55,13 @@ async function componer(rotulo, destino) {
     const cola = await abrir(d.recorrido); cola.muted = true;
     await new Promise((r) => { cola.onseeked = r; cola.currentTime = d.cola[0]; });
     let i = 0;
-    const pintar = () => {
-      while (i + 1 < d.cuadros.length && d.cuadros[i + 1].t <= voz.currentTime) i++;
+    const pintar = (t = voz.currentTime) => {
+      while (i + 1 < d.cuadros.length && d.cuadros[i + 1].t <= t) i++;
       x.drawImage(d.cuadros[i].img, 0, 0, 1280, 640);
       x.fillStyle = '#1f3a5f'; x.fillRect(0, 640, 1280, 80);
       x.fillStyle = '#fff'; x.textBaseline = 'middle';
       x.font = '600 25px "Segoe UI", Arial, sans-serif'; x.fillText(d.rotulo[0], 32, 668, 1216);
-      x.font = '17px "Segoe UI", Arial, sans-serif'; x.fillText(d.rotulo[1], 32, 699, 1216);
+      x.font = '17px "Segoe UI", Arial, sans-serif'; x.fillText(d.cuadros[i].texto || d.rotulo[1], 32, 699, 1216);
     };
     pintar();
     const flujo = c.captureStream(30); flujo.addTrack(mezcla.stream.getAudioTracks()[0]);
@@ -73,6 +74,8 @@ async function componer(rotulo, destino) {
     rec.start(1000); await voz.play();
     while (voz.currentTime < d.finVoz) { pintar(); await pausa(); }
     voz.pause();
+    const t0 = performance.now();
+    for (let s = d.finVoz; s < d.finEscenas; s = d.finVoz + (performance.now() - t0) / 1000) { pintar(s); await pausa(); }
     await cola.play();
     while (cola.currentTime < d.cola[1] && !cola.ended) { x.drawImage(cola, 0, 0, 1280, 720); await pausa(); }
     rec.stop(); await fin;
@@ -82,7 +85,7 @@ async function componer(rotulo, destino) {
       for (let j = k; j < Math.min(k + 0x60000, u.length); j += 0x8000) s += String.fromCharCode.apply(null, u.subarray(j, Math.min(j + 0x8000, k + 0x60000, u.length)));
       await window.guardarTrozo(btoa(s));
     }
-  }, { cuadros, rotulo, narracion: url(narracion), recorrido: url(recorrido), finVoz: FIN_VOZ, cola: COLA });
+  }, { cuadros, rotulo, narracion: url(narracion), recorrido: url(recorrido), finVoz: FIN_VOZ, finEscenas: FIN_ESCENAS, cola: COLA });
   await b.close().catch(() => {});
 }
 
@@ -172,6 +175,22 @@ async function componer(rotulo, destino) {
       await a(139.8); await g.bajar(coordinacion, 550);
       await a(142); await g.bajar(coordinacion, 1200);
     });
+
+    await tramo(coordinacion, FIN_VOZ, 153.8, async (a) => {
+      await g.bajar(coordinacion, 0);
+      await a(146.8); await g.elegir(coordinacion, '#laboratorio', '3');
+      await a(148.3); await g.enviar(coordinacion, 'form[action="/reportes"] button[type=submit]');
+      await a(150.6); await g.senalar(coordinacion, 'a[href^="/reportes/exportar.csv"]');
+    }, 'El reporte se filtra por laboratorio y se puede exportar a CSV');
+
+    const admin = await nueva();
+    await entrar(admin, 'admin', 'Admin2026');
+    await admin.goto(`${g.URL_BASE}/admin/usuarios`, { waitUntil: 'networkidle0' });
+    await tramo(admin, 153.8, FIN_ESCENAS, async (a) => {
+      await a(155.4); await g.bajar(admin, 450);
+      await a(157.4); await g.enviar(admin, 'header a[href="/admin/catalogos"]');
+      await a(160); await g.bajar(admin, 450);
+    }, 'La administración da de alta usuarios y mantiene los catálogos de laboratorios y equipos');
   } finally {
     await navegador.close().catch(() => {});
     g.terminar();
