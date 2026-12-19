@@ -154,6 +154,8 @@ jobs:
         run: |
           ./scripts/construir.sh
           ./scripts/empaquetar.sh
+      - name: Ensayo de continuidad (CP-70; no se pierden datos si el proceso muere)
+        run: ./scripts/ensayo-continuidad.sh "dist/sigsop-lab-${{ steps.version.outputs.version }}.zip" build/continuidad 3
       - uses: actions/upload-artifact@v5
         with:
           name: sigsop-lab-${{ steps.version.outputs.version }}
