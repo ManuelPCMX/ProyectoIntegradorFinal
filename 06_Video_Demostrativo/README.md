@@ -25,7 +25,7 @@
 
 ## Cómo se hizo
 
-- **Voz:** es la narración del estudiante, tomada de su [grabación original con la 1.0.1](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/blob/v1.1.0/06_Video_Demostrativo/Demostracion.mp4), en la que él mismo usa la aplicación.
+- **Voz:** es la narración del estudiante, tomada de su [grabación original con la 1.0.1](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/blob/v1.1.0/06_Video_Demostrativo/Demostracion.mp4), donde el estudiante usa la aplicación directamente.
 - **Imagen:** el mismo recorrido, repetido en la 1.1.1. Lo maneja un programa, [grabar-demostracion.js](../herramientas/grabar-demostracion.js), al ritmo de la narración; el punto naranja marca dónde hace clic. Un rótulo lo indica en pantalla.
 - **Final, desde 2:26:** sale del recorrido automático y no tiene voz.
 
