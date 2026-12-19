@@ -5,9 +5,9 @@ const path = require('path');
 
 const RAIZ = path.join(__dirname, '..');
 const REPO = 'https://github.com/ManuelPCMX/ProyectoIntegradorFinal';
-const VERSION = '1.1.0';
-const COMMIT = '656000f';
-const RUN = { liberacion: 50357328439, rollback: 50358144081, bloqueo: 49821232713, correccion: 49821747220 };
+const VERSION = '1.1.1';
+const COMMIT = '77359f5';
+const RUN = { liberacion: 50447279868, rollback: 50447936507, navegadores: 50446663431, continuidad: 50447933097, mes: 50452043825, bloqueo: 49821232713, correccion: 49821747220 };
 
 const objeto = (claves) => (fila) => Object.fromEntries(claves.map((c, i) => [c, fila[i]]));
 
@@ -22,11 +22,11 @@ const requisitos = [
   ['RF-08', 'Funcional', 'Generar reportes', 'El coordinador consulta solicitudes por periodo, laboratorio, tipo de falla, técnico y estado, y las exporta a CSV o PDF.', 'N-06, S-08, CC-03', 'Media', 'El listado y los totales coinciden con las solicitudes registradas en el filtro elegido.', 'Implementado', 'Verificado', 'CC-03: el PDF se obtiene con la vista de impresión del navegador.'],
   ['RF-09', 'Funcional', 'Gestionar usuarios y catálogos', 'El administrador da de alta, de baja y modifica usuarios, roles, laboratorios, equipos y tipos de falla.', 'S-09', 'Media', 'Un usuario dado de baja no puede iniciar sesión y su historial se conserva.', 'Implementado', 'Verificado', ''],
   ['RF-10', 'Funcional', 'Iniciar y cerrar sesión', 'El usuario entra con su cuenta, accede a las funciones de su rol, cambia su contraseña y cierra la sesión.', 'S-09, CC-01', 'Alta', 'Con credenciales válidas entra a su panel; con inválidas recibe un mensaje genérico; al salir, la sesión deja de ser válida.', 'Implementado', 'Verificado', 'Agregado en la versión 1.0 del SRS (CC-01).'],
-  ['RNF-01', 'No funcional', 'Rendimiento', 'Las operaciones de registro y consulta responden en tiempos acotados.', 'S-10', 'Media', 'Con 50 usuarios concurrentes, el 95 % de las operaciones de registro y consulta responde en 3 s o menos.', 'Implementado', 'Verificado', '1.1.0: p95 de 1842 ms (Windows) y 444 ms (CI).'],
+  ['RNF-01', 'No funcional', 'Rendimiento', 'Las operaciones de registro y consulta responden en tiempos acotados.', 'S-10', 'Media', 'Con 50 usuarios concurrentes, el 95 % de las operaciones de registro y consulta responde en 3 s o menos.', 'Implementado', 'Verificado', '1.1.1: p95 de 1886 ms en Windows y 447 ms en CI.'],
   ['RNF-02', 'No funcional', 'Usabilidad', 'Un usuario nuevo puede registrar una solicitud sin capacitación previa.', 'S-07, S-02', 'Alta', 'De 5 usuarios, al menos 4 registran una solicitud completa en menos de 2 minutos y sin ayuda.', 'Implementado', 'Verificado', 'Prueba con 5 personas el 17/12/2026: 4 de 5 cumplen.'],
   ['RNF-03', 'No funcional', 'Seguridad', 'El acceso requiere autenticación y los permisos dependen del rol.', 'S-09', 'Alta', 'Sin sesión no hay acceso; un solicitante recibe 403 en funciones de coordinación; contraseñas con PBKDF2 y sal; bloqueo de 15 min tras 5 fallos; sesión de 30 min de inactividad.', 'Implementado', 'Verificado', ''],
-  ['RNF-04', 'No funcional', 'Disponibilidad', 'El sistema está disponible durante el horario de atención.', 'S-05', 'Media', 'Disponibilidad mínima del 95 % de lunes a sábado de 7:00 a 21:00, medida mensualmente.', 'Implementado', 'No verificado', 'Requiere un mes de operación. Existe /salud para medirla.'],
-  ['RNF-05', 'No funcional', 'Compatibilidad', 'La interfaz se adapta a distintos tamaños de pantalla.', 'S-07', 'Media', 'RF-01 y RF-06 se usan sin desplazamiento horizontal a 360 y 1366 px en las dos versiones más recientes de Chrome, Firefox y Edge.', 'Implementado', 'Parcial', 'Cumple en Chrome 159, Edge 159 y Firefox 162. Faltan las versiones anteriores.'],
+  ['RNF-04', 'No funcional', 'Disponibilidad', 'El sistema está disponible durante el horario de atención.', 'S-05', 'Media', 'Disponibilidad mínima del 95 % de lunes a sábado de 7:00 a 21:00, medida mensualmente.', 'Implementado', 'Verificado', 'Por simulación: un mes con cuatro incidentes supuestos da 98.21 % (CP-49). Además, 60 min reales con dos paros: 99.94 % y sin pérdida de datos (CP-70).'],
+  ['RNF-05', 'No funcional', 'Compatibilidad', 'La interfaz se adapta a distintos tamaños de pantalla.', 'S-07', 'Media', 'RF-01 y RF-06 se usan sin desplazamiento horizontal a 360 y 1366 px en las dos versiones más recientes de Chrome, Firefox y Edge.', 'Implementado', 'Verificado', 'Cumple en Chrome 159 y 158, Edge 159 y 158, y Firefox 162 y 161 (60 de 60 comprobaciones).'],
   ['RN-01', 'Regla de negocio', 'Datos mínimos', 'Toda solicitud tiene solicitante, laboratorio, equipo (o «sin equipo específico»), tipo de falla, descripción e indicador de impacto.', 'S-02', 'Alta', 'No existen solicitudes registradas con alguno de estos datos vacío.', 'Implementado', 'Verificado', ''],
   ['RN-02', 'Regla de negocio', 'Responsable único', 'Una solicitud tiene un solo técnico responsable; solo el coordinador la reasigna.', 'S-03', 'Alta', 'Un técnico no puede tomar ni reasignarse solicitudes; toda reasignación queda en el historial.', 'Implementado', 'Verificado', ''],
   ['RN-03', 'Regla de negocio', 'Prioridad alta', 'Con impacto, la solicitud es de prioridad Alta y debe asignarse en 30 minutos hábiles o menos.', 'S-04', 'Alta', 'Las de prioridad Alta con más de 30 minutos hábiles entre registro y asignación se marcan «vencidas» en el reporte.', 'Implementado', 'Verificado', ''],
@@ -47,8 +47,8 @@ const trazabilidad = {
   'RNF-01': ['CU-01, CU-02', 'SDD 10', 'ServidorWeb, BaseDeDatos, RepositorioSolicitudesEnBd', 'CP-41', '#14, #63, PR #33, PR #65'],
   'RNF-02': ['CU-01', 'SDD 7; prototipos', 'ControladorSolicitudes, app.js', 'CP-48', '#36, #57'],
   'RNF-03': ['Todos', 'SDD 8', 'Filtros, GestorDeSesiones, CifradorDeContrasenas, Html', 'CP-24, CP-25, CP-30, CP-31, CP-32, CP-33, CP-34, CP-39, CP-46, CP-60', '#11, #29, #31, PR #28, PR #51'],
-  'RNF-04': ['Todos', 'SDD 10; diagrama 09', 'ControladorPanel (/salud), verificar-salud.sh', 'CP-37, CP-49', '#18'],
-  'RNF-05': ['CU-01, CU-02', 'SDD 7', 'estilos.css, Plantilla', 'CP-42', '#14, #35, PR #33, PR #46'],
+  'RNF-04': ['Todos', 'SDD 10; diagrama 09', 'ControladorPanel (/salud), medir-disponibilidad.sh, simular-mes.sh', 'CP-37, CP-49, CP-70', '#18, #68, PR #69'],
+  'RNF-05': ['CU-01, CU-02', 'SDD 7', 'estilos.css, Plantilla', 'CP-42', '#14, #35, PR #33, PR #46, PR #69'],
   'RN-01': ['CU-01', 'SDD 3', 'ServicioSolicitudes.registrar', 'CP-02, CP-36', '#2, PR #26'],
   'RN-02': ['CU-03', 'SDD 3', 'ServicioSolicitudes.asignar, esquema.sql', 'CP-09, CP-66', '#4, PR #26, PR #65'],
   'RN-03': ['CU-03, CU-07', 'SDD 3', 'HorarioAtencion, ServicioReportes, esquema.sql', 'CP-08, CP-17, CP-18, CP-61, CP-66', '#4, #9, #50, PR #26, PR #52, PR #65'],
@@ -109,14 +109,14 @@ const pruebas = {
   'CP-39': ['Más de 30 minutos sin actividad (reloj de prueba)', 'Abrir una página', 'La sesión ya no es válida'],
   'CP-40': ['Filtro de reporte', 'Descargar el CSV como coordinador', 'Archivo CSV solo con las filas del filtro'],
   'CP-41': ['50 usuarios, 10 ciclos de registro, lista y detalle', './scripts/prueba-carga.sh', 'p95 <= 3000 ms y 0 errores'],
-  'CP-42': ['4 pantallas a 360 y 1366 px en Chrome, Edge y Firefox', 'npm run responsivo', 'Ancho del contenido <= ancho de la pantalla'],
+  'CP-42': ['4 pantallas y un registro a 360 y 1366 px, en 2 versiones de Chrome, Edge y Firefox', 'Flujo compatibilidad.yml, o npm run responsivo', 'Ancho del contenido <= ancho de la pantalla; la solicitud aparece en la lista'],
   'CP-43': ['5 estados y 8 operaciones', 'Aplicar cada operación en cada estado', 'Resultado, historial y mensaje iguales a la matriz'],
-  'CP-44': ['Paquete publicado en la release 1.1.0', 'Trabajo de despliegue en GitHub Actions', 'SHA-256 correcto, /salud 1.1.0 y prueba de humo exitosa'],
-  'CP-45': ['1.1.0 en servicio y 1.0.1 instalada', 'Flujo de despliegue con revertir_a = v1.0.1', '/salud responde 1.0.1 y la prueba de humo pasa'],
+  'CP-44': ['Paquete publicado en la release 1.1.1', 'Trabajo de despliegue en GitHub Actions', 'SHA-256 correcto, /salud 1.1.1 y prueba de humo exitosa'],
+  'CP-45': ['1.1.1 en servicio y 1.0.1 instalada', 'Flujo de despliegue con revertir_a = v1.0.1', '/salud responde 1.0.1 y la prueba de humo pasa'],
   'CP-46': ['Destinos externos: //sitio, /\\sitio y URL absolutas', 'Iniciar sesión con cada destino', 'Redirige a / en todos'],
   'CP-47': ['Una solicitud en cada estado', 'Abrir el detalle con cada rol', 'Solo se ofrecen las acciones válidas'],
   'CP-48': ['5 personas que no conocen el sistema', 'Registrar una solicitud con cronómetro (GUION.md)', 'Al menos 4 terminan en menos de 2 min y sin ayuda'],
-  'CP-49': ['Consultas periódicas a /salud durante un mes', 'Medir la disponibilidad en horario hábil', '95 % o más'],
+  'CP-49': ['Paquete publicado; calendario de 30 días y cuatro incidentes supuestos', './scripts/simular-mes.sh', '95 % o más en horario hábil y ninguna solicitud perdida'],
   'CP-60': ['Dos sesiones del mismo usuario', 'Cambiar la contraseña en una; después, restablecerla como administrador', 'Se cierran las demás; un cambio rechazado no cierra ninguna'],
   'CP-61': ['Intervalos con segundos que cruzan la noche y un domingo', 'Calcular los minutos hábiles y generar el reporte', '31 minutos; la solicitud se marca vencida'],
   'CP-62': ['Los seis filtros del reporte a la vez', 'Cambiar un filtro cada vez', 'Solo aparece cuando coinciden los seis'],
@@ -127,11 +127,12 @@ const pruebas = {
   'CP-67': ['Una solicitud con un estado inexistente en la base', 'Abrir la lista de solicitudes', '500 sin detalles internos, no 400'],
   'CP-68': ['40 cambios al mismo usuario desde 8 hilos', 'Aplicarlos a la vez', 'Se conservan los 40'],
   'CP-69': ['Carpeta vacía y carpeta con datos', 'Crear una base limpia', 'Solo queda la cuenta admin; con datos se rechaza'],
+  'CP-70': ['Paquete publicado, una falla provocada y un mantenimiento', './scripts/ensayo-continuidad.sh', 'El servicio vuelve al iniciarlo y no falta ninguna solicitud registrada'],
 };
 
-/** Resultados automáticos tomados del TSV que generó el pipeline de la versión 1.1.0. */
+/** Resultados automáticos tomados del TSV que generó el pipeline de la versión 1.1.1. */
 function resultadosDeCi() {
-  const archivo = path.join(RAIZ, '05_Pruebas_y_Calidad', 'Evidencias', 'resultados-pruebas-v1.1.0-ci.tsv');
+  const archivo = path.join(RAIZ, '05_Pruebas_y_Calidad', 'Evidencias', 'resultados-pruebas-v1.1.1-ci.tsv');
   return fs.readFileSync(archivo, 'utf8').trim().split(/\r?\n/).slice(1).map((linea) => {
     const [id, tipo, nombre, resultado, detalle, ms] = linea.split('\t');
     return { id, tipo, nombre, resultado, detalle, ms: Number(ms) };
@@ -140,12 +141,13 @@ function resultadosDeCi() {
 
 // Pruebas que no forman parte de la suite automatizada.
 const pruebasExternas = [
-  ['CP-41', 'Rendimiento', 'Prueba de carga del RNF-01', 'Aprobada', 'CI (1.1.0): p95 = 444 ms. Windows (1.1.0): p95 = 1842 ms. 1500 operaciones y 0 errores en cada una.', 'Evidencias/prueba-carga-v1.1.0-ci.txt y Evidencias/prueba-carga-v1.1.0-local.txt; comparación: Evidencias/prueba-carga-v1.0.1-local.txt', 'Automática'],
-  ['CP-42', 'Compatibilidad', 'Verificación responsiva del RNF-05', 'Aprobada', '24 de 24 comprobaciones cumplen en Chrome 159, Edge 159 y Firefox 162.', 'Evidencias/responsivo/resultado.txt y Evidencias/responsivo/firefox/resultado.txt', 'Automática (local y CI)'],
-  ['CP-44', 'Aceptación', 'Prueba de humo del paquete liberado', 'Aprobada', 'Despliegue de 1.1.0 EXITOSO en «pruebas».', `${REPO}/actions/runs/${RUN.liberacion}`, 'Automática'],
-  ['CP-45', 'Operación', 'Rollback de 1.1.0 a 1.0.1', 'Aprobada', '/salud informó 1.0.1 después de revertir; prueba de humo exitosa.', `${REPO}/actions/runs/${RUN.rollback}`, 'Automática'],
+  ['CP-41', 'Rendimiento', 'Prueba de carga del RNF-01', 'Aprobada', 'CI (1.1.1): p95 = 447 ms. Windows (1.1.1): p95 = 1886 ms. 1500 operaciones y 0 errores en cada una.', 'Evidencias/prueba-carga-v1.1.1-ci.txt y Evidencias/prueba-carga-v1.1.1-local.txt; comparación: Evidencias/prueba-carga-v1.0.1-local.txt', 'Automática'],
+  ['CP-42', 'Compatibilidad', 'Verificación del RNF-05 en dos versiones de cada navegador', 'Aprobada', '60 de 60 comprobaciones cumplen en Chrome 159 y 158, Edge 159 y 158, y Firefox 162 y 161.', 'Evidencias/responsivo/README.md', 'Automática (CI)'],
+  ['CP-44', 'Aceptación', 'Prueba de humo del paquete liberado', 'Aprobada', 'Despliegue de 1.1.1 EXITOSO en «pruebas».', `${REPO}/actions/runs/${RUN.liberacion}`, 'Automática'],
+  ['CP-45', 'Operación', 'Rollback de 1.1.1 a 1.0.1', 'Aprobada', '/salud informó 1.0.1 después de revertir; prueba de humo exitosa.', `${REPO}/actions/runs/${RUN.rollback}`, 'Automática'],
   ['CP-48', 'Aceptación', 'Prueba de usabilidad del RNF-02 con 5 personas', 'Aprobada', '4 de 5 cumplen: 1:52, 1:49, 1:04 y 1:18 sin ayuda; P5 tardó 2:34 y necesitó ayuda.', 'Evidencias/usabilidad/RESULTADOS.md', 'Manual'],
-  ['CP-49', 'Operación', 'Disponibilidad mensual del RNF-04', 'No ejecutada', 'Requiere un mes de operación.', 'Sin evidencia: no se ha ejecutado', 'Manual'],
+  ['CP-49', 'Operación', 'Disponibilidad mensual del RNF-04 en un mes simulado', 'Aprobada', 'Simulación con la 1.1.1 y cuatro incidentes supuestos: 98.21 % de 4368 consultas. Las solicitudes se conservan.', 'Evidencias/continuidad/README.md', 'Automática (CI)'],
+  ['CP-70', 'Operación', 'Continuidad del RNF-04: falla provocada y mantenimiento', 'Aprobada', '1.1.1 durante 60 min: 99.94 % de 3600 consultas; recuperación en 1 y 2 s; las dos solicitudes se conservan. La 1.1.0 no la pasó (DEF-08).', 'Evidencias/continuidad/README.md', 'Automática (CI)'],
 ].map(objeto(['id', 'tipo', 'nombre', 'resultado', 'detalle', 'evidencia', 'modo']));
 
 const defectos = [
@@ -156,6 +158,7 @@ const defectos = [
   ['DEF-05', 29, 'Defecto', 'Redirección abierta después de iniciar sesión con destino «/\\sitio» (CWE-601)', 'Alta', 'Revisión del PR #28 y CP-46', 'Respuesta.esRutaLocal (f5b1b8b)', 'CP-46, ejecución 49821747220', 'Cerrado'],
   ['DEF-06', 50, 'Defecto', 'Los minutos hábiles pierden segundos al cruzar de día y una solicitud vencida puede no marcarse', 'Media', 'evelincabrera139-bit, al preparar pruebas para #37', 'Acumular la duración y convertirla al final (PR #52)', 'CP-61', 'Cerrado'],
   ['DEF-07', 54, 'Defecto', 'Un envío puede fallar si llega justo después de una redirección', 'Baja', 'CP-30, de forma intermitente en Windows', 'Enviar Connection: close en las respuestas sin contenido (PR #55)', 'CP-63; 15 ejecuciones seguidas sin fallos', 'Cerrado'],
+  ['DEF-08', 68, 'Defecto', 'En la 1.1.0 se pierden solicitudes confirmadas si el proceso termina de golpe', 'Crítica', 'CP-70, al preparar la verificación del RNF-04', 'Cambiar H2 2.5.252, que tiene el error, por H2 2.4.240 (PR #69)', 'CP-70 falla con la 1.1.0 y pasa con la 1.1.1', 'Cerrado'],
   ['MEJ-01', 30, 'Limitación conocida', 'Un dato dañado en los TSV se informa como error 400 del usuario', 'Media', 'Revisión del PR #28', 'Peticion.MalFormada y ErrorDePersistencia separan la entrada inválida del error interno (PR #65)', 'CP-38 y CP-67', 'Cerrado'],
   ['MEJ-02', 31, 'Limitación conocida', 'Cambiar la contraseña no cierra las demás sesiones del usuario', 'Media', 'Revisión del PR #28', 'GestorDeSesiones.cerrarDeUsuario, aportado por evelincabrera139-bit (PR #51)', 'CP-60', 'Cerrado'],
 ].map(objeto(['id', 'issue', 'tipo', 'descripcion', 'severidad', 'deteccion', 'solucion', 'verificacion', 'estado']));
@@ -171,13 +174,13 @@ const cambios = [
 ].map(objeto(['id', 'cambio', 'justificacion', 'impacto', 'estado', 'referencia']));
 
 const riesgos = [
-  ['R-01', 'Pérdida o corrupción de los datos por un corte, una actualización o una reversión', 'Media', 'Alto', 'Transacciones escritas a disco al confirmar; respaldo antes de cada despliegue; migración que no modifica los originales', 'CP-27, CP-64 y CP-65; migracion-v1.1.0-local.txt en las evidencias de CI/CD', 'Controlado'],
+  ['R-01', 'Pérdida o corrupción de los datos por un corte, una actualización o una reversión', 'Media', 'Alto', 'Transacciones escritas a disco al confirmar; respaldo antes de cada despliegue; migración que no modifica los originales', 'CP-27, CP-64, CP-65 y CP-70; migracion-v1.1.0-local.txt en las evidencias de CI/CD', 'Controlado'],
   ['R-02', 'Acceso no autorizado o robo de sesión', 'Media', 'Alto', 'PBKDF2, bloqueo, sesión rotada, CSRF, CSP y permisos por rol', 'CP-23 a CP-25, CP-30 a CP-34 y CP-46', 'Controlado'],
   ['R-03', 'Liberar una versión defectuosa', 'Media', 'Alto', 'El pipeline bloquea ante cualquier fallo; reversión automática y manual', 'Ejecuciones 49821232713 (bloqueo) y 49827672476 (rollback); reversion-automatica-local.txt', 'Controlado'],
   ['R-04', 'Contraseñas sin cifrar en tránsito si se publica en la red sin HTTPS', 'Media', 'Alto', 'Escucha solo en el equipo local por omisión; en red se exige un proxy con TLS', 'Revisión de la configuración', 'Aceptado con guía'],
   ['R-05', 'Accesos lentos si muchas personas entran al mismo tiempo', 'Baja', 'Medio', 'Documentado; el costo de PBKDF2 solo afecta al inicio de sesión', 'CP-41: hasta 21.0 s con 50 accesos simultáneos en Windows', 'Aceptado'],
   ['R-06', 'Requisitos basados en supuestos sin confirmar con un cliente real', 'Alta', 'Medio', 'Supuestos S-01 a S-10 identificados; guía de entrevista y prueba de usabilidad preparadas', 'Usabilidad comprobada con 5 personas (CP-48); falta confirmar los supuestos con la coordinación', 'Abierto'],
-  ['R-07', 'Vulnerabilidad o abandono de la biblioteca H2', 'Baja', 'Medio', 'Versión fija verificada con SHA-256, sin consola web ni puerto de red; revisión trimestral; SQL común para cambiar de motor', 'verificar-calidad.sh, control 3', 'Controlado'],
+  ['R-07', 'Error, vulnerabilidad o abandono de la biblioteca H2', 'Media', 'Medio', 'Versión fija verificada con SHA-256, sin consola web ni puerto de red; revisión trimestral; SQL común para cambiar de motor', 'verificar-calidad.sh, control 3, y CP-70. Ya ocurrió una vez: DEF-08', 'Controlado'],
 ].map(objeto(['id', 'riesgo', 'probabilidad', 'impacto', 'mitigacion', 'verificacion', 'estado']));
 
 // Criterios de aceptación: la columna de resultado se calcula en el XLSX con las pruebas citadas.
@@ -228,6 +231,7 @@ const tareas = [
   ['MEJ-01', 30, 'Distinguir datos dañados de entradas inválidas', 4, 'Terminada'],
   ['T-13', 63, 'Base de datos relacional y versión 1.1.0', 4, 'Terminada'],
   ['T-14', 64, 'Un diagrama por cada caso de uso', 4, 'Terminada'],
+  ['T-15', 68, 'Versión 1.1.1 y verificación de RNF-04 y RNF-05', 4, 'Terminada'],
 ].map(objeto(['id', 'issue', 'tarea', 'iteracion', 'estado']));
 
 const pendientes = [

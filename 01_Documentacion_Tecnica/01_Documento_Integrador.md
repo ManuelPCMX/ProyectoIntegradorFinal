@@ -5,18 +5,18 @@ subtitulo: SIGSOP-Lab · Sistema de gestión de solicitudes de soporte técnico 
 
 ## 1. Resumen
 
-SIGSOP-Lab es una aplicación web para registrar, asignar, atender, cerrar y reportar las fallas de los laboratorios de informática. La versión 1.1.0 está publicada, guarda la información en una base de datos relacional, se instala con un paquete verificable y solo requiere Java 17.
+SIGSOP-Lab es una aplicación web para registrar, asignar, atender, cerrar y reportar las fallas de los laboratorios de informática. La versión 1.1.1 está publicada, guarda la información en una base de datos relacional, se instala con un paquete verificable y solo requiere Java 17.
 
 | Indicador | Resultado | Meta |
 |---|---|---|
 | Implementación funcional | 10 de 10 (100 %) | 100 % |
 | Cobertura de trazabilidad | 19 de 19 (100 %) | 100 % |
-| Ejecución de pruebas | 58 de 59 (98.3 %) | 95 % |
-| Aprobación de pruebas | 58 de 58 (100 %) | 95 % |
-| Verificación no funcional | 3 de 5 (60 %) | 80 % |
+| Ejecución de pruebas | 60 de 60 (100 %) | 95 % |
+| Aprobación de pruebas | 60 de 60 (100 %) | 95 % |
+| Verificación no funcional | 5 de 5 (100 %), uno por simulación | 80 % |
 | Defectos críticos pendientes | 0 | 0 |
 
-**Lo que falta.** La verificación no funcional no alcanza la meta: no hay un mes de operación para medir la disponibilidad y la compatibilidad solo se comprobó en la versión actual de cada navegador, no en la anterior.
+**Cómo se verificó la disponibilidad.** Es un proyecto académico sin un servidor institucional, así que el mes que pide el RNF-04 se simuló: 98.21 % con cuatro incidentes supuestos. Además, la aplicación se operó 60 minutos reales con una falla provocada y un mantenimiento: 99.94 % y ninguna solicitud perdida. Al instalarla en la institución conviene medir el primer mes real.
 
 ## 2. Problema y propuesta
 
@@ -36,10 +36,10 @@ El objetivo general es desarrollar y entregar una aplicación web que permita re
 | Construcción | 75 clases de Java y base de datos H2 embebida | `03_Software` |
 | Calidad interna | 4 patrones principales y una refactorización medida | `05_Patrones_y_Calidad_Interna` |
 | Pruebas | 53 automatizadas por cada cambio, más carga, responsividad y operación | `05_Pruebas_y_Calidad` |
-| Liberación | Pipeline, versiones 1.0.0, 1.0.1 y 1.1.0, despliegue y rollback | `02_Gestion_CI_CD` |
+| Liberación | Pipeline, versiones 1.0.0, 1.0.1, 1.1.0 y 1.1.1, despliegue y rollback | `02_Gestion_CI_CD` |
 | Mantenimiento | Respaldo, limitaciones y evolución | `06_Mantenimiento` |
 
-Se trabajó por iteraciones con issues, ramas y pull requests. La construcción se hizo el 15 y 16 de diciembre de 2026 a partir del SRS v0.1 del 12 de noviembre. El 17 se publicó la 1.0.1, con las correcciones de una compañera. El 18, después de una revisión del proyecto, se publicó la 1.1.0 con la base de datos y un diagrama por caso de uso.
+Se trabajó por iteraciones con issues, ramas y pull requests. La construcción se hizo el 15 y 16 de diciembre de 2026 a partir del SRS v0.1 del 12 de noviembre. El 17 se publicó la 1.0.1, con las correcciones de una compañera. El 18, después de una revisión del proyecto, se publicó la 1.1.0 con la base de datos y un diagrama por caso de uso, y después la 1.1.1, que corrige una pérdida de datos encontrada al ensayar la continuidad.
 
 ## 4. Requisitos
 
@@ -61,9 +61,11 @@ El patrón State concentra las reglas del ciclo de vida. Antes estaban en seis `
 
 {{aceptacion}}
 
-La prueba de carga con 50 usuarios simultáneos de la versión 1.1.0 dio un percentil 95 de 1842 ms en el equipo local y de 444 ms en GitHub Actions, con un límite de 3 s. El mismo día y en el mismo equipo local, la 1.0.1 dio 1241 ms: la base de datos responde más lento que los datos en memoria, pero sigue dentro del límite.
+La prueba de carga con 50 usuarios simultáneos de la versión 1.1.1 dio un percentil 95 de 1886 ms en el equipo local y de 447 ms en GitHub Actions, con un límite de 3 s. El mismo día y en el mismo equipo local, la 1.0.1 dio 1241 ms: la base de datos responde más lento que los datos en memoria, pero sigue dentro del límite.
 
-Se encontraron siete defectos y todos están corregidos. El más importante, DEF-05, era una redirección abierta que se detectó en la revisión del código. Se reprodujo con una prueba y el pipeline impidió liberar la versión candidata que lo contenía. DEF-06 lo encontró una compañera: una solicitud vencida podía no marcarse si pasaba de un día a otro.
+La interfaz se comprobó en las dos versiones más recientes de Chrome, Edge y Firefox, a 360 y 1366 px: 60 de 60 comprobaciones cumplen.
+
+Se encontraron ocho defectos y todos están corregidos. El más grave fue DEF-08: la 1.1.0 perdía solicitudes ya confirmadas si el proceso terminaba de golpe. Lo detectó el ensayo de continuidad. La causa era un error de H2 2.5.252, así que la 1.1.1 usa H2 2.4.240 y el pipeline repite el ensayo antes de liberar. DEF-05 era una redirección abierta que se detectó en la revisión del código. Se reprodujo con una prueba y el pipeline impidió liberar la versión candidata que lo contenía. DEF-06 lo encontró una compañera: una solicitud vencida podía no marcarse si pasaba de un día a otro.
 
 ## 7. Entrega y operación
 
@@ -75,6 +77,11 @@ Se encontraron siete defectos y todos están corregidos. El más importante, DEF
 | Versión 1.0.1 publicada y desplegada en «pruebas» | [Ejecución 50124158939](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50124158939) |
 | Versión 1.1.0 publicada y desplegada en «pruebas» | [Ejecución 50357328439](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50357328439) |
 | Rollback de 1.1.0 a 1.0.1, de base de datos a archivos TSV | [Ejecución 50358144081](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50358144081) |
+| Versión 1.1.1 publicada y desplegada en «pruebas» | [Ejecución 50447279868](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50447279868) |
+| Rollback de 1.1.1 a 1.0.1 | [Ejecución 50447936507](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50447936507) |
+| Ensayo de continuidad de 60 minutos con la 1.1.1 | [Ejecución 50447933097](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50447933097) |
+| Simulación de un mes de operación con la 1.1.1 | [Ejecución 50452043825](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50452043825) |
+| Comprobación en seis versiones de navegador | [Ejecución 50446663431](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50446663431) |
 | Rollback de 1.0.1 a 1.0.0 | [Ejecución 50124722529](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50124722529) |
 
 El entorno «pruebas» es temporal. No hay un servidor permanente.
@@ -125,8 +132,10 @@ Se usó Claude Code (Anthropic) como apoyo para programar, escribir pruebas, rev
 | Revisión del código | Los hallazgos se reprodujeron antes de corregirlos |
 | Documentos | Los datos se tomaron de ejecuciones, archivos y commits del repositorio |
 | Entrevista, revisión por papeles y ensayo de usabilidad | Son simulados y así se indica; se tratan como supuestos |
+| Mes de operación del RNF-04 | Es una simulación y así se indica: el calendario y los incidentes son supuestos; la aplicación, las consultas y los paros son reales |
 | Prueba de usabilidad | Con 5 personas el 17/12/2026; los tiempos salen de los archivos de datos |
 | Capturas y mediciones | Se obtuvieron de la aplicación en ejecución |
+| Edición del video | La demostración narrada es del estudiante; se recortó y se le agregó un recorrido automático de la 1.1.1 |
 
 No hubo entrevistas con clientes reales, y no se reportan como realizadas. El autor es responsable de comprender y defender el contenido.
 
@@ -137,7 +146,7 @@ No hubo entrevistas con clientes reales, y no se reportan como realizadas. El au
 - Fowler, M. (2002). *Patterns of enterprise application architecture*. Addison-Wesley.
 - Fowler, M. (2018). *Refactoring: Improving the design of existing code* (2.ª ed.). Addison-Wesley.
 - Gamma, E., Helm, R., Johnson, R., y Vlissides, J. (1994). *Design patterns: Elements of reusable object-oriented software*. Addison-Wesley.
-- H2 Group. (2026). *H2 Database Engine* (versión 2.5.252) [Software]. https://h2database.com
+- H2 Group. (2026). *H2 Database Engine* (versión 2.4.240) [Software]. https://h2database.com
 - Humble, J., y Farley, D. (2010). *Continuous delivery: Reliable software releases through build, test, and deployment automation*. Addison-Wesley.
 - International Organization for Standardization. (2018). *Systems and software engineering: Life cycle processes: Requirements engineering* (ISO/IEC/IEEE 29148:2018).
 - Oracle. (2021). *Java Platform, Standard Edition 17 API specification*. https://docs.oracle.com/en/java/javase/17/docs/api/

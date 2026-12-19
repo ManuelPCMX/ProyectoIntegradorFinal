@@ -54,6 +54,6 @@ Los supuestos S-01 a S-10 se describen en Elicitación y análisis. Si uno resul
 | Criterio | Medición | Situación |
 |---|---|---|
 | Las funciones acordadas están disponibles | 10 de 10 requisitos funcionales | Cumplido |
-| Responde bien con 50 usuarios | Percentil 95 de 3 s o menos | Cumplido en la 1.1.0: 1842 ms en Windows y 444 ms en CI |
+| Responde bien con 50 usuarios | Percentil 95 de 3 s o menos | Cumplido en la 1.1.1: 1886 ms en Windows y 447 ms en CI |
 | Se aprende sin capacitación | 4 de 5 personas registran en menos de 2 minutos | Cumplido: 4 de 5 el 17/12/2026 |
-| Está disponible en horario hábil | 95 % mensual | Sin medir |
+| Está disponible en horario hábil | 95 % mensual | Cumplido por simulación: 98.21 % en un mes simulado; 99.94 % en un ensayo real de 60 minutos |

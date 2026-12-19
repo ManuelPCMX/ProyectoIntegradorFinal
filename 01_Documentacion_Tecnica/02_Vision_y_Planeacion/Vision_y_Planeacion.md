@@ -28,7 +28,7 @@ Se eligió desarrollar un sistema propio porque el supuesto S-10 excluye gastar 
 
 **Objetivo general.** Desarrollar y entregar una aplicación web que permita registrar, asignar, dar seguimiento y cerrar las solicitudes de soporte técnico de los laboratorios, conservando el historial completo de cada una.
 
-| ID | Objetivo específico | Cómo se comprueba | Situación en la 1.1.0 |
+| ID | Objetivo específico | Cómo se comprueba | Situación en la 1.1.1 |
 |---|---|---|---|
 | OE-1 | Ofrecer un único canal de registro | RF-01 con CP-01, CP-02 y CP-35 | Cumplido en el sistema |
 | OE-2 | Evitar solicitudes duplicadas | RF-02 con CP-05 y CP-06 | Cumplido |
@@ -65,7 +65,7 @@ Se eligió desarrollar un sistema propio porque el supuesto S-10 excluye gastar 
 
 | Dimensión | Análisis | Conclusión |
 |---|---|---|
-| Técnica | El JDK incluye servidor HTTP, criptografía y acceso a bases de datos. La prueba de carga con 50 usuarios dio un percentil 95 de 1842 ms en un equipo de 4 procesadores. | Factible, comprobado |
+| Técnica | El JDK incluye servidor HTTP, criptografía y acceso a bases de datos. La prueba de carga con 50 usuarios dio un percentil 95 de 1886 ms en un equipo de 4 procesadores. | Factible, comprobado |
 | Operativa | Cuatro roles con pantallas propias y uso desde celular. En la prueba con 5 personas, 4 registraron una falla en menos de 2 minutos sin ayuda. | Factible |
 | Económica | Java, GitHub y las herramientas usadas no tienen costo para este proyecto. | Factible |
 | Legal y de datos | Solo se guardan nombre, correo institucional y rol. El repositorio usa datos ficticios. | Factible; para uso real se requiere un aviso de privacidad |
@@ -83,7 +83,7 @@ Se usó un proceso **iterativo e incremental con prácticas ágiles**: backlog p
 | Iteraciones | [5 milestones](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/milestones?state=all) |
 | Cambios pequeños y revisables | [Pull requests](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/pulls?q=is%3Apr+is%3Amerged) |
 | Integración continua | [Ejecuciones de GitHub Actions](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions) |
-| Entregas incrementales | [Releases 0.9.0, 1.0.0, 1.0.1 y 1.1.0](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/releases) |
+| Entregas incrementales | [Releases 0.9.0, 1.0.0, 1.0.1, 1.1.0 y 1.1.1](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/releases) |
 
 ## 8. Plan de trabajo y cronograma
 
@@ -99,6 +99,7 @@ Las fechas son las que registra el repositorio. La construcción se concentró e
 | 4 · Liberación y operación | Versión 1.0.0, rollback y documentos | 16/12/2026 | PR #34 y versión 1.0.0 |
 | Mantenimiento | Aportaciones recibidas y correcciones | 17/12/2026 | PR #51, #52 y #55, y versión 1.0.1 |
 | Revisión | Base de datos relacional y un diagrama por caso de uso | 18/12/2026 | PR #65 y versión 1.1.0 |
+| Verificación no funcional | Navegadores, continuidad y corrección de DEF-08 | 18/12/2026 | PR #69 y versión 1.1.1 |
 
 Siguen abiertas las tareas reservadas para quienes quieran aportar a este proyecto.
 

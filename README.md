@@ -13,7 +13,7 @@
 | Autor | José Manuel Carpio Peña |
 | Materia | Ingeniería de Software · Centro Universitario Hidalguense |
 | Docente | Erick Renato Vega Ceron |
-| Versión | [1.1.0](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/releases/tag/v1.1.0) |
+| Versión | [1.1.1](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/releases/tag/v1.1.1) |
 
 ## ¿Eres compañero y quieres aportar?
 
@@ -27,7 +27,7 @@ Hay tareas preparadas para ti: pruebas, accesibilidad, un buscador y revisión d
 
 Solo necesitas **Java 17 o superior**.
 
-1. Descarga `sigsop-lab-1.1.0.zip` de [Releases](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/releases/latest) y descomprímelo.
+1. Descarga `sigsop-lab-1.1.1.zip` de [Releases](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/releases/latest) y descomprímelo.
 2. Dentro de la carpeta, ejecuta:
    - Linux, macOS o Git Bash: `./scripts/ejecutar.sh`
    - Windows PowerShell: `powershell -ExecutionPolicy Bypass -File scripts\ejecutar.ps1`
@@ -59,14 +59,21 @@ Configuración, respaldos y operación: [03_Software/README.md](03_Software/READ
 |---|---|
 | Requisitos funcionales implementados | 10 de 10 |
 | Requisitos con trazabilidad completa | 19 de 19 |
-| Pruebas ejecutadas / aprobadas | 58 de 59 / 58 de 58 |
-| Requisitos no funcionales verificados | 3 de 5 |
+| Pruebas ejecutadas / aprobadas | 60 de 60 / 60 de 60 |
+| Requisitos no funcionales verificados | 5 de 5 (uno por simulación) |
 | Defectos críticos abiertos | 0 |
 
-**Pendiente:**
+**Verificación no funcional**
 
-- Compatibilidad con la versión anterior de Chrome, Edge y Firefox; la actual ya se comprobó.
-- Un mes de operación para medir la disponibilidad.
+| Requisito | Estado | Evidencia |
+|---|---|---|
+| RNF-01 Rendimiento | Verificado | [Prueba de carga](05_Pruebas_y_Calidad/Evidencias/prueba-carga-v1.1.1-ci.txt): p95 de 447 ms en CI y 1886 ms en Windows |
+| RNF-02 Usabilidad | Verificado | [5 personas](05_Pruebas_y_Calidad/Evidencias/usabilidad/RESULTADOS.md): 4 de 5 cumplen |
+| RNF-03 Seguridad | Verificado | Pruebas de acceso, sesión y cifrado en el [registro de calidad](05_Pruebas_y_Calidad/Registro_de_Calidad.xlsx) |
+| RNF-04 Disponibilidad | Verificado por simulación | [Mes simulado](05_Pruebas_y_Calidad/Evidencias/continuidad/README.md): 98.21 %. Ensayo real de 60 minutos: 99.94 %, sin pérdida de datos |
+| RNF-05 Compatibilidad | Verificado | [Dos versiones de Chrome, Edge y Firefox](05_Pruebas_y_Calidad/Evidencias/responsivo/README.md): 60 de 60 |
+
+El mes del RNF-04 es simulado porque no hay un servidor institucional; sus incidentes son supuestos. La aplicación, las consultas y los paros fueron reales.
 
 ## Índice de entregables
 
@@ -97,7 +104,7 @@ Configuración, respaldos y operación: [03_Software/README.md](03_Software/READ
 | [Evidencias de ejecución](02_Gestion_CI_CD/Evidencias_de_Ejecucion/Evidencias_CI_CD.pdf) | Fallo controlado, corrección, liberación y rollback |
 | [Registro de cambios](02_Gestion_CI_CD/Registro_de_Cambios/Registro_de_Cambios.pdf) | Cambios relevantes y su impacto; [CHANGELOG](02_Gestion_CI_CD/Registro_de_Cambios/CHANGELOG.md) |
 | [Plan de despliegue](02_Gestion_CI_CD/Plan_de_Despliegue.pdf) · [Plan de rollback](02_Gestion_CI_CD/Plan_de_Rollback.pdf) · [Registro de liberación](02_Gestion_CI_CD/Registro_de_Liberacion.pdf) | Operación de versiones |
-| [ci-cd.yml](.github/workflows/ci-cd.yml) · [desplegar.yml](.github/workflows/desplegar.yml) · [compatibilidad.yml](.github/workflows/compatibilidad.yml) | Flujos de GitHub Actions |
+| [ci-cd.yml](.github/workflows/ci-cd.yml) · [desplegar.yml](.github/workflows/desplegar.yml) · [compatibilidad.yml](.github/workflows/compatibilidad.yml) · [disponibilidad.yml](.github/workflows/disponibilidad.yml) | Flujos de GitHub Actions |
 
 ### 03 a 07
 
@@ -107,8 +114,9 @@ Configuración, respaldos y operación: [03_Software/README.md](03_Software/READ
 | [Base de datos](03_Software/database/README.md) | Esquema SQL, cuentas de demostración, consultas y migración |
 | [Manual de usuario](04_Manual_de_Usuario/Manual_de_Usuario.pdf) | Uso por rol, con capturas |
 | [Registro de calidad](05_Pruebas_y_Calidad/Registro_de_Calidad.xlsx) | 11 hojas con trazabilidad, pruebas, defectos e indicadores |
-| [Evidencias de pruebas](05_Pruebas_y_Calidad/Evidencias/) | Resultados de CI, carga y pantallas |
-| [Video demostrativo](06_Video_Demostrativo/Demostracion.mp4) | Recorrido de 3 minutos por la versión 1.0.1; en la 1.1.0 las pantallas son iguales |
+| [Evidencias de pruebas](05_Pruebas_y_Calidad/Evidencias/) | Resultados de CI, carga, navegadores y continuidad |
+| [Video demostrativo](06_Video_Demostrativo/Demostracion.mp4) | Demostración narrada de 3 minutos. Termina con la versión entregada, la 1.1.1 |
+| [Recorrido de la versión 1.1.1](06_Video_Demostrativo/Recorrido_v1.1.1.mp4) | La versión entregada en uso, con la base de datos y un corte; 1 min 10 s, sin voz |
 | [Colaboración técnica](07_Colaboracion_Tecnica/) | [Informe](07_Colaboracion_Tecnica/Informe_de_Colaboracion.pdf) y espacio para compañeros |
 
 Los PDF y los libros de Excel se generan con las [herramientas](herramientas/) a partir de los `.md`, los diagramas y los resultados de las pruebas.

@@ -6,7 +6,7 @@ node "Equipo del usuario\n(PC o celular)" as PC {
 }
 node "Servidor local del laboratorio\n(Windows o Linux)" as SRV {
   node "JVM 17 o superior" as JVM {
-    artifact "sigsop-lab-1.1.0.jar\n(incluye el motor H2)" as JAR
+    artifact "sigsop-lab-1.1.1.jar\n(incluye el motor H2)" as JAR
   }
   folder "compartido/" as C {
     artifact "config/sigsop.properties" as CFG

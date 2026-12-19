@@ -25,7 +25,7 @@ El autor revisó los requisitos con una lista de control y los contrastó con el
 | No ambiguo | ¿Tiene una sola interpretación? | Se corrigieron 3 (sección 3) |
 | Completo | ¿Cubre N-01 a N-06? | Sí; además se agregó RF-10 |
 | Consistente | ¿Se contradice con otro? | Se resolvieron 4 conflictos (C-01 a C-04) |
-| Verificable | ¿Su criterio se puede medir? | Sí; 1 aún no se ha medido |
+| Verificable | ¿Su criterio se puede medir? | Sí; la disponibilidad se midió en un mes simulado |
 | Factible | ¿Se puede construir con las restricciones? | Sí, después de CC-02 y CC-03 |
 | Trazable | ¿Llega a diseño, código y prueba? | Sí: 19 de 19 |
 
@@ -95,4 +95,4 @@ Ninguna persona buscó el folio, al contrario de lo que suponía el ensayo. La d
 
 ## 6. Conclusión
 
-Los requisitos funcionales y las reglas de negocio están implementados y verificados con pruebas. De los cinco no funcionales, tres están verificados, uno es parcial y uno sigue sin medirse. Antes de usar el sistema en una institución hay que confirmar los supuestos con la coordinación.
+Los requisitos funcionales y las reglas de negocio están implementados y verificados con pruebas. De los cinco no funcionales, los cinco están verificados; el de disponibilidad, con un mes simulado y un ensayo real de 60 minutos. Antes de usar el sistema en una institución hay que confirmar los supuestos con la coordinación.

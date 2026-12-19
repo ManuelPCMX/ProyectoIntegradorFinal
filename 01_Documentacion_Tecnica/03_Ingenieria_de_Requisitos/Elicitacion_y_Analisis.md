@@ -150,8 +150,8 @@ Este orden guio las iteraciones: primero el dominio y el registro, después la i
 | RF-08 | CSV factible; el PDF se resuelve con la impresión del navegador (CC-03) |
 | RNF-01 y RNF-03 | Factibles y medidos |
 | RNF-02 | Factible; medirlo requiere 5 personas |
-| RNF-04 | Factible; medirlo requiere un mes de operación |
-| RNF-05 | Factible; faltan las versiones anteriores de los navegadores |
+| RNF-04 | Factible; comprobado con un mes simulado y un ensayo de 60 minutos |
+| RNF-05 | Factible y comprobado en dos versiones de cada navegador |
 
 ## 8. Preguntas abiertas para un cliente real
 

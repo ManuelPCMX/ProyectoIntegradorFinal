@@ -1,0 +1,14 @@
+CP-42 · Verificación responsiva RNF-05 · SIGSOP-Lab 1.1.1 · 2026-12-19T05:04:43.905Z
+navegador	ancho	pantalla	HTTP	ancho del contenido	resultado
+Edg/159.0.4402.72	360	Inicio de sesión	200	360	CUMPLE
+Edg/159.0.4402.72	360	Registrar solicitud (RF-01)	200	360	CUMPLE
+Edg/159.0.4402.72	360	Mis solicitudes (RF-06)	200	360	CUMPLE
+Edg/159.0.4402.72	360	Detalle e historial (RF-06)	200	360	CUMPLE
+Edg/159.0.4402.72	360	Registrar y consultar SOL-2026-0006	200	360	CUMPLE
+Edg/159.0.4402.72	1366	Inicio de sesión	200	1366	CUMPLE
+Edg/159.0.4402.72	1366	Registrar solicitud (RF-01)	200	1366	CUMPLE
+Edg/159.0.4402.72	1366	Mis solicitudes (RF-06)	200	1366	CUMPLE
+Edg/159.0.4402.72	1366	Detalle e historial (RF-06)	200	1366	CUMPLE
+Edg/159.0.4402.72	1366	Registrar y consultar SOL-2026-0007	200	1366	CUMPLE
+
+CUMPLE en los navegadores ejecutados

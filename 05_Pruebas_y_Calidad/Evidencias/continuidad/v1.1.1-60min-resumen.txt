@@ -1,0 +1,6 @@
+CP-70 · Ensayo de continuidad · SIGSOP-Lab 1.1.1
+Periodo: 2026-12-18 23:16:57 a 2026-12-19 00:16:56
+Muestras: 3600, una cada 1 s · correctas: 3598 · fallidas: 2
+Cortes: 1 · el más largo, unas 2 s
+Disponibilidad: 99.94 %
+Es un ensayo: no sustituye la medición mensual del RNF-04.

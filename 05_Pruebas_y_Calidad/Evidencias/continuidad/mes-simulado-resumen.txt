@@ -1,0 +1,13 @@
+CP-49 · SIMULACIÓN de un mes de operación · SIGSOP-Lab 1.1.1
+Calendario e incidentes simulados; aplicación, consultas y paros reales.
+Incidentes supuestos en horario hábil:
+  día 4, 10:00, 60 min: El proceso termina de golpe y el personal tarda una hora en reiniciarlo
+  día 10, 12:00, 180 min: Corte de electricidad de tres horas
+  día 16, 08:00, 120 min: Falla del equipo servidor, dos horas
+  día 25, 07:00, 30 min: Actualización dentro del horario de atención
+Periodo: 2027-01-04 07:00:00 a 2027-02-02 20:55:00
+Muestras: 4368, una cada 300 s · correctas: 4290 · fallidas: 78
+Cortes: 4 · el más largo, unas 10800 s
+Disponibilidad: 98.21 %
+Días abarcados: 30 · muestras previstas: 4368
+RNF-04: CUMPLE (95 % o más)

@@ -14,7 +14,8 @@ indice: secciones
 | Pull request a `main` y cambio en `main` | Construcción, pruebas, calidad, CodeQL y empaquetado |
 | Etiqueta `vX.Y.Z` | Lo anterior, más liberación y despliegue en «pruebas» |
 | A petición (`desplegar.yml`) | Despliegue de una versión y simulacro de rollback |
-| Pull request que cambia el producto (`compatibilidad.yml`) | Verificación responsiva en Firefox (CP-42) |
+| Pull request que cambia el producto (`compatibilidad.yml`) | Dos versiones de Chrome, Edge y Firefox (CP-42) |
+| A petición (`disponibilidad.yml`) | Ensayo de continuidad de hasta 5 horas (CP-70) o mes simulado (CP-49) |
 
 ## 3. Etapas
 
@@ -24,7 +25,7 @@ indice: secciones
 | Pruebas | 53 casos automatizados y prueba de carga | Una prueba fallida o un p95 mayor a 3 s |
 | Calidad | Lint, documentación del código, búsqueda de secretos y dependencias | Cualquier incumplimiento |
 | CodeQL | Análisis estático de seguridad | Un error del análisis |
-| Empaquetado | JAR, ZIP y sumas SHA-256 | Que falle una etapa anterior |
+| Empaquetado | JAR, ZIP, sumas SHA-256 y ensayo de continuidad de 3 minutos | Que falle una etapa anterior o se pierda una solicitud |
 | Liberación | Publica la release | Que la etiqueta no coincida con `VERSION` |
 | Despliegue | Instala el paquete publicado, revisa `/salud` y corre la prueba de humo | Versión incorrecta o prueba fallida |
 

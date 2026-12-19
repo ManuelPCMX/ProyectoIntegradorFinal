@@ -48,7 +48,7 @@ despliegue/
 ```bash
 git clone https://github.com/ManuelPCMX/ProyectoIntegradorFinal.git   # solo la primera vez
 cd ProyectoIntegradorFinal/03_Software
-./scripts/desplegar.sh ruta/sigsop-lab-1.1.0.zip --destino /opt/sigsop --humo
+./scripts/desplegar.sh ruta/sigsop-lab-1.1.1.zip --destino /opt/sigsop --humo
 ```
 
 Para probar el sistema en un solo equipo no hace falta este procedimiento: basta descomprimir el ZIP y usar `ejecutar.sh` o `ejecutar.ps1`.
@@ -58,12 +58,12 @@ El script hace lo siguiente:
 1. Comprueba la suma SHA-256.
 2. Instala la versión en su carpeta, sin tocar las anteriores.
 3. Detiene la versión en servicio y respalda los datos.
-4. Si se instala una versión 1.0.x sobre la 1.1.0, copia la base a archivos TSV.
+4. Si se instala una versión 1.0.x sobre una 1.1.x, copia la base a archivos TSV.
 5. Inicia la nueva versión y espera que `/salud` informe su número.
 6. Corre la prueba de humo.
 7. Anota el resultado en `historial.tsv`.
 
-Al pasar de la 1.0.x a la 1.1.0, la aplicación copia los datos TSV a la base en su primer inicio. No hay que hacer nada más.
+Al pasar de la 1.0.x a una 1.1.x, la aplicación copia los datos TSV a la base en su primer inicio. No hay que hacer nada más.
 
 > La prueba de humo usa las cuentas de demostración. En un servidor con datos reales, despliegue **sin** `--humo` y haga la verificación manual.
 
@@ -71,10 +71,19 @@ Al pasar de la 1.0.x a la 1.1.0, la aplicación copia los datos TSV a la base en
 
 | Comprobación | Resultado esperado |
 |---|---|
-| `./scripts/verificar-salud.sh http://127.0.0.1:8080 1.1.0` | `Salud OK · versión 1.1.0` |
-| Pie de página | «SIGSOP-Lab v1.1.0» |
+| `./scripts/verificar-salud.sh http://127.0.0.1:8080 1.1.1` | `Salud OK · versión 1.1.1` |
+| Pie de página | «SIGSOP-Lab v1.1.1» |
 | Iniciar sesión y abrir una solicitud existente | Los datos anteriores siguen ahí |
 | `historial.tsv` | `DESPLIEGUE`, `EXITOSO` |
+
+### Medir la disponibilidad (RNF-04)
+
+Desde el primer día de uso, deje el medidor en otro equipo de la red. Consulta `/salud` cada minuto:
+
+```bash
+nohup ./scripts/medir-disponibilidad.sh medir http://SERVIDOR:8080 disponibilidad.tsv 0 60 &
+./scripts/medir-disponibilidad.sh resumen disponibilidad.tsv   # al terminar el mes
+```
 
 ## 7. Si algo falla
 
@@ -82,4 +91,4 @@ Si la salud o la prueba de humo fallan, `desplegar.sh` regresa solo a la versió
 
 ## 8. Resultado real
 
-La versión 1.0.0 se desplegó en «pruebas» el 16/12/2026 desde el paquete publicado, con salud y prueba de humo correctas ([ejecución 49827124020](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49827124020)). La 1.0.1 se desplegó igual el 17/12/2026 ([ejecución 50124158939](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50124158939)). La 1.1.0 se desplegó igual el 18/12/2026 ([ejecución 50357328439](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50357328439)). No se ha desplegado en un servidor permanente.
+La versión 1.0.0 se desplegó en «pruebas» el 16/12/2026 desde el paquete publicado, con salud y prueba de humo correctas ([ejecución 49827124020](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49827124020)). La 1.0.1 se desplegó igual el 17/12/2026 ([ejecución 50124158939](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50124158939)). La 1.1.0 se desplegó igual el 18/12/2026 ([ejecución 50357328439](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50357328439)). La 1.1.1 se desplegó igual ese mismo día ([ejecución 50447279868](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50447279868)). No se ha desplegado en un servidor permanente.

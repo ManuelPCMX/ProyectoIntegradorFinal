@@ -93,7 +93,7 @@ const f = (formula, result) => ({ formula, result });
 
 const resultados = d.resultadosDeCi();
 const todas = [
-  ...resultados.map((r) => ({ ...r, evidencia: 'Evidencias/resultados-pruebas-v1.1.0-ci.txt', detalle: `Cumple lo esperado (${r.ms} ms)`, modo: 'Automática' })),
+  ...resultados.map((r) => ({ ...r, evidencia: 'Evidencias/resultados-pruebas-v1.1.1-ci.txt', detalle: `Cumple lo esperado (${r.ms} ms)`, modo: 'Automática' })),
   ...d.pruebasExternas,
 ].sort((a, b) => a.id.localeCompare(b.id));
 const estadoDe = Object.fromEntries(todas.map((p) => [p.id, p.resultado]));
@@ -136,7 +136,10 @@ function registro() {
     ['Calidad', 'Lint, doclint, búsqueda de secretos, dependencias y métricas', 'scripts/verificar-calidad.sh', 'Cada push a main, PR y etiqueta', run(d.RUN.liberacion), 'Aprobada'],
     ['CodeQL', 'Análisis estático de seguridad y calidad', '.github/workflows/ci-cd.yml', 'Cada push a main, PR y etiqueta', run(d.RUN.liberacion), 'Aprobada'],
     ['Despliegue', 'CP-44: paquete liberado, salud y prueba de humo', 'scripts/desplegar.sh --humo', 'Cada etiqueta vX.Y.Z', run(d.RUN.liberacion), 'Aprobada'],
-    ['Rollback', 'CP-45: 1.1.0 a 1.0.1', 'scripts/revertir.sh', 'A petición (desplegar.yml)', run(d.RUN.rollback), 'Aprobada'],
+    ['Rollback', 'CP-45: 1.1.1 a 1.0.1', 'scripts/revertir.sh', 'A petición (desplegar.yml)', run(d.RUN.rollback), 'Aprobada'],
+    ['Navegadores', 'CP-42: dos versiones de Chrome, Edge y Firefox', 'herramientas/verificar-responsivo.js', 'Cada PR que cambia el producto', run(d.RUN.navegadores), 'Aprobada'],
+    ['Continuidad', 'CP-70: falla provocada y mantenimiento, 60 minutos', 'scripts/ensayo-continuidad.sh', 'A petición; la versión de 3 minutos, en cada push a main, PR y etiqueta', run(d.RUN.continuidad), 'Aprobada'],
+    ['Mes simulado', 'CP-49: un mes con incidentes supuestos', 'scripts/simular-mes.sh', 'A petición', run(d.RUN.mes), 'Aprobada'],
     ['Bloqueo controlado', 'La etiqueta v0.9.0-rc.1 contenía DEF-05: CP-46 falló y no se empaquetó ni se liberó', 'scripts/probar.sh', 'Evidencia de fallo', run(d.RUN.bloqueo), 'Fallida'],
     ['Corrección', 'La misma suite después de corregir DEF-05', 'scripts/probar.sh', 'Evidencia de corrección', run(d.RUN.correccion), 'Aprobada'],
   ];
@@ -177,11 +180,11 @@ function registro() {
   const ejecutadas = cuenta(todas, (p) => p.resultado !== 'No ejecutada');
   const aprobadas = cuenta(todas, (p) => p.resultado === 'Aprobada');
   const indicadores = [
-    ['Implementación funcional', 'RF implementados ÷ RF totales', f(`COUNTIFS(${REQ('B')},"Funcional",${REQ('H')},"Implementado")`, cuenta(rf, (r) => r.implementacion === 'Implementado')), f(`COUNTIF(${REQ('B')},"Funcional")`, rf.length), 1, 'Los 10 requisitos funcionales están en la versión 1.0.1. RF-05 y RF-08 se entregan con el alcance definido en CC-02 y CC-03.'],
+    ['Implementación funcional', 'RF implementados ÷ RF totales', f(`COUNTIFS(${REQ('B')},"Funcional",${REQ('H')},"Implementado")`, cuenta(rf, (r) => r.implementacion === 'Implementado')), f(`COUNTIF(${REQ('B')},"Funcional")`, rf.length), 1, 'Los 10 requisitos funcionales están en la versión 1.1.1. RF-05 y RF-08 se entregan con el alcance definido en CC-02 y CC-03.'],
     ['Cobertura de trazabilidad', 'Requisitos y reglas trazados ÷ totales', f(`COUNTIF('2 Trazabilidad'!$H$5:$H$${finReq},"Sí")`, d.requisitos.length), f(`COUNTA('2 Trazabilidad'!$A$5:$A$${finReq})`, d.requisitos.length), 1, 'Cada requisito tiene diseño, componente, implementación y caso de prueba. Que un caso exista no significa que se haya ejecutado.'],
-    ['Ejecución de pruebas', 'Pruebas ejecutadas ÷ planeadas', f(`COUNTA(${RES})-COUNTIF(${RES},"No ejecutada")`, ejecutadas), f(`COUNTA(${RES})`, todas.length), 0.95, 'Falta CP-49 (un mes de disponibilidad).'],
-    ['Aprobación de pruebas', 'Pruebas aprobadas ÷ ejecutadas', f(`COUNTIF(${RES},"Aprobada")`, aprobadas), f('C7', ejecutadas), 0.95, 'Ninguna falló. La no ejecutada no se cuenta.'],
-    ['Verificación no funcional', 'RNF verificados ÷ RNF totales', f(`COUNTIFS(${REQ('B')},"No funcional",${REQ('I')},"Verificado")`, cuenta(rnf, (r) => r.verificacion === 'Verificado')), f(`COUNTIF(${REQ('B')},"No funcional")`, rnf.length), 0.8, 'Verificados: rendimiento, seguridad y usabilidad. Compatibilidad es parcial y disponibilidad no se ha medido.'],
+    ['Ejecución de pruebas', 'Pruebas ejecutadas ÷ planeadas', f(`COUNTA(${RES})-COUNTIF(${RES},"No ejecutada")`, ejecutadas), f(`COUNTA(${RES})`, todas.length), 0.95, 'Se ejecutaron todas. CP-49 es una simulación.'],
+    ['Aprobación de pruebas', 'Pruebas aprobadas ÷ ejecutadas', f(`COUNTIF(${RES},"Aprobada")`, aprobadas), f('C7', ejecutadas), 0.95, 'Ninguna falló con la versión vigente.'],
+    ['Verificación no funcional', 'RNF verificados ÷ RNF totales', f(`COUNTIFS(${REQ('B')},"No funcional",${REQ('I')},"Verificado")`, cuenta(rnf, (r) => r.verificacion === 'Verificado')), f(`COUNTIF(${REQ('B')},"No funcional")`, rnf.length), 0.8, 'Los cinco están verificados. La disponibilidad lo está por simulación: el mes y sus incidentes son supuestos.'],
   ];
   const ws = hoja(wb, '11 Indicadores', 'Indicadores de calidad', 'Todas las cifras son fórmulas sobre las hojas anteriores. Si el denominador es 0, el resultado es «No aplica». Las metas (azul) son decisión del autor y se pueden editar.',
     [['Indicador', 28], ['Fórmula', 34], ['Numerador', 12], ['Denominador', 13], ['Resultado', 12], ['Meta', 10], ['Cumple', 11], ['Interpretación', 70]],
@@ -192,7 +195,7 @@ function registro() {
     }));
   const criticos = 5 + indicadores.length;
   const filaCriticos = ws.getRow(criticos);
-  ['Defectos críticos pendientes', 'Severidad Crítica y estado Abierto', f(`COUNTIFS(${DEF('E')},"Crítica",${DEF('I')},"Abierto")`, 0), 'No aplica', f(`C${criticos}`, 0), 0, f(`IF(E${criticos}<=F${criticos},"Sí","No")`, 'Sí'), 'No es un cociente, por eso no tiene denominador. No hay defectos críticos. Quedan abiertas 2 limitaciones de severidad Media (MEJ-01 y MEJ-02).']
+  ['Defectos críticos pendientes', 'Severidad Crítica y estado Abierto', f(`COUNTIFS(${DEF('E')},"Crítica",${DEF('I')},"Abierto")`, 0), 'No aplica', f(`C${criticos}`, 0), 0, f(`IF(E${criticos}<=F${criticos},"Sí","No")`, 'Sí'), 'No es un cociente, por eso no tiene denominador. Hubo uno, DEF-08, corregido en la 1.1.1.']
     .forEach((v, i) => { const c = filaCriticos.getCell(i + 1); c.value = v; c.font = { name: FUENTE, size: 9, bold: i === 0 }; c.alignment = { wrapText: true, vertical: 'top' }; c.border = { bottom: borde }; });
   filaCriticos.height = 30;
   for (let n = 5; n <= criticos; n++) {

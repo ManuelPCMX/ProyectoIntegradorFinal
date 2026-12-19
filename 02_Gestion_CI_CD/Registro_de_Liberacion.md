@@ -3,7 +3,39 @@ titulo: Registro de liberación
 indice: secciones
 ---
 
-## 1. Versión 1.1.0
+## 1. Versión 1.1.1
+
+| Dato | Valor |
+|---|---|
+| Etiqueta y commit | `v1.1.1`, `77359f5` |
+| Publicación | 19/12/2026, 05:15:25 UTC (18/12, 23:15 hora del centro de México) |
+| Autor | José Manuel Carpio Peña |
+| Release | [github.com/ManuelPCMX/ProyectoIntegradorFinal/releases/tag/v1.1.1](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/releases/tag/v1.1.1) |
+| Pipeline | [Ejecución 50447279868](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50447279868) |
+| Cambios | DEF-08, pérdida de datos tras un corte; CP-70 en el pipeline |
+| Compatibilidad | Abre la base de la 1.1.0 sin conversión; copia sola los datos de las 1.0.x |
+
+| Archivo | SHA-256 |
+|---|---|
+| `sigsop-lab-1.1.1.zip` | `d8b1494446948f465d552b919cbda5d2b17c02c36bf47c821837f7b1011d0cce` |
+| `sigsop-lab-1.1.1.jar` | `1ab58dbbbd8571140ba2efba6ae540bc225052fd5c71f87b5f802e87129e8a90` |
+
+| Control | Resultado |
+|---|---|
+| Compila en JDK 17 y 21 sin avisos | Cumple |
+| Pruebas automatizadas | 53 de 53 |
+| Prueba de carga en CI | p95 = 447 ms, 0 errores |
+| Ensayo de continuidad | 60 minutos, 99.94 %, sin pérdida de datos ([ejecución 50447933097](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50447933097)) |
+| Navegadores | Dos versiones de Chrome, Edge y Firefox ([ejecución 50446663431](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50446663431)) |
+| Dependencias externas | Solo H2 2.4.240, verificada con SHA-256 |
+| Defectos críticos abiertos | 0 |
+| Despliegue en «pruebas» | Salud y prueba de humo correctas |
+| Rollback a la 1.0.1 | Probado ([ejecución 50447936507](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50447936507)) |
+| Disponibilidad mensual | 98.21 % en un mes **simulado** ([ejecución 50452043825](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50452043825)) |
+
+## 2. Versión 1.1.0
+
+> Retirada: use la 1.1.1. Puede perder solicitudes confirmadas si el proceso termina de golpe (DEF-08, [#68](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/issues/68)).
 
 | Dato | Valor |
 |---|---|
@@ -30,7 +62,7 @@ indice: secciones
 | Despliegue en «pruebas» | Salud y prueba de humo correctas |
 | Rollback a la 1.0.1 | Probado ([ejecución 50358144081](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50358144081)) |
 
-## 2. Versión 1.0.1
+## 3. Versión 1.0.1
 
 | Dato | Valor |
 |---|---|
@@ -57,7 +89,7 @@ indice: secciones
 | Rollback a la 1.0.0 | Probado ([ejecución 50124722529](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/50124722529)) |
 | Usabilidad con 5 personas | Hecha después de liberar: 4 de 5 cumplen |
 
-## 3. Versión 1.0.0
+## 4. Versión 1.0.0
 
 | Dato | Valor |
 |---|---|
@@ -93,7 +125,7 @@ indice: secciones
 
 **Decisión.** Se liberó con dos comprobaciones pendientes porque no hay defectos críticos y el uso previsto es académico. Antes de un uso institucional deben completarse.
 
-## 4. Versión 0.9.0
+## 5. Versión 0.9.0
 
 | Dato | Valor |
 |---|---|
@@ -102,10 +134,10 @@ indice: secciones
 | Pipeline | [Ejecución 49822298617](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49822298617) |
 | Contenido | Primera versión con todas las funciones |
 
-## 5. Versión candidata rechazada
+## 6. Versión candidata rechazada
 
 `v0.9.0-rc.1` (commit `576bbf1`) **no se publicó**. CP-46 detectó DEF-05 y el pipeline se detuvo ([ejecución 49821232713](https://github.com/ManuelPCMX/ProyectoIntegradorFinal/actions/runs/49821232713)).
 
-## 6. Documentos posteriores
+## 7. Documentos posteriores
 
 Los documentos del repositorio se terminaron después de publicar cada versión para poder citar resultados reales. Están en la rama `main` y no cambian el producto liberado.
